@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "asOf": "2026-11-27",
-  "generatedAt": "2026-11-28T22:57:07.685Z",
+  "generatedAt": "2026-11-29T14:34:59.682Z",
   "coverage": {
     "total": 8,
     "current": 6,
@@ -7682,9 +7682,9 @@
       "frequency": "daily",
       "latestObservation": "2026-11-27",
       "historyPoints": 227,
-      "checkedAt": "2026-11-28T22:57:07.685Z",
+      "checkedAt": "2026-11-29T14:34:59.682Z",
       "error": null,
-      "observationAgeDays": 1
+      "observationAgeDays": 2
     },
     "EUR": {
       "status": "current",
@@ -7693,9 +7693,9 @@
       "frequency": "daily",
       "latestObservation": "2026-11-26",
       "historyPoints": 400,
-      "checkedAt": "2026-11-28T22:57:07.685Z",
+      "checkedAt": "2026-11-29T14:34:59.682Z",
       "error": null,
-      "observationAgeDays": 2
+      "observationAgeDays": 3
     },
     "GBP": {
       "status": "current",
@@ -7704,9 +7704,9 @@
       "frequency": "daily",
       "latestObservation": "2026-11-26",
       "historyPoints": 41,
-      "checkedAt": "2026-11-28T22:57:07.685Z",
+      "checkedAt": "2026-11-29T14:34:59.682Z",
       "error": null,
-      "observationAgeDays": 2
+      "observationAgeDays": 3
     },
     "JPY": {
       "status": "current",
@@ -7715,9 +7715,9 @@
       "frequency": "daily",
       "latestObservation": "2026-11-26",
       "historyPoints": 38,
-      "checkedAt": "2026-11-28T22:57:07.685Z",
+      "checkedAt": "2026-11-29T14:34:59.682Z",
       "error": null,
-      "observationAgeDays": 2
+      "observationAgeDays": 3
     },
     "AUD": {
       "status": "current",
@@ -7726,9 +7726,9 @@
       "frequency": "weekly_publication",
       "latestObservation": "2026-11-25",
       "historyPoints": 400,
-      "checkedAt": "2026-11-28T22:57:07.685Z",
+      "checkedAt": "2026-11-29T14:34:59.682Z",
       "error": null,
-      "observationAgeDays": 3
+      "observationAgeDays": 4
     },
     "NZD": {
       "status": "unavailable",
@@ -7737,7 +7737,7 @@
       "frequency": "daily",
       "latestObservation": null,
       "historyPoints": 0,
-      "checkedAt": "2026-11-28T22:57:07.685Z",
+      "checkedAt": "2026-11-29T14:34:59.682Z",
       "error": "RBNZ B2 spreadsheet: HTTP Error 403: Forbidden; HTML: HTTP 403 at www.rbnz.govt.nz",
       "observationAgeDays": null
     },
@@ -7748,9 +7748,9 @@
       "frequency": "daily",
       "latestObservation": "2026-11-26",
       "historyPoints": 400,
-      "checkedAt": "2026-11-28T22:57:07.685Z",
+      "checkedAt": "2026-11-29T14:34:59.682Z",
       "error": null,
-      "observationAgeDays": 2
+      "observationAgeDays": 3
     },
     "CHF": {
       "status": "stale_or_source_failed",
@@ -7759,9 +7759,9 @@
       "frequency": "monthly",
       "latestObservation": "2025-07-01",
       "historyPoints": 7,
-      "checkedAt": "2026-11-28T22:57:07.685Z",
+      "checkedAt": "2026-11-29T14:34:59.682Z",
       "error": null,
-      "observationAgeDays": 515
+      "observationAgeDays": 516
     }
   }
 }
