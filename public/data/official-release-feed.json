@@ -1,9 +1,16 @@
 {
   "schemaVersion": 1,
   "kind": "official_discovered_publications",
-  "lastCompiledAt": "2026-12-01T02:28:34.699Z",
-  "lastSourceScanAt": "2026-12-01T02:28:34.699Z",
+  "lastCompiledAt": "2026-12-01T07:55:55.930Z",
+  "lastSourceScanAt": "2026-12-01T07:55:55.930Z",
   "items": [
+    {
+      "code": "GBP",
+      "bank": "BoE",
+      "title": "Publication // Monetary Policy Report (MPR) 30 July 2026 Monetary Policy Report - July 2026 Monetary Policy Report - July 2026",
+      "url": "https://www.bankofengland.co.uk/monetary-policy-report/2026/august-2026",
+      "firstSeenAt": "2026-12-01T07:55:55.930Z"
+    },
     {
       "code": "EUR",
       "bank": "ECB",
