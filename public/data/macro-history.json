@@ -14,7 +14,7 @@
           "sourceUrl": "https://data-explorer.oecd.org/vis?df[ag]=OECD.SDD.TPS&df[id]=DSD_PRICES_COICOP2018@DF_PRICES_C2018_ALL",
           "retrievalUrl": "https://sdmx.oecd.org/public/rest/v1/data/OECD.SDD.TPS,DSD_PRICES_COICOP2018@DF_PRICES_C2018_ALL,1.0/CHE+JPN.M.N.CPI.PA._T.N.GY?startPeriod=2015",
           "sourceUpdated": null,
-          "retrievedAt": "2026-12-01T07:55:44.246969+00:00",
+          "retrievedAt": "2026-12-02T14:38:15.167990+00:00",
           "transform": null,
           "status": "ok",
           "points": [
@@ -596,7 +596,7 @@
           "sourceTitle": "Infra-Annual Labor Statistics: Monthly Unemployment Rate Total: 15 Years or over for Switzerland",
           "sourceUrl": "https://fred.stlouisfed.org/series/LRHUTTTTCHQ156S",
           "sourceUpdated": "2026-09-15 3:14 PM CDT",
-          "retrievedAt": "2026-12-01T07:55:48.032873+00:00",
+          "retrievedAt": "2026-12-02T14:38:19.567918+00:00",
           "transform": null,
           "provider": "FRED",
           "status": "stale",
@@ -795,7 +795,7 @@
           "sourceTitle": "National Accounts: GDP by Expenditure: Constant Prices: Gross Domestic Product: Total for Switzerland",
           "sourceUrl": "https://fred.stlouisfed.org/series/NAEXKP01CHQ657S",
           "sourceUpdated": "2026-10-15 3:41 PM CDT",
-          "retrievedAt": "2026-12-01T07:55:48.231723+00:00",
+          "retrievedAt": "2026-12-02T14:38:19.911646+00:00",
           "transform": null,
           "provider": "FRED",
           "status": "stale",
@@ -999,7 +999,7 @@
           "sourceTitle": "Infra-Annual Labor Statistics: Monthly Unemployment Rate Total: 15 Years or over for Australia",
           "sourceUrl": "https://fred.stlouisfed.org/series/LRHUTTTTAUM156S",
           "sourceUpdated": "2026-11-16 4:49 PM CST",
-          "retrievedAt": "2026-12-01T07:55:47.880070+00:00",
+          "retrievedAt": "2026-12-02T14:38:19.566536+00:00",
           "transform": null,
           "provider": "FRED",
           "status": "ok",
@@ -1578,7 +1578,7 @@
           "sourceTitle": "National Accounts: GDP by Expenditure: Constant Prices: Gross Domestic Product: Total for Australia",
           "sourceUrl": "https://fred.stlouisfed.org/series/NAEXKP01AUQ657S",
           "sourceUpdated": "2026-10-15 3:41 PM CDT",
-          "retrievedAt": "2026-12-01T07:55:47.917008+00:00",
+          "retrievedAt": "2026-12-02T14:38:19.817998+00:00",
           "transform": null,
           "provider": "FRED",
           "status": "stale",
@@ -1779,7 +1779,7 @@
           "sourceUrl": "https://data-explorer.oecd.org/vis?df[ag]=OECD.SDD.TPS&df[id]=DSD_PRICES@DF_PRICES_ALL",
           "retrievalUrl": "https://sdmx.oecd.org/public/rest/v1/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/AUS+CHE+CAN+GBR+JPN+NZL.M+Q.N.CPI.PA._T.N.GY?startPeriod=2015",
           "sourceUpdated": null,
-          "retrievedAt": "2026-12-01T07:55:44.243978+00:00",
+          "retrievedAt": "2026-12-02T14:38:15.165570+00:00",
           "transform": null,
           "status": "ok",
           "points": [
@@ -1988,8 +1988,8 @@
           "sourceTitle": "Euro area (21 countries): Real GDP, quarter-on-quarter percentage change, seasonally and calendar adjusted",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table",
           "retrievalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=en&geo=EA21&na_item=B1GQ&unit=CLV_PCH_PRE&s_adj=SCA&freq=Q&sinceTimePeriod=2015-Q1",
-          "sourceUpdated": "2026-11-30T23:00:00+0100",
-          "retrievedAt": "2026-12-01T07:55:46.750095+00:00",
+          "sourceUpdated": "2026-12-01T23:00:00+0100",
+          "retrievedAt": "2026-12-02T14:38:18.653859+00:00",
           "transform": null,
           "status": "ok",
           "points": [
@@ -2193,8 +2193,8 @@
           "sourceTitle": "Euro area (21 countries): Headline HICP, ECOICOP version 2, year-on-year percentage change",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table",
           "retrievalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=en&geo=EA21&coicop18=TOTAL&unit=RCH_A&freq=M&sinceTimePeriod=2015-01",
-          "sourceUpdated": "2026-11-18T11:00:00+0100",
-          "retrievedAt": "2026-12-01T07:55:46.047027+00:00",
+          "sourceUpdated": "2026-12-01T11:00:00+0100",
+          "retrievedAt": "2026-12-02T14:38:17.527911+00:00",
           "transform": null,
           "status": "ok",
           "points": [
@@ -2765,6 +2765,10 @@
             {
               "date": "2026-10-01",
               "value": 4.0
+            },
+            {
+              "date": "2026-11-01",
+              "value": 3.7
             }
           ]
         },
@@ -2778,8 +2782,8 @@
           "sourceTitle": "Euro area (21 countries): Unemployment, total labour force, seasonally adjusted",
           "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table",
           "retrievalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=en&geo=EA21&sex=T&age=TOTAL&unit=PC_ACT&s_adj=SA&freq=M&sinceTimePeriod=2015-01",
-          "sourceUpdated": "2026-11-24T11:00:00+0100",
-          "retrievedAt": "2026-12-01T07:55:45.645672+00:00",
+          "sourceUpdated": "2026-12-02T11:00:00+0100",
+          "retrievedAt": "2026-12-02T14:38:16.314184+00:00",
           "transform": null,
           "status": "ok",
           "points": [
@@ -3097,7 +3101,7 @@
             },
             {
               "date": "2021-07-01",
-              "value": 7.7
+              "value": 7.6
             },
             {
               "date": "2021-08-01",
@@ -3241,7 +3245,7 @@
             },
             {
               "date": "2024-07-01",
-              "value": 6.4
+              "value": 6.3
             },
             {
               "date": "2024-08-01",
@@ -3346,6 +3350,10 @@
             {
               "date": "2026-09-01",
               "value": 6.5
+            },
+            {
+              "date": "2026-10-01",
+              "value": 6.6
             }
           ]
         }
@@ -3362,7 +3370,7 @@
           "sourceTitle": "Infra-Annual Labor Statistics: Monthly Unemployment Rate Total: 15 Years or over for Canada",
           "sourceUrl": "https://fred.stlouisfed.org/series/LRHUTTTTCAM156S",
           "sourceUpdated": "2026-11-16 4:49 PM CST",
-          "retrievedAt": "2026-12-01T07:55:48.278602+00:00",
+          "retrievedAt": "2026-12-02T14:38:19.953193+00:00",
           "transform": null,
           "provider": "FRED",
           "status": "ok",
@@ -3947,7 +3955,7 @@
           "sourceUrl": "https://data-explorer.oecd.org/vis?df[ag]=OECD.SDD.TPS&df[id]=DSD_PRICES@DF_PRICES_ALL",
           "retrievalUrl": "https://sdmx.oecd.org/public/rest/v1/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/AUS+CHE+CAN+GBR+JPN+NZL.M+Q.N.CPI.PA._T.N.GY?startPeriod=2015",
           "sourceUpdated": null,
-          "retrievedAt": "2026-12-01T07:55:44.249798+00:00",
+          "retrievedAt": "2026-12-02T14:38:15.170325+00:00",
           "transform": null,
           "status": "ok",
           "points": [
@@ -4529,7 +4537,7 @@
           "sourceTitle": "National Accounts: GDP by Expenditure: Constant Prices: Gross Domestic Product: Total for Canada",
           "sourceUrl": "https://fred.stlouisfed.org/series/NAEXKP01CAQ657S",
           "sourceUpdated": "2026-11-16 4:50 PM CST",
-          "retrievedAt": "2026-12-01T07:55:48.454321+00:00",
+          "retrievedAt": "2026-12-02T14:38:20.164932+00:00",
           "transform": null,
           "provider": "FRED",
           "status": "ok",
@@ -4739,7 +4747,7 @@
           "sourceUrl": "https://data-explorer.oecd.org/vis?df[ag]=OECD.SDD.TPS&df[id]=DSD_PRICES_COICOP2018@DF_PRICES_C2018_ALL",
           "retrievalUrl": "https://sdmx.oecd.org/public/rest/v1/data/OECD.SDD.TPS,DSD_PRICES_COICOP2018@DF_PRICES_C2018_ALL,1.0/CHE+JPN.M.N.CPI.PA._T.N.GY?startPeriod=2015",
           "sourceUpdated": null,
-          "retrievedAt": "2026-12-01T07:55:44.255164+00:00",
+          "retrievedAt": "2026-12-02T14:38:15.174515+00:00",
           "transform": null,
           "status": "ok",
           "points": [
@@ -5321,7 +5329,7 @@
           "sourceTitle": "Infra-Annual Labor Statistics: Monthly Unemployment Rate Total: 15 Years or over for Japan",
           "sourceUrl": "https://fred.stlouisfed.org/series/LRHUTTTTJPM156S",
           "sourceUpdated": "2026-11-16 4:49 PM CST",
-          "retrievedAt": "2026-12-01T07:55:48.626395+00:00",
+          "retrievedAt": "2026-12-02T14:38:20.325518+00:00",
           "transform": null,
           "provider": "FRED",
           "status": "ok",
@@ -5900,7 +5908,7 @@
           "sourceTitle": "National Accounts: GDP by Expenditure: Constant Prices: Gross Domestic Product: Total for Japan",
           "sourceUrl": "https://fred.stlouisfed.org/series/NAEXKP01JPQ657S",
           "sourceUpdated": "2026-11-16 4:50 PM CST",
-          "retrievedAt": "2026-12-01T07:55:48.786876+00:00",
+          "retrievedAt": "2026-12-02T14:38:20.527341+00:00",
           "transform": null,
           "provider": "FRED",
           "status": "ok",
@@ -6108,7 +6116,7 @@
           "sourceTitle": "National Accounts: GDP by Expenditure: Constant Prices: Gross Domestic Product: Total for United Kingdom",
           "sourceUrl": "https://fred.stlouisfed.org/series/NAEXKP01GBQ657S",
           "sourceUpdated": "2026-11-16 4:50 PM CST",
-          "retrievedAt": "2026-12-01T07:55:48.669852+00:00",
+          "retrievedAt": "2026-12-02T14:38:20.387857+00:00",
           "transform": null,
           "provider": "FRED",
           "status": "ok",
@@ -6313,7 +6321,7 @@
           "sourceUrl": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms",
           "retrievalUrl": "https://api.beta.ons.gov.uk/v1/data?uri=/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms",
           "sourceUpdated": "2026-11-17T00:00:00.000Z",
-          "retrievedAt": "2026-12-01T07:55:47.362387+00:00",
+          "retrievedAt": "2026-12-02T14:38:19.247072+00:00",
           "transform": null,
           "status": "ok",
           "points": [
@@ -7029,7 +7037,7 @@
           "sourceUrl": "https://data-explorer.oecd.org/vis?df[ag]=OECD.SDD.TPS&df[id]=DSD_PRICES@DF_PRICES_ALL",
           "retrievalUrl": "https://sdmx.oecd.org/public/rest/v1/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/AUS+CHE+CAN+GBR+JPN+NZL.M+Q.N.CPI.PA._T.N.GY?startPeriod=2015",
           "sourceUpdated": null,
-          "retrievedAt": "2026-12-01T07:55:44.252645+00:00",
+          "retrievedAt": "2026-12-02T14:38:15.172546+00:00",
           "transform": null,
           "status": "ok",
           "points": [
@@ -7616,7 +7624,7 @@
           "sourceTitle": "National Accounts: GDP by Expenditure: Constant Prices: Gross Domestic Product: Total for New Zealand",
           "sourceUrl": "https://fred.stlouisfed.org/series/NAEXKP01NZQ657S",
           "sourceUpdated": "2026-10-15 3:41 PM CDT",
-          "retrievedAt": "2026-12-01T07:55:49.076778+00:00",
+          "retrievedAt": "2026-12-02T14:38:20.698265+00:00",
           "transform": null,
           "provider": "FRED",
           "status": "stale",
@@ -7815,7 +7823,7 @@
           "sourceTitle": "Infra-Annual Labor Statistics: Monthly Unemployment Rate Total: 15 Years or over for New Zealand",
           "sourceUrl": "https://fred.stlouisfed.org/series/LRHUTTTTNZQ156S",
           "sourceUpdated": "2026-11-16 4:49 PM CST",
-          "retrievedAt": "2026-12-01T07:55:48.930719+00:00",
+          "retrievedAt": "2026-12-02T14:38:20.639428+00:00",
           "transform": null,
           "provider": "FRED",
           "status": "ok",
@@ -8020,7 +8028,7 @@
           "sourceUrl": "https://data-explorer.oecd.org/vis?df[ag]=OECD.SDD.TPS&df[id]=DSD_PRICES@DF_PRICES_ALL",
           "retrievalUrl": "https://sdmx.oecd.org/public/rest/v1/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/AUS+CHE+CAN+GBR+JPN+NZL.M+Q.N.CPI.PA._T.N.GY?startPeriod=2015",
           "sourceUpdated": null,
-          "retrievedAt": "2026-12-01T07:55:44.257672+00:00",
+          "retrievedAt": "2026-12-02T14:38:15.176424+00:00",
           "transform": null,
           "status": "ok",
           "points": [
@@ -8227,7 +8235,7 @@
           "sourceTitle": "Unemployment Rate",
           "sourceUrl": "https://fred.stlouisfed.org/series/UNRATE",
           "sourceUpdated": "2026-11-06 9:43 AM CST",
-          "retrievedAt": "2026-12-01T07:55:49.320138+00:00",
+          "retrievedAt": "2026-12-02T14:38:21.148638+00:00",
           "transform": null,
           "provider": "FRED",
           "status": "ok",
@@ -8806,7 +8814,7 @@
           "sourceTitle": "National Accounts: GDP by Expenditure: Constant Prices: Gross Domestic Product: Total for United States",
           "sourceUrl": "https://fred.stlouisfed.org/series/NAEXKP01USQ657S",
           "sourceUpdated": "2026-11-16 4:50 PM CST",
-          "retrievedAt": "2026-12-01T07:55:49.426430+00:00",
+          "retrievedAt": "2026-12-02T14:38:21.096865+00:00",
           "transform": null,
           "provider": "FRED",
           "status": "ok",
@@ -9009,7 +9017,7 @@
           "sourceTitle": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average",
           "sourceUrl": "https://fred.stlouisfed.org/series/CPIAUCNS",
           "sourceUpdated": "2026-11-10 8:12 AM CST",
-          "retrievedAt": "2026-12-01T07:55:49.317466+00:00",
+          "retrievedAt": "2026-12-02T14:38:20.856306+00:00",
           "transform": "yoy",
           "provider": "FRED",
           "status": "ok",
@@ -9579,5 +9587,5 @@
       }
     }
   },
-  "checkedAt": "2026-12-01T07:55:49.426800+00:00"
+  "checkedAt": "2026-12-02T14:38:21.148951+00:00"
 }
