@@ -1,9 +1,16 @@
 {
   "schemaVersion": 1,
   "kind": "official_discovered_publications",
-  "lastCompiledAt": "2026-12-02T14:38:26.464Z",
-  "lastSourceScanAt": "2026-12-02T14:38:26.464Z",
+  "lastCompiledAt": "2026-12-02T17:32:46.672Z",
+  "lastSourceScanAt": "2026-12-02T17:32:46.672Z",
   "items": [
+    {
+      "code": "EUR",
+      "bank": "ECB",
+      "title": "Boris Vujčić: Effective macroprudential policy in an uncertain world",
+      "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261202_2~0eb24b6429.en.html",
+      "firstSeenAt": "2026-12-02T17:32:46.672Z"
+    },
     {
       "code": "GBP",
       "bank": "BoE",
