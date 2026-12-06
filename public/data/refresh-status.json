@@ -5,44 +5,44 @@
     "assessedBanks": 5,
     "directlyVerifiedDecisions": 5,
     "flaggedNewOfficialDecisions": 0,
-    "checkedAt": "2026-12-06T20:40:14.957Z",
+    "checkedAt": "2026-12-06T23:39:12.548Z",
     "isEditorialReview": false
   },
-  "auditedAt": "2026-12-06T20:40:15.079Z",
+  "auditedAt": "2026-12-06T23:39:12.728Z",
   "disclaimer": "Audit time is when TRADE90 evaluated its saved datasets. It is NOT the time each source observation, benchmark or analyst note was verified.",
   "categories": {
     "macro": {
-      "checkedAt": "2026-12-06T14:42:30.182862+00:00",
+      "checkedAt": "2026-12-06T23:38:55.023595+00:00",
       "okCount": 20,
       "total": 24,
       "status": "partial"
     },
     "extra": {
-      "checkedAt": "2026-12-06T14:42:31.475570+00:00",
+      "checkedAt": "2026-12-06T23:38:56.312197+00:00",
       "okCount": 10,
       "total": 10,
       "status": "checked"
     },
     "sourceDiscovery": {
-      "checkedAt": "2026-12-06T20:40:12.754Z",
+      "checkedAt": "2026-12-06T23:39:01.589Z",
       "okCount": 8,
       "total": 8,
       "status": "checked"
     },
     "rateDecisionChecks": {
-      "checkedAt": "2026-12-06T20:40:12.865Z",
+      "checkedAt": "2026-12-06T23:39:01.637Z",
       "okCount": 5,
       "total": 8,
       "status": "partial"
     },
     "model": {
-      "generatedAt": "2026-12-06T20:40:14.957Z",
+      "generatedAt": "2026-12-06T23:39:12.548Z",
       "activePairs": 28,
       "totalPairs": 28,
       "status": "checked"
     },
     "automatedPolicyReview": {
-      "checkedAt": "2026-12-06T20:40:14.957Z",
+      "checkedAt": "2026-12-06T23:39:12.548Z",
       "okCount": 5,
       "total": 8,
       "status": "partial"
@@ -102,57 +102,57 @@
     {
       "code": "AUD",
       "state": "Decision matches published benchmark",
-      "checkedAt": "2026-12-06T20:40:12.865Z",
+      "checkedAt": "2026-12-06T23:39:01.637Z",
       "source": "https://www.rba.gov.au/media-releases/2026/mr-26-30.html",
       "decisionDate": "2026-11-03",
-      "attemptedAt": "2026-12-06T20:40:12.865Z"
+      "attemptedAt": "2026-12-06T23:39:01.637Z"
     },
     {
       "code": "USD",
       "state": "Decision matches published benchmark",
-      "checkedAt": "2026-12-06T20:40:12.865Z",
+      "checkedAt": "2026-12-06T23:39:01.637Z",
       "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
       "decisionDate": "2026-10-28",
-      "attemptedAt": "2026-12-06T20:40:12.865Z"
+      "attemptedAt": "2026-12-06T23:39:01.637Z"
     },
     {
       "code": "GBP",
       "state": "Decision matches published benchmark",
-      "checkedAt": "2026-12-06T20:40:12.865Z",
+      "checkedAt": "2026-12-06T23:39:01.637Z",
       "source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026",
       "decisionDate": "2026-11-05",
-      "attemptedAt": "2026-12-06T20:40:12.865Z"
+      "attemptedAt": "2026-12-06T23:39:01.637Z"
     },
     {
       "code": "NZD",
       "state": "No parseable decision in official feed",
-      "attemptedAt": "2026-12-06T20:40:12.865Z"
+      "attemptedAt": "2026-12-06T23:39:01.637Z"
     },
     {
       "code": "EUR",
       "state": "No parseable decision in official feed",
-      "attemptedAt": "2026-12-06T20:40:12.865Z"
+      "attemptedAt": "2026-12-06T23:39:01.637Z"
     },
     {
       "code": "CAD",
       "state": "Decision matches published benchmark",
-      "checkedAt": "2026-12-06T20:40:12.865Z",
+      "checkedAt": "2026-12-06T23:39:01.637Z",
       "source": "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/",
       "decisionDate": "2026-10-28",
-      "attemptedAt": "2026-12-06T20:40:12.865Z"
+      "attemptedAt": "2026-12-06T23:39:01.637Z"
     },
     {
       "code": "JPY",
       "state": "No parseable decision in official feed",
-      "attemptedAt": "2026-12-06T20:40:12.865Z"
+      "attemptedAt": "2026-12-06T23:39:01.637Z"
     },
     {
       "code": "CHF",
       "state": "Decision matches published benchmark",
-      "checkedAt": "2026-12-06T20:40:12.865Z",
+      "checkedAt": "2026-12-06T23:39:01.637Z",
       "source": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20260924",
       "decisionDate": "2026-09-24",
-      "attemptedAt": "2026-12-06T20:40:12.865Z"
+      "attemptedAt": "2026-12-06T23:39:01.637Z"
     }
   ]
 }
