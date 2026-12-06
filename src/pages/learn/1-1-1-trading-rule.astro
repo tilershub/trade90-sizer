@@ -1,0 +1,7 @@
+---
+import Trade90V2Layout from "../../layouts/Trade90V2Layout.astro";
+import articleHtml from "../../data/111-trading-rule.html?raw";
+import "../../styles/111-trading-rule.css";
+const article={"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The 1\u20131\u20131 trading rule for funded forex traders", "description": "Learn how one session, one pair and one trade a day work together. A EUR/USD example shows when a late entry falls below a 1:1 risk-to-reward ratio.", "author": {"@type": "Person", "name": "Charith"}, "publisher": {"@type": "Organization", "name": "Trade90", "url": "https://tradeninety.com/"}, "inLanguage": "en", "dateCreated": "2026-12-06"};
+---
+<Trade90V2Layout title="The 1–1–1 Trading Rule for Funded Forex Traders" description="Learn how one session, one pair and one trade a day work together. A EUR/USD example shows when a late entry falls below a 1:1 risk-to-reward ratio." canonical="/learn/1-1-1-trading-rule/" ogType="article"><script type="application/ld+json" set:html={JSON.stringify(article)}/><main class="wrap"><nav aria-label="Breadcrumb"><a href="/learn/">Learn</a> / Trading psychology</nav><div class="one-rule"><Fragment set:html={articleHtml}/></div></main></Trade90V2Layout>
