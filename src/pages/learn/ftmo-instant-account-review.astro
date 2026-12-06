@@ -7,7 +7,7 @@ const url="https://tradeninety.com"+canonical;
 const article={"@context":"https://schema.org","@type":"BlogPosting",headline:title,description,datePublished:"2026-12-06",dateModified:"2026-12-06",inLanguage:"en",mainEntityOfPage:url,author:{"@type":"Organization",name:"Trade90 Editorial Team",url:"https://tradeninety.com/about/"},publisher:{"@type":"Organization",name:"TRADE90",url:"https://tradeninety.com/"},image:"https://tradeninety.com/images/ftmo-instant-cover.svg"};
 const breadcrumbs={"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:"https://tradeninety.com/"},{"@type":"ListItem",position:2,name:"Learn",item:"https://tradeninety.com/learn/"},{"@type":"ListItem",position:3,name:title,item:url}]};
 ---
-<Trade90V2Layout title={title} description={description} canonical={canonical}>
+<Trade90V2Layout title={title} description={description} canonical={canonical} ogType="article" ogImage="https://tradeninety.com/images/ftmo-instant-cover.svg">
 <script type="application/ld+json" set:html={JSON.stringify(article)}/>
 <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs)}/>
 <main class="wrap"><article class="article ftmo-review">
