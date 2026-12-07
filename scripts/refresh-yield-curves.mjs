@@ -15,7 +15,7 @@ const sources={
  AUD:{name:'RBA Australian government bond assessed closing yield',kind:'sovereign_assessed_yield',frequency:'weekly_publication',url:'https://www.rba.gov.au/statistics/tables/'},
  NZD:{name:'RBNZ wholesale government benchmark closing yields',kind:'sovereign_benchmark_yield',frequency:'daily',url:'https://www.rbnz.govt.nz/en/statistics/series/exchange-and-interest-rates/wholesale-interest-rates'},
  CAD:{name:'Bank of Canada selected government bond benchmark yields',kind:'sovereign_benchmark_yield',frequency:'daily',url:'https://www.bankofcanada.ca/rates/interest-rates/canadian-bonds/'},
- CHF:{name:'SNB Swiss Confederation fitted yield curve (monthly)',kind:'fitted_sovereign_spot',frequency:'monthly',url:'https://data.snb.ch/en/topics/ziredev/cube/rendoblim'}
+ CHF:{name:'SNB Swiss Confederation fitted spot yields (daily observations, monthly publication)',kind:'fitted_sovereign_spot',frequency:'monthly_publication',url:'https://data.snb.ch/en/topics/ziredev/cube/rendeiduebd'}
 };
 const isDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s&&s<=today;
 const rate=x=>{const raw=String(x??'').replace(/,/g,'').trim();if(!raw||raw==='.'||raw==='-'||raw==='..')return null;const n=Number(raw);return Number.isFinite(n)&&n>-10&&n<35?n:null};
@@ -70,22 +70,25 @@ async function nzd(){
  return found;
 }
 async function chf(){
- const url='https://data.snb.ch/api/cube/rendoblim/data/csv/en?dimSel=D0(2J,10J)&fromDate=2025-01';
+ // The prior rendoblim cube ended in July 2025. The replacement has a
+ // borrower dimension and dated observations. Commercial redistribution
+ // requires a verified permission, not just public API access.
+ if(process.env.TRADE90_SNB_YIELD_REUSE_APPROVED!=='true')throw Error('SNB commercial reuse permission not confirmed; see https://www.snb.ch/en/srv/disclaimer_copyright');
+ const url='https://data.snb.ch/api/cube/rendeiduebd/data/csv/en?dimSel=D0(CHF),D1(2J,10J)&fromDate='+new Date(todayMs-550*86400000).toISOString().slice(0,10);
  const raw=await get(url),lines=raw.split(/\r?\n/).filter(Boolean);
- // SNB prepends CubeId and PublishingDate metadata rows before the
- // semicolon-delimited Date;D0;Value table.
  const cells=line=>line.split(';').map(x=>x.trim().replace(/^"|"$/g,''));
- const header=lines.findIndex(line=>{const x=cells(line).map(y=>y.toLowerCase());return x.includes('date')&&x.includes('d0')&&x.includes('value')});
- if(header<0)throw Error('SNB CSV Date/D0/Value table missing');
- const keys=cells(lines[header]).map(x=>x.toLowerCase()),di=keys.indexOf('date'),mi=keys.indexOf('d0'),vi=keys.indexOf('value');
+ const header=lines.findIndex(line=>{const x=cells(line).map(y=>y.toLowerCase());return ['date','d0','d1','value'].every(k=>x.includes(k))});
+ if(header<0)throw Error('SNB replacement cube schema changed');
+ const keys=cells(lines[header]).map(x=>x.toLowerCase()),di=keys.indexOf('date'),ci=keys.indexOf('d0'),mi=keys.indexOf('d1'),vi=keys.indexOf('value');
  const dates=new Map();
  for(const line of lines.slice(header+1)){
   const x=cells(line),date=x[di],m=x[mi],value=rate(x[vi]);
-  if(!/^(2J|10J)$/.test(m)||value===null||!/^\d{4}-\d{2}$/.test(date||''))continue;
-  const d=date+'-01',item=dates.get(d)||{date:d};
-  item[m==='2J'?'2Y':'10Y']=value;dates.set(d,item);
+  if(x[ci]!=='CHF'||!isDate(date)||!['2J','10J'].includes(m)||value===null)continue;
+  const item=dates.get(date)||{date};item[m==='2J'?'2Y':'10Y']=value;dates.set(date,item);
  }
- return [...dates.values()].map(x=>row(x.date,x['2Y'],x['10Y']));
+ const rows=[...dates.values()].map(x=>row(x.date,x['2Y'],x['10Y'])).filter(Boolean);
+ if(!rows.length)throw Error('SNB replacement cube returned no matched CHF 2Y/10Y dates');
+ return rows;
 }
 async function fred(code){const key=process.env.FRED_API_KEY;let config={};try{config=JSON.parse(process.env.TRADE90_FRED_YIELD_SERIES||'{}')}catch{}const ids=config[code];if(!key||!Array.isArray(ids)||ids.length!==2||ids.some(x=>!/^[A-Z0-9_]+$/.test(x)))throw Error('Source adapter not yet configured; requires exact validated 2Y/10Y source mapping');async function series(id){const u='https://api.stlouisfed.org/fred/series/observations?series_id='+id+'&api_key='+encodeURIComponent(key)+'&file_type=json&sort_order=desc&limit=400';const d=JSON.parse(await get(u));return(d.observations||[]).map(x=>({date:x.date,value:rate(x.value)})).filter(x=>x.value!==null)}return mergeTenors(await series(ids[0]),await series(ids[1]))}
 const adapters={USD:usd,EUR:eur,CAD:cad,AUD:aud,JPY:jpy,CHF:chf,GBP:async()=>{try{return await gbp()}catch(e){if(process.env.FRED_API_KEY)return fred('GBP');throw e}},NZD:async()=>{try{return await nzdSpreadsheet()}catch(sheetError){try{return await nzd()}catch(htmlError){if(process.env.FRED_API_KEY)return fred('NZD');throw Error(sheetError.message+'; HTML: '+htmlError.message)}}}};
@@ -95,11 +98,11 @@ for(let i=0;i<codes.length;i++){
  let history=[],error=null;
  if(result.status==='fulfilled'&&result.value.history.length)history=result.value.history;
  else error=result.status==='rejected'?String(result.reason?.message||result.reason):'No matched source observations';
- if(old?.history?.length){history=normalized([...old.history,...history])}
- if(!history.length&&old?.verified&&old.asOf){history=normalized([row(old.asOf,old.yields?.['2Y'],old.yields?.['10Y'])])}
+ if(old?.source===meta.url&&old?.history?.length){history=normalized([...old.history,...history])}
+ if(!history.length&&old?.source===meta.url&&old?.verified&&old.asOf){history=normalized([row(old.asOf,old.yields?.['2Y'],old.yields?.['10Y'])])}
  const latest=history.at(-1);
  const age=latest?(todayMs-Date.parse(latest.date+'T00:00:00Z'))/86400000:null;
- const maxAge=meta.frequency==='monthly'?50:meta.frequency==='weekly_publication'?12:8;
+ const maxAge=['monthly','monthly_publication'].includes(meta.frequency)?50:meta.frequency==='weekly_publication'?12:8;
  const verified=Boolean(latest&&age>=0&&age<=maxAge&&!error);
  const status=verified?'current':latest?'stale_or_source_failed':'unavailable';
  if(latest){currencies[code]={verified,asOf:latest.date,source:meta.url,kind:meta.kind,frequency:meta.frequency,provider:meta.name,yields:{'2Y':latest['2Y'],'10Y':latest['10Y']},history}}
@@ -138,5 +141,5 @@ const output={schemaVersion:2,asOf:codes.map(c=>currencies[c]?.asOf).filter(Bool
  console.log('Germany comparison benchmark:',germanLatest?.date||'unavailable',germanError||'');
 
 await fs.writeFile(file,JSON.stringify(output,null,2)+'\n');
-await fs.writeFile('public/data/yield-curve-status.json',JSON.stringify({schemaVersion:1,generatedAt:output.generatedAt,coverage:summary,health},null,2)+'\n');
+await fs.writeFile('public/data/yield-curve-status.json',JSON.stringify({schemaVersion:1,generatedAt:output.generatedAt,coverage:summary,health,comparisonBenchmarks:{EUR:{source:deSource,status:output.comparisonBenchmarks.EUR.verified?'current':germanLatest?'stale':'unavailable',latestObservation:germanLatest?.date||null,historyPoints:germanHistory.length,error:germanError}}},null,2)+'\n');
 if(!summary.current)process.exitCode=1;
