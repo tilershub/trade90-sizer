@@ -108,6 +108,35 @@ for(let i=0;i<codes.length;i++){
 }
 const summary={total:8,current:codes.filter(c=>health[c].status==='current').length,stale:codes.filter(c=>health[c].status==='stale_or_source_failed').length,unavailable:codes.filter(c=>health[c].status==='unavailable').length};
 const output={schemaVersion:2,asOf:codes.map(c=>currencies[c]?.asOf).filter(Boolean).sort().at(-1)||null,generatedAt:now.toISOString(),coverage:summary,notes:'2Y and 10Y sovereign yields. Instrument definitions and publication frequencies differ; pair spreads are context only. Never use this file as policy-rate forecasts.',currencies,health};
+
+ // Independent German sovereign benchmark for pair comparisons only.
+ // Never append ECB euro-area spot observations to this German series.
+ const deSource='https://www.bundesbank.de/en/statistics/money-and-capital-markets/interest-rates-and-yields/daily-yields-of-current-federal-securities-772220';
+ async function germanSeries(key){
+  const start=new Date(todayMs-550*86400000).toISOString().slice(0,10);
+  const url='https://api.statistiken.bundesbank.de/rest/data/BBSSY/'+key+'?format=sdmx_csv&startPeriod='+start;
+  const raw=await get(url,30000);
+  const lines=raw.replace(/^\uFEFF/,'').split(/\r?\n/);
+  const header=lines.findIndex(l=>l.includes('TIME_PERIOD')&&l.includes('OBS_VALUE'));
+  if(header<0)throw Error('Bundesbank SDMX observation fields missing');
+  const sep=lines[header].includes(';')?';':',';
+  const cells=l=>l.split(sep).map(x=>x.trim().replace(/^"|"$/g,''));
+  const h=cells(lines[header]),d=h.indexOf('TIME_PERIOD'),v=h.indexOf('OBS_VALUE');
+  if(d<0||v<0)throw Error('Bundesbank SDMX header changed');
+  return lines.slice(header+1).map(cells).map(x=>({date:x[d],value:rate(x[v])})).filter(x=>isDate(x.date)&&x.value!==null);
+ }
+ let germanHistory=[],germanError=null;
+ try{
+  const [two,ten]=await Promise.all([germanSeries('D.REN.EUR.A610.000000WT0202.A'),germanSeries('D.REN.EUR.A630.000000WT1010.A')]);
+  germanHistory=mergeTenors(two,ten);
+  if(!germanHistory.length)throw Error('No matched German benchmark observations');
+ }catch(e){germanError=String(e.message||e)}
+ germanHistory=normalized([...(previous.comparisonBenchmarks?.EUR?.history||[]),...germanHistory]);
+ const germanLatest=germanHistory.at(-1);
+ const germanAge=germanLatest?(todayMs-Date.parse(germanLatest.date+'T00:00:00Z'))/86400000:null;
+ output.comparisonBenchmarks={EUR:{provider:'Deutsche Bundesbank — German federal securities',source:deSource,kind:'sovereign_benchmark_yield',frequency:'daily',verified:!!germanLatest&&!germanError&&germanAge<=7,asOf:germanLatest?.date||null,history:germanHistory,error:germanError}};
+ console.log('Germany comparison benchmark:',germanLatest?.date||'unavailable',germanError||'');
+
 await fs.writeFile(file,JSON.stringify(output,null,2)+'\n');
 await fs.writeFile('public/data/yield-curve-status.json',JSON.stringify({schemaVersion:1,generatedAt:output.generatedAt,coverage:summary,health},null,2)+'\n');
 if(!summary.current)process.exitCode=1;
