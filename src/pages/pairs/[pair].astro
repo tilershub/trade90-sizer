@@ -10,6 +10,7 @@ import DivergenceHero from "../../components/Trade90DivergenceHero.astro";
 import policyModel from "../../../public/data/policy-outlook.json";
 import MacroComparison from "../../components/Trade90MacroComparison.svelte";
 import YieldCurve from "../../components/Trade90PairYieldSummary.astro";
+import {macroMetrics,periodLabel,isStale} from "../../lib/trade90-macro.js";
 import macroData from "../../../public/data/macro-history.json";
 import NextDecisions from "../../components/Trade90NextDecisions.svelte";
 import PolicyUpdates from "../../components/Trade90PolicyUpdates.svelte";
@@ -51,24 +52,33 @@ const dataPage={"@context":"https://schema.org","@type":"Dataset","@id":"https:/
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/pairs/">Currency pairs</a><span>›</span><span aria-current="page">{pair.label}</span></nav>
   <header class="pair-head">
    <div class="eyebrow">{names} · {pair.baseBank.short} vs {pair.quoteBank.short}{nickname && <> · “{nickname}”</>}</div>
-   <div class="headingline"><div><h1>{pair.label} Interest Rate Differential</h1><p class="pair-sub">{names} interest rates: {pair.baseBank.name} vs {pair.quoteBank.name}. Updated <time datetime={rateSnapshot.asOf}>{reportDate(rateSnapshot.asOf)}</time>.</p><p class="direct-answer">The {pair.label} policy-rate differential is <strong>{pair.signedBp>0?"+":""}{formatBp(pair.signedBp)} basis points</strong>: the {pair.baseBank.short} benchmark is {displayRate(pair.baseBank)} and the {pair.quoteBank.short} benchmark is {displayRate(pair.quoteBank)}{pair.higher==="Equal"?", so the two benchmarks are equal":", so "+pair.higher+" has the higher policy rate"}. Benchmark data last changed <time datetime={rateSnapshot.asOf}>{reportDate(rateSnapshot.asOf)}</time>.</p><p>Will that gap widen, narrow or remain uncertain over the next 90 days? Follow TRADE90's conditional research assessment and source-linked evidence below.</p></div><a class="otherpair" href="/pairs/">Explore all pairs →</a></div>
+   <div class="headingline"><div><h1>{pair.label} Interest Rate Differential</h1><p class="pair-sub">{names} · {pair.baseBank.short} vs {pair.quoteBank.short} · Policy rates, bond markets and macro research.</p></div><div class="pair-select"><label for="research-pair">Switch currency pair</label><select id="research-pair" aria-label="Switch currency pair">{allTrade90Pairs.map(p=><option value={pairUrl(p.symbol)} selected={p.symbol===pair.symbol}>{p.label}</option>)}</select><a class="otherpair" href="/pairs/">All 28 pairs →</a></div></div>
   </header>
-  <section class="section article-section" aria-labelledby="rate-answer">
-   <h2 id="rate-answer">What is the {pair.label} interest-rate difference?</h2>
-   <p>The published {pair.baseBank.short} benchmark is <strong>{displayRate(pair.baseBank)}</strong> and the {pair.quoteBank.short} benchmark is <strong>{displayRate(pair.quoteBank)}</strong>. The signed {pair.base} minus {pair.quote} differential is <strong>{pair.signedBp>0?"+":""}{formatBp(pair.signedBp)} basis points</strong>.</p>
-   <p>Calculation: ({formatPercent(pair.baseBank.rate)} − {formatPercent(pair.quoteBank.rate)}) × 100 = {formatBp(pair.signedBp)} basis points. {pair.base==="USD"||pair.quote==="USD" ? "The calculation uses the midpoint of the Fed’s target range." : "One percentage point equals 100 basis points."} A negative result means the quote currency has the higher benchmark; a positive result means the base currency does.</p>
-   <p>These are published policy benchmarks. Check each bank’s effective date and official source below before using the comparison.</p>
-   <RefreshStatus compact={true} client:visible />
-   <p><a href="#policy-outlook">Explore the conditional 90-day outlook ↓</a> · <a href="/learn/what-is-interest-rate-divergence/">How interest-rate divergence works →</a></p>
-  </section>
-  <DivergenceHero pair={pair} model={policyModel} snapshotDate={rateSnapshot.asOf}/>
+  <nav class="page-nav research-nav" aria-label="On this page"><a href="#policy-outlook">Overview</a><a href="#policy-rates">Policy rates</a><a href="#yield-curve">Bond yields</a><a href="#decisions">Key events</a><a href="#economy">Fundamentals</a><a href="#gap-history">Rate history</a><a href="#sources">Research &amp; sources</a></nav>
+  <DivergenceHero pair={pair} model={policyModel} snapshotDate={rateSnapshot.asOf} compact={true}/>
   
+  <div class="section-label" id="policy-rates"><span>01 · POLICY RATES</span><h2>Current policy-rate differential</h2></div>
   <section class="comparison" aria-label={"Official "+pair.label+" policy benchmark comparison"}>
     <div class="bank-card"><div class="card-label">BASE · {pair.base}</div><h2><a href={"/central-banks/"+pair.baseBank.short.toLowerCase()+"/"}>{pair.baseBank.short} · {pair.baseBank.name}</a></h2><div class="value">{displayRate(pair.baseBank)}</div><p>{displayBenchmark(pair.baseBank)}</p>{pair.baseBank.code==="USD"&&<p>{midpointNote(pair.baseBank)}</p>}<p>Effective {reportDate(pair.baseBank.effectiveDate)}</p><a href={pair.baseBank.source} target="_blank" rel="noopener noreferrer">Official {pair.baseBank.short} rate source ↗</a></div>
-    <div class="gap-card"><div class="card-label">SIGNED BASE − QUOTE GAP</div><div class="gap-value">{pair.signedBp>0?"+":""}{formatBp(pair.signedBp)} <small>bp</small></div><strong>{pair.higher==="Equal"?"Equal benchmarks":pair.higher+" has the higher selected benchmark"}</strong><p>Absolute difference: {formatBp(pair.absBp)} bp</p><p>This is not a forecast of the {pair.label} exchange rate or actual broker swap yield.</p></div>
+    <div class="gap-card"><div class="card-label">SIGNED BASE − QUOTE GAP</div><div class="gap-value">{pair.signedBp>0?"+":""}{formatBp(pair.signedBp)} <small>bp</small></div><strong>{pair.higher==="Equal"?"Equal benchmarks":pair.higher+" has the higher selected benchmark"}</strong><p>Absolute difference: {formatBp(pair.absBp)} bp</p><p>Base currency minus quote currency</p></div>
     <div class="bank-card"><div class="card-label">QUOTE · {pair.quote}</div><h2><a href={"/central-banks/"+pair.quoteBank.short.toLowerCase()+"/"}>{pair.quoteBank.short} · {pair.quoteBank.name}</a></h2><div class="value">{displayRate(pair.quoteBank)}</div><p>{displayBenchmark(pair.quoteBank)}</p>{pair.quoteBank.code==="USD"&&<p>{midpointNote(pair.quoteBank)}</p>}<p>Effective {reportDate(pair.quoteBank.effectiveDate)}</p><a href={pair.quoteBank.source} target="_blank" rel="noopener noreferrer">Official {pair.quoteBank.short} rate source ↗</a></div>
   </section>
   <p class="data-footnote">Benchmark dataset last changed {reportDate(rateSnapshot.asOf)}. Effective dates differ by bank; a successful source check does not necessarily mean a new decision was verified. This is a dated official-policy-rate comparison. <a href="/data-policy/">Review sources, update frequency and licensing →</a></p>
+  <div class="section-label"><span>02 · MARKET EXPECTATIONS</span><h2>Government bond yields</h2></div>
+  <YieldCurve pair={pair}/>
+
+  <div class="section-label"><span>03 · CATALYSTS</span><h2>Upcoming monetary policy decisions</h2></div>
+  <section class="section" id="decisions"><NextDecisions client:visible pair={pair}/></section>
+
+  <div class="section-label"><span>04 · FUNDAMENTALS</span><h2>Economic indicators</h2></div>
+  <section class="macro-snapshot" id="economy" aria-label="Latest economic observations">
+   <table><thead><tr><th scope="col">Indicator</th><th scope="col">{pair.base}</th><th scope="col">{pair.quote}</th></tr></thead><tbody>
+   {macroMetrics.map(metric=><tr><th scope="row">{metric.title}<small>{metric.unit}</small></th>{[pair.base,pair.quote].map(code=>{const s=macroData.countries?.[code]?.series?.[metric.key],point=s?.points?.at(-1);return <td><strong>{Number.isFinite(point?.value)?point.value.toFixed(2)+"%":"—"}</strong><small>{point?periodLabel(point.date,s.frequency):"Unavailable"}</small>{point&&(isStale(s)||["stale","refresh_failed"].includes(s.status))&&<small class="data-warning">Older / refresh failed</small>}</td>})}</tr>)}
+   </tbody></table><p>Latest published observations may have different reporting periods. Compare dates before interpreting.</p>
+  </section>
+  <details class="more-research macro-history" id="macro-history"><summary>Explore inflation, employment and GDP charts <span>Historical data · sources</span></summary>  <section class="section"><MacroComparison client:visible base={pair.base} quote={pair.quote} initialData={{...macroData,countries:{[pair.base]:macroData.countries[pair.base],[pair.quote]:macroData.countries[pair.quote]}}}/></section>
+</details>
+  <div class="section-label"><span>05 · RATE HISTORY</span><h2>Recent central-bank actions</h2></div>
   <section class="section article-section gap-moves" id="gap-history" aria-labelledby="gap-history-h">
    <h2 id="gap-history-h">How recent {pair.baseBank.short} and {pair.quoteBank.short} decisions moved the {pair.label} gap</h2>
    {latestMove && <p>{latestMove}</p>}
@@ -76,18 +86,30 @@ const dataPage={"@context":"https://schema.org","@type":"Dataset","@id":"https:/
     <tbody>{moves.map(d=><tr><td><time datetime={d.decisionDate}>{reportDate(d.decisionDate)}</time></td><td>{d.short}</td><td><a href={"/decisions/"+d.id+"/"}>{d.decision}</a></td><td>{d.gapEffectBp===null?"Not verified":d.gapEffectBp===0?"No change":signedBp(d.gapEffectBp)+" bp"}</td></tr>)}</tbody></table></div>}
    <p class="moves-note">A {pair.base} rate rise widens the gap in {pair.base}’s favour; a {pair.quote} rate rise moves it towards {pair.quote}. {nextDecision ? <>Next scheduled decision for this pair: <strong>{nextDecision.bank}</strong> on <time datetime={nextDecision.date}>{reportDate(nextDecision.date)}</time>.</> : null} <a href="/weekly/">Weekly digest of all 28 gaps →</a></p>
   </section>
-  <nav class="page-nav" aria-label="On this page"><a href="#gap-history">Gap history</a><a href="#policy-outlook">90-day outlook</a><a href="#economy">Macro analysis</a><a href="#yield-curve">Bond yields</a><a href="#decisions">Next decisions</a>{publishedResearch.length > 0 && <a href="#research">Research articles</a>}<a href="#pair-questions">Questions</a><a href="#sources">Sources &amp; methodology</a></nav>
-  <section class="section" id="economy"><MacroComparison client:visible base={pair.base} quote={pair.quote} initialData={{...macroData,countries:{[pair.base]:macroData.countries[pair.base],[pair.quote]:macroData.countries[pair.quote]}}}/></section>
-  <YieldCurve pair={pair}/>
-  <section class="section" id="decisions"><NextDecisions client:visible pair={pair}/></section>
+
+  <div class="section-label"><span>06 · RESEARCH LIBRARY</span><h2>Evidence, methodology and analysis</h2></div>
   {publishedResearch.length > 0 && <section class="section article-section" id="research"><div class="eyebrow">ORIGINAL RESEARCH · EDITORIAL REVIEWED</div><h2>Latest {pair.label} research</h2><div class="research-links">{publishedResearch.slice(0,6).map(article=><a href={researchUrl(article)}><strong>{article.title}</strong><span><time datetime={article.publishedAt}>{reportDate(article.publishedAt)}</time> · {article.summary}</span></a>)}</div></section>}
   <details class="more-research"><summary>Central-bank guidance and policy updates <span>Expand detailed evidence</span></summary><section class="section" id="guidance"><PairGuidance pair={pair}/></section><section class="section" id="updates"><PolicyUpdates pair={pair}/></section><section class="section" id="official-releases"><OfficialPublications client:visible pair={pair}/></section></details>
   <section class="section article-section" id="sources"><div class="eyebrow">INTERPRETATION &amp; SOURCES</div><h2>What the {pair.label} policy-rate gap means</h2><p>{explanation.summary}</p><h3>What could change the relative policy outlook?</h3><p>{explanation.developments}</p><h3>Why this gap is not a trade recommendation</h3><p>{explanation.nuances}</p><p>Macroeconomic pressure does not guarantee future central-bank decisions. The experimental policy evidence model does not predict spot currency prices. Read the <a href="/methodology/">methodology</a> and <a href="/data-policy/">source and update policy</a>.</p><details class="source-details" id="policy-evidence"><summary>View supporting bank evidence and official publications</summary><PolicyOutlook evidenceOnly={true} client:visible symbol={pair.symbol} initialData={{...policyModel,banks:{[pair.base]:policyModel.banks[pair.base],[pair.quote]:policyModel.banks[pair.quote]},pairs:{[pair.symbol]:policyModel.pairs[pair.symbol]}}}/><ul>{previous.map(item=><li><time datetime={item.publishedDate}>{reportDate(item.publishedDate)}</time> · <a href={item.source} target="_blank" rel="noopener noreferrer">{item.bank}: {item.title} ↗</a></li>)}</ul></details></section>
+  <section class="section article-section" aria-labelledby="rate-answer">
+   <h2 id="rate-answer">What is the {pair.label} interest-rate difference?</h2>
+   <p class="direct-answer">The published {pair.baseBank.short} benchmark is <strong>{displayRate(pair.baseBank)}</strong> and the {pair.quoteBank.short} benchmark is <strong>{displayRate(pair.quoteBank)}</strong>. The signed {pair.base} minus {pair.quote} differential is <strong>{pair.signedBp>0?"+":""}{formatBp(pair.signedBp)} basis points</strong>.</p>
+   <p>Calculation: ({formatPercent(pair.baseBank.rate)} − {formatPercent(pair.quoteBank.rate)}) × 100 = {formatBp(pair.signedBp)} basis points. {pair.base==="USD"||pair.quote==="USD" ? "The calculation uses the midpoint of the Fed’s target range." : "One percentage point equals 100 basis points."} A negative result means the quote currency has the higher benchmark; a positive result means the base currency does.</p>
+   <p>These are published policy benchmarks. Check each bank’s effective date and official source below before using the comparison.</p>
+   <RefreshStatus compact={true} client:visible />
+   <p><a href="#policy-outlook">Explore the conditional 90-day outlook ↓</a> · <a href="/learn/what-is-interest-rate-divergence/">How interest-rate divergence works →</a></p>
+  </section>
   <PairAnswers pair={pair} snapshotDate={reportDate(rateSnapshot.asOf)} latestMove={latestMove}/>
   <FtmoAffiliate/>
   <section class="section related"><div class="section-heading"><h2>Explore related currency pairs</h2><a href="/pairs/">All 28 pairs →</a></div><div class="related-links">{relevant.map(p=><a href={pairUrl(p.symbol)}><strong>{p.label}</strong><span>{p.signedBp>0?"+":""}{formatBp(p.signedBp)} bp</span></a>)}</div></section>
  <section class="section article-section"><h2>Understand this policy comparison</h2><ul>{relatedGuides.map(guide=><li><a href={"/learn/"+guide.slug+"/"}>{guide.title}</a></li>)}<li><a href="/learn/central-bank-policy-divergence-checklist/">Central-bank policy research checklist</a></li></ul></section>
  </main>
+ <script>
+ const select=document.querySelector<HTMLSelectElement>("#research-pair");
+ const bar=document.querySelector(".topbar");
+ if(bar){const sync=()=>document.documentElement.style.setProperty("--pair-topbar-height",bar.getBoundingClientRect().height+"px");sync();new ResizeObserver(sync).observe(bar);}
+ select?.addEventListener("change",()=>{if(select.value.startsWith("/pairs/"))window.location.assign(select.value)});
+ </script>
 </Layout>
 <style>
 .pair-page{padding-bottom:32px}
@@ -102,4 +124,13 @@ const dataPage={"@context":"https://schema.org","@type":"Dataset","@id":"https:/
 @media(max-width:850px){.comparison{grid-template-columns:1fr 1fr}.gap-card{grid-column:1/-1;grid-row:1}.related-links{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.pair-head{padding-top:21px}.headingline{display:block}.otherpair{display:inline-block}.comparison{grid-template-columns:1fr 1fr;gap:8px}.bank-card,.gap-card{padding:13px}.bank-card h2{font-size:.78rem;min-height:34px}.value{font-size:1.52rem}.gap-value{font-size:1.8rem}.section-heading{padding:16px 14px 8px}.article-section{padding:16px}.related-links{padding:8px 14px;grid-template-columns:1fr}.section-heading h2{font-size:1.15rem}}
 .research-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}.research-links a{display:flex;flex-direction:column;gap:7px;background:#182538;border:1px solid #334155;border-radius:10px;padding:15px;text-decoration:none}.research-links a strong{color:#f8fafc}.research-links a span{font-size:.8rem;color:#a5b4c8;line-height:1.6}.research-links a:hover{border-color:#60a5fa}@media(max-width:560px){.research-links{grid-template-columns:1fr}}
 .more-research{border:1px solid #334155;border-radius:12px;margin:20px 0;background:#101a2b}.more-research>summary,.source-details>summary{cursor:pointer;padding:18px 20px;color:#e2e8f0;font-weight:750;list-style-position:inside}.more-research>summary span{font-size:.76rem;color:#94a3b8;font-weight:400;margin-left:12px}.more-research[open]>summary{border-bottom:1px solid #334155}.more-research>.section{margin:12px}.source-details{margin-top:20px;border:1px solid #334155;border-radius:10px}.source-details>summary{font-size:.85rem}.source-details :global(.policy-section){margin:0}@media(max-width:560px){.more-research>summary{padding:14px}.more-research>summary span{display:block;margin:5px 0 0}.more-research>.section{margin:8px}}
+
+.pair-head{padding-bottom:10px}.headingline h1{font-size:clamp(1.7rem,3.3vw,2.6rem);margin:6px 0}.pair-head .pair-sub{font-size:.82rem!important;line-height:1.5}
+.pair-select{display:grid;gap:5px;min-width:145px;flex:none}.pair-select label{font-size:.72rem;color:var(--muted,#94a3b8);font-weight:700}.pair-select select{width:100%;min-height:40px;border:1px solid var(--line,#475569);border-radius:7px;background:var(--surface,#111c30);color:var(--ink,#f8fafc);padding:8px 12px;font:inherit}.pair-select .otherpair{margin:0;font-size:.75rem}
+.research-nav{position:sticky;top:var(--pair-topbar-height,64px);z-index:5;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin;margin:8px 0 13px;padding:8px 0;background:var(--bg,var(--surface,#101a2b));border-bottom:1px solid var(--line,#334155)}.research-nav a{flex:none;white-space:nowrap;background:var(--surface,#162338);color:var(--ink,#e2e8f0);border-color:var(--line,#475569);font-size:.78rem}
+.section-label{margin:27px 0 10px;scroll-margin-top:100px}.section-label span{font-size:.68rem;font-weight:800;letter-spacing:.09em;color:var(--blue,#60a5fa)}.section-label h2{font-size:1.3rem;margin:4px 0;color:var(--ink,#f8fafc);letter-spacing:-.02em}.section-label+.section{margin-top:0}
+.macro-snapshot{border:1px solid var(--line,#334155);border-radius:12px;background:var(--surface,#111c30);padding:4px 16px 12px;color:var(--ink,#f8fafc)}.macro-snapshot table{width:100%;border-collapse:collapse;table-layout:fixed}.macro-snapshot th,.macro-snapshot td{text-align:left;padding:11px 6px;border-bottom:1px solid var(--line,#334155);vertical-align:top}.macro-snapshot th:first-child{width:44%}.macro-snapshot thead th{font-size:.75rem;color:var(--muted,#94a3b8)}.macro-snapshot tbody th{font-size:.84rem}.macro-snapshot strong{font-variant-numeric:tabular-nums;font-size:1.05rem}.macro-snapshot small{display:block;font-size:.69rem;font-weight:400;line-height:1.45;color:var(--muted,#94a3b8);margin-top:4px;overflow-wrap:anywhere}.macro-snapshot p{font-size:.74rem;color:var(--muted,#94a3b8);margin:10px 0 0}.macro-snapshot .data-warning{color:var(--ink,#f8fafc)}.macro-history{margin-top:10px;scroll-margin-top:100px}
+@media(max-width:560px){.headingline{display:flex;flex-direction:column;gap:8px}.pair-select{display:flex;align-items:center;flex-wrap:wrap;width:100%;gap:8px}.pair-select select{width:auto;flex:1;min-width:90px}.pair-select label{font-size:.7rem}.research-nav{margin-top:4px}.section-label{margin-top:22px}.section-label h2{font-size:1.12rem}.macro-snapshot{padding:3px 9px 9px}.macro-snapshot th,.macro-snapshot td{padding:9px 4px}.macro-snapshot strong{font-size:.97rem}}
+
+.pair-page :global([id]){scroll-margin-top:calc(var(--pair-topbar-height,64px) + 62px)}
 </style>

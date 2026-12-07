@@ -56,6 +56,13 @@ const base="http://127.0.0.1:4321";
   assert.equal(await hero.count(),1);
   assert.match(await hero.locator("[data-outlook-label]").innerText(),/WIDENING|NARROWING|UNCERTAIN|UNCHANGED BIAS|UNAVAILABLE/);
   assert.equal(await page.locator(".comparison .bank-card").count(),2);
+  assert.equal(await page.locator('#research-pair option').count(),28,"All pair routes in quick selector");
+  assert.equal(await page.locator('.macro-snapshot tbody tr').count(),3,"Three economic indicators at a glance");
+  assert.equal(await page.locator('.macro-history').getAttribute('open'),null,"Long macro charts collapsed by default");
+  assert.equal(await page.locator('.driver-summary[open]').count(),0,"Detailed model evidence collapsed by default");
+  const ordered=await page.evaluate(()=>['policy-outlook','policy-rates','yield-curve','decisions','economy','gap-history','sources'].map(id=>document.getElementById(id).getBoundingClientRect().top+scrollY));
+  assert.ok(ordered.every((v,i)=>!i||v>ordered[i-1]),"Dashboard order must prioritize yields and events");
+
   const positions=await page.evaluate(()=>({hero:document.querySelector(".outlook-hero").getBoundingClientRect().top+scrollY,rates:document.querySelector(".comparison").getBoundingClientRect().top+scrollY}));
   assert.ok(positions.hero<positions.rates,"Policy conclusion should precede rate details");
   const displayedGap=Number((await page.locator(".gap-value").innerText()).replace(/[^0-9+.-]/g,""));
