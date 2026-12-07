@@ -1,9 +1,51 @@
 {
   "schemaVersion": 1,
   "kind": "official_discovered_publications",
-  "lastCompiledAt": "2026-12-07T02:38:53.071Z",
-  "lastSourceScanAt": "2026-12-07T02:38:53.071Z",
+  "lastCompiledAt": "2026-12-07T03:54:56.016Z",
+  "lastSourceScanAt": "2026-12-07T03:54:56.016Z",
   "items": [
+    {
+      "code": "JPY",
+      "bank": "BoJ",
+      "title": "Statement on Monetary Policy[PDF&nbsp;171KB]",
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260123a.pdf",
+      "firstSeenAt": "2026-12-07T03:54:56.016Z"
+    },
+    {
+      "code": "JPY",
+      "bank": "BoJ",
+      "title": "Statement on Monetary Policy[PDF&nbsp;169KB]",
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2025/k251030a.pdf",
+      "firstSeenAt": "2026-12-07T03:54:56.016Z"
+    },
+    {
+      "code": "NZD",
+      "bank": "RBNZ",
+      "title": "OCR 4.75% – Monetary restraint reduced as inflation converges to target",
+      "url": "https://www.rbnz.govt.nz/news-and-events/news/2024/10/ocr-4-75-monetary-restraint-reduced-as-inflation-converges-to-target",
+      "firstSeenAt": "2026-12-07T03:54:56.016Z"
+    },
+    {
+      "code": "NZD",
+      "bank": "RBNZ",
+      "title": "OCR 5.25% - Monetary restraint tempered as inflation converges on target",
+      "url": "https://www.rbnz.govt.nz/news-and-events/news/2024/08/ocr-5-25--monetary-restraint-tempered-as-inflation-converges-on-target",
+      "firstSeenAt": "2026-12-07T03:54:56.016Z"
+    },
+    {
+      "code": "NZD",
+      "bank": "RBNZ",
+      "title": "OCR 5.50% - Official Cash Rate to remain restrictive",
+      "url": "https://www.rbnz.govt.nz/news-and-events/news/2024/05/official-cash-rate-to-remain-restrictive",
+      "firstSeenAt": "2026-12-07T03:54:56.016Z"
+    },
+    {
+      "code": "NZD",
+      "bank": "RBNZ",
+      "title": "OCR 5.50% - Official Cash Rate remains unchanged",
+      "url": "https://www.rbnz.govt.nz/news-and-events/news/2024/04/official-cash-rate-remains-unchanged",
+      "firstSeenAt": "2026-12-07T03:54:56.016Z"
+    },
     {
       "code": "EUR",
       "bank": "ECB",
@@ -322,7 +364,7 @@
     {
       "code": "JPY",
       "bank": "BoJ",
-      "title": "Statement on Monetary Policy&nbsp;[PDF&nbsp;134KB]",
+      "title": "Statement on Monetary Policy[PDF&nbsp;134KB]",
       "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260319a.pdf",
       "firstSeenAt": "2026-10-17T15:19:59.331Z"
     },

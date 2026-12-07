@@ -5,10 +5,10 @@
     "assessedBanks": 5,
     "directlyVerifiedDecisions": 5,
     "flaggedNewOfficialDecisions": 0,
-    "checkedAt": "2026-12-07T02:38:55.081Z",
+    "checkedAt": "2026-12-07T03:54:58.418Z",
     "isEditorialReview": false
   },
-  "auditedAt": "2026-12-07T02:38:55.264Z",
+  "auditedAt": "2026-12-07T03:54:58.675Z",
   "disclaimer": "Audit time is when TRADE90 evaluated its saved datasets. It is NOT the time each source observation, benchmark or analyst note was verified.",
   "categories": {
     "macro": {
@@ -24,25 +24,25 @@
       "status": "checked"
     },
     "sourceDiscovery": {
-      "checkedAt": "2026-12-07T02:38:53.071Z",
+      "checkedAt": "2026-12-07T03:54:56.016Z",
       "okCount": 8,
       "total": 8,
       "status": "checked"
     },
     "rateDecisionChecks": {
-      "checkedAt": "2026-12-07T02:38:53.228Z",
+      "checkedAt": "2026-12-07T03:54:56.153Z",
       "okCount": 5,
       "total": 8,
       "status": "partial"
     },
     "model": {
-      "generatedAt": "2026-12-07T02:38:55.081Z",
+      "generatedAt": "2026-12-07T03:54:58.418Z",
       "activePairs": 28,
       "totalPairs": 28,
       "status": "checked"
     },
     "automatedPolicyReview": {
-      "checkedAt": "2026-12-07T02:38:55.081Z",
+      "checkedAt": "2026-12-07T03:54:58.418Z",
       "okCount": 5,
       "total": 8,
       "status": "partial"
@@ -102,57 +102,57 @@
     {
       "code": "AUD",
       "state": "Decision matches published benchmark",
-      "checkedAt": "2026-12-07T02:38:53.228Z",
+      "checkedAt": "2026-12-07T03:54:56.153Z",
       "source": "https://www.rba.gov.au/media-releases/2026/mr-26-30.html",
       "decisionDate": "2026-11-03",
-      "attemptedAt": "2026-12-07T02:38:53.228Z"
+      "attemptedAt": "2026-12-07T03:54:56.153Z"
     },
     {
       "code": "USD",
       "state": "Decision matches published benchmark",
-      "checkedAt": "2026-12-07T02:38:53.228Z",
+      "checkedAt": "2026-12-07T03:54:56.153Z",
       "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
       "decisionDate": "2026-10-28",
-      "attemptedAt": "2026-12-07T02:38:53.228Z"
+      "attemptedAt": "2026-12-07T03:54:56.153Z"
     },
     {
       "code": "GBP",
       "state": "Decision matches published benchmark",
-      "checkedAt": "2026-12-07T02:38:53.228Z",
+      "checkedAt": "2026-12-07T03:54:56.153Z",
       "source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026",
       "decisionDate": "2026-11-05",
-      "attemptedAt": "2026-12-07T02:38:53.228Z"
+      "attemptedAt": "2026-12-07T03:54:56.153Z"
     },
     {
       "code": "NZD",
-      "state": "No parseable decision in official feed",
-      "attemptedAt": "2026-12-07T02:38:53.228Z"
+      "state": "No safely verified new decision",
+      "attemptedAt": "2026-12-07T03:54:56.153Z"
     },
     {
       "code": "EUR",
       "state": "No parseable decision in official feed",
-      "attemptedAt": "2026-12-07T02:38:53.228Z"
+      "attemptedAt": "2026-12-07T03:54:56.153Z"
     },
     {
       "code": "CAD",
       "state": "Decision matches published benchmark",
-      "checkedAt": "2026-12-07T02:38:53.228Z",
+      "checkedAt": "2026-12-07T03:54:56.153Z",
       "source": "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/",
       "decisionDate": "2026-10-28",
-      "attemptedAt": "2026-12-07T02:38:53.228Z"
+      "attemptedAt": "2026-12-07T03:54:56.153Z"
     },
     {
       "code": "JPY",
       "state": "No parseable decision in official feed",
-      "attemptedAt": "2026-12-07T02:38:53.228Z"
+      "attemptedAt": "2026-12-07T03:54:56.153Z"
     },
     {
       "code": "CHF",
       "state": "Decision matches published benchmark",
-      "checkedAt": "2026-12-07T02:38:53.228Z",
+      "checkedAt": "2026-12-07T03:54:56.153Z",
       "source": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20260924",
       "decisionDate": "2026-09-24",
-      "attemptedAt": "2026-12-07T02:38:53.228Z"
+      "attemptedAt": "2026-12-07T03:54:56.153Z"
     }
   ]
 }
