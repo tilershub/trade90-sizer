@@ -65,3 +65,7 @@ assert.equal(nextPublicFeed(null,maliciousMonitor,"2026-10-18T00:00:00Z").items.
 assert.equal(nextPublicFeed(secondFeed,{sources:[],lastScanAt:"2026-10-17T07:00:00Z"},"2026-10-17T07:00:00Z").items.length,secondFeed.items.length,"Keep previous official sources through temporary downtime");
 
 console.log("8 bank source discovery guards, RSS/HTML parsing, initial baseline, changed links, fail-safe behavior verified.");
+
+// Date-only official ECB anchors must not be lost from decision discovery.
+const ecbDateOnly=extractOfficialLinks(`<a href="/press/pr/date/2026/html/ecb.mp261029~abc123.en.html">29 October 2026</a>`,SOURCES.find(s=>s.code==="EUR"));
+assert.equal(ecbDateOnly[0]?.title,"Monetary policy decisions");

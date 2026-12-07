@@ -46,8 +46,13 @@ export function extractOfficialLinks(body,source){
  if(typeof body!=="string"||body.length>3000000)throw Error("Invalid official source body");
  const links=[];
  const add=(name,href)=>{
-  const title=plain(name),url=verifiedSourceUrl(href,source);
-  if(!url||title.length<16||!relevant.test(title)||url===source.url)return;
+  const url=verifiedSourceUrl(href,source);
+  if(!url||url===source.url)return;
+  let title=plain(name);
+  // Official ECB decision listings can use only a date as anchor text.
+  // Exact, approved decision URLs identify the document type; rates still require verification.
+  if(source.code==="EUR" && /\/press\/pr\/date\/20\d{2}\/html\/ecb\.mp\d{6}~[^/]+\.en\.html$/i.test(new URL(url).pathname))title="Monetary policy decisions";
+  if(title.length<16||!relevant.test(title))return;
   if(new URL(url).pathname==="/")return;
   links.push({title,url});
  };
@@ -62,7 +67,8 @@ export function extractOfficialLinks(body,source){
    if(href)add(anchorText,href);
   }
  }
- return [...new Map(links.map(l=>[l.url,l])).values()].slice(0,16);
+ const priority=l=> /\/ecb\.mp\d{6}~|\/news\/20\d{2}\/\d{2}\/(?:ocr-|official-cash-rate)|\/mopo\/mpmdeci\/mpr_20\d{2}\/k\d{6}a\.pdf/i.test(new URL(l.url).pathname)?0:1;
+ return [...new Map(links.map(l=>[l.url,l])).values()].sort((a,b)=>priority(a)-priority(b)).slice(0,16);
 }
 export function nextSnapshot(previous,results,stamp){
  const old=new Map((previous?.sources||[]).map(x=>[x.code,x]));
@@ -129,7 +135,7 @@ export async function runMonitor({fetcher=fetch,now=()=>new Date().toISOString()
  const supplemental={
    EUR:["https://www.ecb.europa.eu/press/govcdec/mopo/html/index.en.html"],
    JPY:["https://www.boj.or.jp/en/mopo/mpmdeci/state_2026/"],
-   NZD:["https://www.rbnz.govt.nz/monetary-policy/monetary-policy-decisions","https://www.rbnz.govt.nz/monetary-policy/about-monetary-policy/the-official-cash-rate"]
+   NZD:["https://www.rbnz.govt.nz/monetary-policy/monetary-policy-decisions","https://www.rbnz.govt.nz/monetary-policy/about-monetary-policy/the-official-cash-rate","https://www.rbnz.govt.nz/hub/home"]
  };
  for(const s of SOURCES){
    results[s.code]=await scanOne(s,fetcher);

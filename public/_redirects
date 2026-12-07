@@ -1,5 +1,5 @@
-# Canonical host and retired guide alias. Preserve path on www requests.
-https://www.tradeninety.com/* https://tradeninety.com/:splat 301
+# Canonical host redirects are managed by Cloudflare Rules; Pages _redirects supports relative paths only.
+# Retired guide aliases.
 /learn/interest-rate-divergence /learn/what-is-interest-rate-divergence/ 301
 /learn/interest-rate-divergence/ /learn/what-is-interest-rate-divergence/ 301
 /learn /learn/ 301
