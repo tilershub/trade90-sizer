@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T10:53:09.001Z",
+  "generatedAt": "2026-12-07T17:35:02.551Z",
   "coverage": {
     "total": 8,
-    "current": 6,
-    "stale": 1,
+    "current": 5,
+    "stale": 2,
     "unavailable": 1
   },
   "health": {
@@ -15,19 +15,19 @@
       "frequency": "daily",
       "latestObservation": "2026-12-03",
       "historyPoints": 231,
-      "checkedAt": "2026-12-07T10:53:09.001Z",
+      "checkedAt": "2026-12-07T17:35:02.551Z",
       "error": null,
       "observationAgeDays": 4
     },
     "EUR": {
-      "status": "current",
+      "status": "stale_or_source_failed",
       "source": "https://data.ecb.europa.eu/data/datasets/YC",
       "kind": "fitted_sovereign_spot",
       "frequency": "daily",
       "latestObservation": "2026-12-03",
       "historyPoints": 400,
-      "checkedAt": "2026-12-07T10:53:09.001Z",
-      "error": null,
+      "checkedAt": "2026-12-07T17:35:02.551Z",
+      "error": "The operation was aborted due to timeout",
       "observationAgeDays": 4
     },
     "GBP": {
@@ -37,7 +37,7 @@
       "frequency": "daily",
       "latestObservation": "2026-12-04",
       "historyPoints": 46,
-      "checkedAt": "2026-12-07T10:53:09.001Z",
+      "checkedAt": "2026-12-07T17:35:02.551Z",
       "error": null,
       "observationAgeDays": 3
     },
@@ -48,7 +48,7 @@
       "frequency": "daily",
       "latestObservation": "2026-12-04",
       "historyPoints": 44,
-      "checkedAt": "2026-12-07T10:53:09.001Z",
+      "checkedAt": "2026-12-07T17:35:02.551Z",
       "error": null,
       "observationAgeDays": 3
     },
@@ -59,7 +59,7 @@
       "frequency": "weekly_publication",
       "latestObservation": "2026-12-02",
       "historyPoints": 400,
-      "checkedAt": "2026-12-07T10:53:09.001Z",
+      "checkedAt": "2026-12-07T17:35:02.551Z",
       "error": null,
       "observationAgeDays": 5
     },
@@ -70,7 +70,7 @@
       "frequency": "daily",
       "latestObservation": null,
       "historyPoints": 0,
-      "checkedAt": "2026-12-07T10:53:09.001Z",
+      "checkedAt": "2026-12-07T17:35:02.551Z",
       "error": "RBNZ B2 spreadsheet: HTTP Error 403: Forbidden; HTML: HTTP 403 at www.rbnz.govt.nz",
       "observationAgeDays": null
     },
@@ -79,11 +79,11 @@
       "source": "https://www.bankofcanada.ca/rates/interest-rates/canadian-bonds/",
       "kind": "sovereign_benchmark_yield",
       "frequency": "daily",
-      "latestObservation": "2026-12-03",
+      "latestObservation": "2026-12-04",
       "historyPoints": 400,
-      "checkedAt": "2026-12-07T10:53:09.001Z",
+      "checkedAt": "2026-12-07T17:35:02.551Z",
       "error": null,
-      "observationAgeDays": 4
+      "observationAgeDays": 3
     },
     "CHF": {
       "status": "stale_or_source_failed",
@@ -92,7 +92,7 @@
       "frequency": "monthly",
       "latestObservation": "2025-07-01",
       "historyPoints": 7,
-      "checkedAt": "2026-12-07T10:53:09.001Z",
+      "checkedAt": "2026-12-07T17:35:02.551Z",
       "error": null,
       "observationAgeDays": 524
     }
