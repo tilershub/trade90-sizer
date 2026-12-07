@@ -8,21 +8,26 @@
  let tenor='2Y', range=90, mode='yields';
  const names={EUR:'Germany',USD:'USA',GBP:'UK',JPY:'Japan',CAD:'Canada',AUD:'Australia',NZD:'New Zealand',CHF:'Switzerland'};
  const day=86400000;
+ const sovereignKinds=new Set(["sovereign_benchmark_yield","sovereign_par_yield","sovereign_constant_maturity","sovereign_assessed_yield","fitted_sovereign_spot"]);
  const fmt=(v,spread=false)=>Number.isFinite(v)?(spread&&v>0?'+':'')+v.toFixed(spread?1:2)+(spread?' bp':'%'):'Unavailable';
  const dateMs=d=>Date.parse(d+'T00:00:00Z');
  $: a=curveAt(baseData,asOf);
  $: b=curveAt(quoteData,asOf);
  $: current=a.status==='current'&&b.status==='current';
  $: compatible=Boolean(baseData?.kind&&quoteData?.kind&&baseData.kind===quoteData.kind&&baseData.kind!=='unclassified');
- $: germanUS=[baseCode,quoteCode].includes('EUR')&&[baseCode,quoteCode].includes('USD')&&[baseData?.kind,quoteData?.kind].includes('sovereign_benchmark_yield')&&[baseData?.kind,quoteData?.kind].includes('sovereign_par_yield');
- $: canSpread=compatible||germanUS;
+ $: canSpread=sovereignKinds.has(baseData?.kind)&&sovereignKinds.has(quoteData?.kind)&&baseData?.frequency!=='monthly'&&quoteData?.frequency!=='monthly';
  $: end=dateMs(asOf.slice(0,10));
  $: start=end-range*day;
  $: ah=normalizeYieldHistory(baseData?.history).filter(r=>dateMs(r.date)>=start&&dateMs(r.date)<=end);
  $: bh=normalizeYieldHistory(quoteData?.history).filter(r=>dateMs(r.date)>=start&&dateMs(r.date)<=end);
- $: lookup=new Map(bh.map(r=>[r.date,r[tenor]]));
- $: matched=canSpread?ah.filter(r=>lookup.has(r.date)).map(r=>({date:r.date,value:(r[tenor]-lookup.get(r.date))*100})):[];
- $: latest=matched.at(-1);
+ function matchedHistory(baseRows,quoteRows,maturity,allowed){
+  if(!allowed)return [];
+  const quoteByDate=new Map(quoteRows.map(r=>[r.date,r[maturity]]));
+  return baseRows.filter(r=>quoteByDate.has(r.date)).map(r=>({date:r.date,value:Math.round((r[maturity]-quoteByDate.get(r.date))*1000)/10}));
+ }
+ $: allMatched=matchedHistory(normalizeYieldHistory(baseData?.history),normalizeYieldHistory(quoteData?.history),tenor,canSpread);
+ $: matched=allMatched.filter(r=>dateMs(r.date)>=start&&dateMs(r.date)<=end);
+ $: latest=allMatched.filter(r=>dateMs(r.date)<=end).at(-1);
  $: liveSpread=current&&latest&&end-dateMs(latest.date)<=7?latest.value:null;
  $: series=mode==='spread'?[{name:baseCode+' − '+quoteCode,color:'#a78bfa',rows:matched}]:[{name:names[baseCode],color:'#22c55e',rows:ah.map(r=>({date:r.date,value:r[tenor]}))},{name:names[quoteCode],color:'#60a5fa',rows:bh.map(r=>({date:r.date,value:r[tenor]}))}];
  $: values=series.flatMap(s=>s.rows.map(r=>r.value));
@@ -36,9 +41,9 @@
  function path(rows,s,e,l,h){
   return rows.map((r,i)=>(i?'L':'M')+x(r.date,s,e).toFixed(2)+' '+y(r.value,l,h).toFixed(2)).join(' ');
  }
- $: change=latest&&matched.length>1?latest.value-matched[0].value:null;
+ $: change=matched.length>1?matched.at(-1).value-matched[0].value:null;
 </script>
-<section class="comparison" aria-label="Government bond yield comparison">
+<section class="pair-bond-comparison" aria-label="Government bond yield comparison">
  <h3>Government Bond Yield Comparison</h3>
  <p class="intro">Historical sovereign yields · {names[baseCode]} vs {names[quoteCode]} · percent per annum</p>
  <div class="controls">
@@ -49,10 +54,10 @@
  <div class="stats">
   <div><small>{names[baseCode]} {tenor}</small><strong class="base">{a.status==='current'?fmt(a.yields[tenor]):'Unavailable'}</strong><small>{a.date||'No observations'} · {a.status}</small></div>
   <div><small>{names[quoteCode]} {tenor}</small><strong class="quote">{b.status==='current'?fmt(b.yields[tenor]):'Unavailable'}</strong><small>{b.date||'No observations'} · {b.status}</small></div>
-  <div><small>{germanUS?'Indicative ':''}Base − quote spread</small><strong>{fmt(liveSpread,true)}</strong><small>{Number.isFinite(liveSpread)?latest.date:'No verified recent matched date'}</small></div>
+  <div><small>{!compatible?'Indicative ':''}Base − quote spread</small><strong>{fmt(liveSpread,true)}</strong><small>{Number.isFinite(liveSpread)?latest.date:'No verified recent matched date'}</small></div>
  </div>
  {#if mode==='spread'&&!canSpread}
-  <p class="note">Spread withheld because source yield definitions differ or data is missing. Select yield comparison to view the individual histories.</p>
+  <p class="note">Spread withheld because comparable dated observations are unavailable. Select yield comparison to view the individual histories.</p>
  {:else if values.length}
   <div class="legend">{#each series as s}<span><i style:background={s.color}></i>{s.name} {tenor}</span>{/each}</div>
   <svg viewBox="0 0 640 225" role="img" aria-label={mode==='spread'?'Historical matched-date yield differential':'Historical government bond yields'}>
@@ -70,16 +75,16 @@
    <text x="58" y="214">{new Date(start).toISOString().slice(0,10)}</text>
    <text x="622" y="214" text-anchor="end">{asOf.slice(0,10)}</text>
   </svg>
-  {#if mode==='spread'&&Number.isFinite(change)}<p class="note">Change over available matched observations: <strong>{fmt(change,true)}</strong> ({matched[0].date} to {latest.date}).</p>{/if}
+  {#if mode==='spread'&&Number.isFinite(change)}<p class="note">Change over available matched observations: <strong>{fmt(change,true)}</strong> ({matched[0].date} to {matched.at(-1).date}).</p>{/if}
  {:else}
   <p class="note">No observations in the selected period. Try a longer period. Missing data is never estimated.</p>
  {/if}
- {#if !current}<p class="note">Historical observations may be displayed, but stale or unverified series are not treated as current.</p>{/if}
- {#if germanUS}<p class="note">Germany uses current Federal securities; USA uses Treasury par yields. Their matched-date difference is indicative only, not an identical-instrument spread.</p>{:else if !compatible}<p class="note">Source definitions differ; individual yield histories are shown for context only.</p>{/if}
+ {#if !current}<p class="note">Historical observations may be displayed, but stale or unverified series are not treated as current. {#if a.status!=='current'&&baseData?.error}{names[baseCode]}: source unavailable or permission pending. {/if}{#if b.status!=='current'&&quoteData?.error}{names[quoteCode]}: source unavailable or permission pending.{/if}</p>{/if}
+ {#if canSpread&&!compatible}<p class="note">Indicative comparison only: sovereign yield definitions, compounding, issuer and calculation conventions differ. Not an identical-instrument spread.</p>{:else if !canSpread}<p class="note">Spread unavailable: missing series, unclassified instruments or monthly observations cannot be matched as daily observations.</p>{/if}
  <p class="note">Sources: {#if baseData?.source}<a href={baseData.source}>{baseData.provider||names[baseCode]}</a>{:else}{names[baseCode]} data unavailable{/if} · {#if quoteData?.source}<a href={quoteData.source}>{quoteData.provider||names[quoteCode]}</a>{:else}{names[quoteCode]} data unavailable{/if}. Lines connect observed dates only; no missing yields are imputed. Germany is a sovereign proxy for EUR, not the euro-area aggregate. This evidence does not change the 90-day policy model.</p>
 </section>
 <style>
- .comparison{margin:16px 0;padding:14px;border:1px solid #475569;border-radius:10px;color:inherit}
+ .pair-bond-comparison{margin:16px 0;padding:14px;border:1px solid #475569;border-radius:10px;color:inherit}
  h3{font-size:1rem;margin:0;color:inherit}.intro,.note,small{font-size:.75rem;line-height:1.5;color:inherit;opacity:.85}
  .controls,.stats{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
  label{display:flex;flex-direction:column;gap:4px;font-size:.75rem;flex:1;min-width:95px}

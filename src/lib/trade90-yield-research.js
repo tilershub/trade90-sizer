@@ -19,7 +19,7 @@ export function curveAt(currencyData,now=new Date().toISOString()){
  const today=now.slice(0,10);
  if(!latest||!validDate(today)||latest.date>today)return {status:'missing',date:null,slopeBp:null,history:rows};
  const age=daysBetween(today,latest.date);
- const limit=currencyData.frequency==='monthly'?50:currencyData.frequency==='weekly_publication'?12:YIELD_MAX_AGE_DAYS;
+ const limit=['monthly','monthly_publication'].includes(currencyData.frequency)?50:currencyData.frequency==='weekly_publication'?12:YIELD_MAX_AGE_DAYS;
  const sourceAge=!currencyData.verified||age>limit?'stale':'current';
  return {status:sourceAge,date:latest.date,ageDays:age,history:rows,
   yields:{'2Y':latest['2Y'],'10Y':latest['10Y']},
