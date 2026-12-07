@@ -1,9 +1,11 @@
 ---
+import BondComparison from "./Trade90PairBondComparison.svelte";
 import yieldData from "../data/trade90-yield-curves.json";
 import {curveAt,pairYieldSpread} from "../lib/trade90-yield-research.js";
 const {pair}=Astro.props;
 const now=new Date().toISOString();
 const base=curveAt(yieldData.currencies?.[pair.base],now),quote=curveAt(yieldData.currencies?.[pair.quote],now);
+const comparisonData=code=>code==="EUR"?yieldData.comparisonBenchmarks?.EUR||null:yieldData.currencies?.[code]||null;
 const both=base.status==="current"&&quote.status==="current";
 const diff2=both?pairYieldSpread(yieldData.currencies?.[pair.base],yieldData.currencies?.[pair.quote],"2Y",now):null;
 const delta=v=>Number.isFinite(v)?(v>0?"+":"")+Math.round(v)+" bp":"Not available";
@@ -24,6 +26,7 @@ const percent=v=>Number.isFinite(v)?v.toFixed(2)+"%":"—";
  </> : <>
   <p class="bond-note">Full paired yield comparison is not available yet. {pair.base}: {base.status==="current"?"verified "+base.date:base.status}; {pair.quote}: {quote.status==="current"?"verified "+quote.date:quote.status}. Historical or missing observations are not presented as current spreads.</p>
  </>}
+ <BondComparison client:visible baseCode={pair.base} quoteCode={pair.quote} baseData={comparisonData(pair.base)} quoteData={comparisonData(pair.quote)} asOf={now}/>
  <p class="bond-disclaimer">Bond yields may react to expectations, liquidity and term premiums. They are <strong>not inputs</strong> to TRADE90's 90-day policy-rate divergence classification.</p>
 </section>
 <style>
