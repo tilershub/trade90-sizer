@@ -2,7 +2,7 @@
 import {evidenceLabel,explainPair} from '../lib/trade90-research-presentation.js';
 import {formatBp} from "../lib/trade90-rates.js";
 import {getNextPolicyDecisions} from "../data/trade90-decision-calendar.js";
-const {pair,model,snapshotDate}=Astro.props;
+const {pair,model,snapshotDate,compact=false}=Astro.props;
 const outlook=model?.pairs?.[pair.symbol],base=model?.banks?.[pair.base],quote=model?.banks?.[pair.quote];
 const until=Date.parse(outlook?.expiresAt||"");
 const valid=Number.isFinite(until)&&until>Date.now();
@@ -25,7 +25,7 @@ const day=v=>v&&Number.isFinite(Date.parse(v+"T12:00:00Z"))?new Date(v+"T12:00:0
 const currentGap=(pair.signedBp>0?"+":"")+formatBp(pair.signedBp);
 const catalysts=getNextPolicyDecisions(pair,new Date().toISOString().slice(0,10)).filter(x=>x.date).slice(0,2);
 ---
-<section class:list={["outlook-hero","state-"+state]} id="policy-outlook" aria-label={pair.label+" 90-day policy-rate divergence outlook"} data-divergence-hero data-expires-at={outlook?.expiresAt||""}>
+<section class:list={["outlook-hero","state-"+state,compact&&"compact-overview"]} id="policy-outlook" aria-label={pair.label+" 90-day policy-rate divergence outlook"} data-divergence-hero data-expires-at={outlook?.expiresAt||""}>
  <div class="topline">
   <span class="eyebrow">TRADE90 RESEARCH · 90-DAY POLICY DIVERGENCE</span>
 
@@ -48,12 +48,12 @@ const catalysts=getNextPolicyDecisions(pair,new Date().toISOString().slice(0,10)
   <strong>Why this assessment?</strong>
   <p data-outlook-reason>{valid?outlook?.reason||presentation.meaning:"Assessment expired. Fresh validated evidence is required before displaying a direction."}</p>
  </div>
- {valid && <section class="driver-summary" aria-label="Economic drivers behind this assessment">
+ {valid && <details class="driver-summary" open={!compact}><summary>Economic drivers and counter-evidence</summary><section aria-label="Economic drivers behind this assessment">
   <h3>What drives this view?</h3><p>{explanation.summary}</p>
   <div class="evidence-table"><table><caption>Economic-pressure contributions · research points, not basis points</caption><thead><tr><th scope="col">Pillar</th><th scope="col">{pair.base}</th><th scope="col">{pair.quote}</th></tr></thead><tbody>{explanation.rows.map(row=><tr><th scope="row">{row.label}</th><td>{row.base??"—"}</td><td>{row.quote??"—"}</td></tr>)}</tbody></table></div>
   <div class="driver-observations">{[base,quote].map(bank=><div><h4>{bank?.currency} · Evidence used</h4><ul>{(bank?.drivers||[]).map(d=><li><strong>{d.metric}:</strong> {d.text}. {Number(d.latest.value).toFixed(2)}% ({d.frequency==='Quarterly'?d.latest.date.slice(0,4)+' Q'+(Math.floor((Number(d.latest.date.slice(5,7))-1)/3)+1):d.latest.date.slice(0,7)}) · <a href={d.source} target="_blank" rel="noopener noreferrer">Source ↗</a></li>)}</ul></div>)}</div>
   <details><summary>Counter-evidence &amp; what would change this view</summary><p>{explanation.counter}</p><ul>{[base,quote].flatMap(bank=>(bank?.cautions||[]).map(note=><li>{bank.currency}: {note}</li>))}</ul><p>{explanation.conditions}</p></details>
- </section>}
+ </section></details>}
  {steps && <details class="workflow-details"><summary>How the model combines the evidence</summary><section class="workflow-evidence" aria-label="Three-stage macro and central-bank evidence workflow">
    <h3>How TRADE90 reached this assessment</h3>
    <div class="workflow-grid">
@@ -142,4 +142,7 @@ const catalysts=getNextPolicyDecisions(pair,new Date().toISOString().slice(0,10)
 @media(max-width:380px){.bank-biases{grid-template-columns:1fr}.rate-fact span{font-size:.68rem}}
 .signal-heading{display:flex;align-items:center;gap:14px;min-width:0}.signal-icon{display:grid;place-items:center;flex:none;width:66px;height:66px;border-radius:16px;background:color-mix(in srgb,var(--signal) 13%,transparent);border:1px solid var(--signal);color:var(--signal);font-size:2.6rem;font-weight:800;line-height:1}.state-widening{--signal:#34d399}.state-narrowing{--signal:#fbbf24}.state-unclear,.state-unchanged,.state-unavailable,.is-expired{--signal:#94a3b8}@media(max-width:560px){.signal-heading{gap:10px}.signal-icon{width:48px;height:48px;border-radius:12px;font-size:2rem}.signal-heading .result{font-size:clamp(1.95rem,8vw,3rem)}}
 .workflow-evidence{margin:12px 0;padding:15px;border:1px solid #334155;border-radius:10px;background:#101d30}.workflow-evidence h3{margin:0 0 12px;font-size:.92rem;color:#f8fafc}.workflow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.workflow-grid>div{min-width:0;border:1px solid #334155;border-radius:8px;padding:10px;background:#14263c}.workflow-grid span{display:block;color:#93c5fd;font-size:.62rem;font-weight:800;letter-spacing:.045em}.workflow-grid strong{display:block;color:#f8fafc;font-size:.83rem;margin:5px 0}.workflow-grid small{display:block;color:#b8c8db;font-size:.72rem;line-height:1.55}.market-prices,.candidate-note{margin:11px 0 0;font-size:.76rem;line-height:1.6;color:#cbd5e1}.market-prices a{color:#bfdbfe}.candidate-note strong{color:#e2e8f0}@media(max-width:850px){.workflow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:450px){.workflow-grid{grid-template-columns:1fr 1fr}.workflow-evidence{padding:10px}.workflow-grid>div{padding:8px}}
+
+.compact-overview .result{font-size:clamp(1.8rem,4vw,3rem)}.compact-overview .signal-icon{width:48px;height:48px;border-radius:10px;font-size:1.9rem}.compact-overview .driver-summary{border-top:1px solid var(--line,#334155);margin:10px 0 4px}.compact-overview .driver-summary>summary{color:var(--blue,#93c5fd)}.compact-overview .prompt{font-size:.76rem}.compact-overview .hero-main{margin:8px 0}.compact-overview .research-type{font-size:.76rem;padding:4px 8px}.compact-overview .result-description{font-size:1rem}.compact-overview .workflow-details{margin:4px 0}.compact-overview .workflow-details>summary{color:var(--blue,#93c5fd)}.compact-overview .rate-fact{width:200px}.compact-overview .rate-fact strong{font-size:1.65rem}.compact-overview .hero-bottom{gap:12px}
+@media(max-width:750px){.compact-overview .rate-fact{width:auto}.compact-overview .result{font-size:clamp(1.65rem,8vw,2.35rem)}.compact-overview .signal-icon{width:42px;height:42px}.compact-overview .hero-main{gap:9px}}
 </style>
