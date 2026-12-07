@@ -71,12 +71,12 @@ const dataPage={"@context":"https://schema.org","@type":"Dataset","@id":"https:/
   <section class="section" id="decisions"><NextDecisions client:visible pair={pair}/></section>
 
   <div class="section-label"><span>04 · FUNDAMENTALS</span><h2>Economic indicators</h2></div>
-  <section class="macro-snapshot" aria-label="Latest economic observations">
+  <section class="macro-snapshot" id="economy" aria-label="Latest economic observations">
    <table><thead><tr><th scope="col">Indicator</th><th scope="col">{pair.base}</th><th scope="col">{pair.quote}</th></tr></thead><tbody>
    {macroMetrics.map(metric=><tr><th scope="row">{metric.title}<small>{metric.unit}</small></th>{[pair.base,pair.quote].map(code=>{const s=macroData.countries?.[code]?.series?.[metric.key],point=s?.points?.at(-1);return <td><strong>{Number.isFinite(point?.value)?point.value.toFixed(2)+"%":"—"}</strong><small>{point?periodLabel(point.date,s.frequency):"Unavailable"}</small>{point&&(isStale(s)||["stale","refresh_failed"].includes(s.status))&&<small class="data-warning">Older / refresh failed</small>}</td>})}</tr>)}
    </tbody></table><p>Latest published observations may have different reporting periods. Compare dates before interpreting.</p>
   </section>
-  <details class="more-research macro-history" id="economy"><summary>Explore inflation, employment and GDP charts <span>Historical data · sources</span></summary>  <section class="section"><MacroComparison client:visible base={pair.base} quote={pair.quote} initialData={{...macroData,countries:{[pair.base]:macroData.countries[pair.base],[pair.quote]:macroData.countries[pair.quote]}}}/></section>
+  <details class="more-research macro-history" id="macro-history"><summary>Explore inflation, employment and GDP charts <span>Historical data · sources</span></summary>  <section class="section"><MacroComparison client:visible base={pair.base} quote={pair.quote} initialData={{...macroData,countries:{[pair.base]:macroData.countries[pair.base],[pair.quote]:macroData.countries[pair.quote]}}}/></section>
 </details>
   <div class="section-label"><span>05 · RATE HISTORY</span><h2>Recent central-bank actions</h2></div>
   <section class="section article-section gap-moves" id="gap-history" aria-labelledby="gap-history-h">
@@ -93,7 +93,7 @@ const dataPage={"@context":"https://schema.org","@type":"Dataset","@id":"https:/
   <section class="section article-section" id="sources"><div class="eyebrow">INTERPRETATION &amp; SOURCES</div><h2>What the {pair.label} policy-rate gap means</h2><p>{explanation.summary}</p><h3>What could change the relative policy outlook?</h3><p>{explanation.developments}</p><h3>Why this gap is not a trade recommendation</h3><p>{explanation.nuances}</p><p>Macroeconomic pressure does not guarantee future central-bank decisions. The experimental policy evidence model does not predict spot currency prices. Read the <a href="/methodology/">methodology</a> and <a href="/data-policy/">source and update policy</a>.</p><details class="source-details" id="policy-evidence"><summary>View supporting bank evidence and official publications</summary><PolicyOutlook evidenceOnly={true} client:visible symbol={pair.symbol} initialData={{...policyModel,banks:{[pair.base]:policyModel.banks[pair.base],[pair.quote]:policyModel.banks[pair.quote]},pairs:{[pair.symbol]:policyModel.pairs[pair.symbol]}}}/><ul>{previous.map(item=><li><time datetime={item.publishedDate}>{reportDate(item.publishedDate)}</time> · <a href={item.source} target="_blank" rel="noopener noreferrer">{item.bank}: {item.title} ↗</a></li>)}</ul></details></section>
   <section class="section article-section" aria-labelledby="rate-answer">
    <h2 id="rate-answer">What is the {pair.label} interest-rate difference?</h2>
-   <p>The published {pair.baseBank.short} benchmark is <strong>{displayRate(pair.baseBank)}</strong> and the {pair.quoteBank.short} benchmark is <strong>{displayRate(pair.quoteBank)}</strong>. The signed {pair.base} minus {pair.quote} differential is <strong>{pair.signedBp>0?"+":""}{formatBp(pair.signedBp)} basis points</strong>.</p>
+   <p class="direct-answer">The published {pair.baseBank.short} benchmark is <strong>{displayRate(pair.baseBank)}</strong> and the {pair.quoteBank.short} benchmark is <strong>{displayRate(pair.quoteBank)}</strong>. The signed {pair.base} minus {pair.quote} differential is <strong>{pair.signedBp>0?"+":""}{formatBp(pair.signedBp)} basis points</strong>.</p>
    <p>Calculation: ({formatPercent(pair.baseBank.rate)} − {formatPercent(pair.quoteBank.rate)}) × 100 = {formatBp(pair.signedBp)} basis points. {pair.base==="USD"||pair.quote==="USD" ? "The calculation uses the midpoint of the Fed’s target range." : "One percentage point equals 100 basis points."} A negative result means the quote currency has the higher benchmark; a positive result means the base currency does.</p>
    <p>These are published policy benchmarks. Check each bank’s effective date and official source below before using the comparison.</p>
    <RefreshStatus compact={true} client:visible />
@@ -106,6 +106,8 @@ const dataPage={"@context":"https://schema.org","@type":"Dataset","@id":"https:/
  </main>
  <script>
  const select=document.querySelector<HTMLSelectElement>("#research-pair");
+ const bar=document.querySelector(".topbar");
+ if(bar){const sync=()=>document.documentElement.style.setProperty("--pair-topbar-height",bar.getBoundingClientRect().height+"px");sync();new ResizeObserver(sync).observe(bar);}
  select?.addEventListener("change",()=>{if(select.value.startsWith("/pairs/"))window.location.assign(select.value)});
  </script>
 </Layout>
@@ -125,8 +127,10 @@ const dataPage={"@context":"https://schema.org","@type":"Dataset","@id":"https:/
 
 .pair-head{padding-bottom:10px}.headingline h1{font-size:clamp(1.7rem,3.3vw,2.6rem);margin:6px 0}.pair-head .pair-sub{font-size:.82rem!important;line-height:1.5}
 .pair-select{display:grid;gap:5px;min-width:145px;flex:none}.pair-select label{font-size:.72rem;color:var(--muted,#94a3b8);font-weight:700}.pair-select select{width:100%;min-height:40px;border:1px solid var(--line,#475569);border-radius:7px;background:var(--surface,#111c30);color:var(--ink,#f8fafc);padding:8px 12px;font:inherit}.pair-select .otherpair{margin:0;font-size:.75rem}
-.research-nav{position:sticky;top:0;z-index:5;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin;margin:8px 0 13px;padding:8px 0;background:var(--bg,var(--surface,#101a2b));border-bottom:1px solid var(--line,#334155)}.research-nav a{flex:none;white-space:nowrap;background:var(--surface,#162338);color:var(--ink,#e2e8f0);border-color:var(--line,#475569);font-size:.78rem}
+.research-nav{position:sticky;top:var(--pair-topbar-height,64px);z-index:5;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin;margin:8px 0 13px;padding:8px 0;background:var(--bg,var(--surface,#101a2b));border-bottom:1px solid var(--line,#334155)}.research-nav a{flex:none;white-space:nowrap;background:var(--surface,#162338);color:var(--ink,#e2e8f0);border-color:var(--line,#475569);font-size:.78rem}
 .section-label{margin:27px 0 10px;scroll-margin-top:100px}.section-label span{font-size:.68rem;font-weight:800;letter-spacing:.09em;color:var(--blue,#60a5fa)}.section-label h2{font-size:1.3rem;margin:4px 0;color:var(--ink,#f8fafc);letter-spacing:-.02em}.section-label+.section{margin-top:0}
 .macro-snapshot{border:1px solid var(--line,#334155);border-radius:12px;background:var(--surface,#111c30);padding:4px 16px 12px;color:var(--ink,#f8fafc)}.macro-snapshot table{width:100%;border-collapse:collapse;table-layout:fixed}.macro-snapshot th,.macro-snapshot td{text-align:left;padding:11px 6px;border-bottom:1px solid var(--line,#334155);vertical-align:top}.macro-snapshot th:first-child{width:44%}.macro-snapshot thead th{font-size:.75rem;color:var(--muted,#94a3b8)}.macro-snapshot tbody th{font-size:.84rem}.macro-snapshot strong{font-variant-numeric:tabular-nums;font-size:1.05rem}.macro-snapshot small{display:block;font-size:.69rem;font-weight:400;line-height:1.45;color:var(--muted,#94a3b8);margin-top:4px;overflow-wrap:anywhere}.macro-snapshot p{font-size:.74rem;color:var(--muted,#94a3b8);margin:10px 0 0}.macro-snapshot .data-warning{color:var(--ink,#f8fafc)}.macro-history{margin-top:10px;scroll-margin-top:100px}
 @media(max-width:560px){.headingline{display:flex;flex-direction:column;gap:8px}.pair-select{display:flex;align-items:center;flex-wrap:wrap;width:100%;gap:8px}.pair-select select{width:auto;flex:1;min-width:90px}.pair-select label{font-size:.7rem}.research-nav{margin-top:4px}.section-label{margin-top:22px}.section-label h2{font-size:1.12rem}.macro-snapshot{padding:3px 9px 9px}.macro-snapshot th,.macro-snapshot td{padding:9px 4px}.macro-snapshot strong{font-size:.97rem}}
+
+.pair-page :global([id]){scroll-margin-top:calc(var(--pair-topbar-height,64px) + 62px)}
 </style>
