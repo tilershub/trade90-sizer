@@ -20,9 +20,14 @@
  $: start=end-range*day;
  $: ah=normalizeYieldHistory(baseData?.history).filter(r=>dateMs(r.date)>=start&&dateMs(r.date)<=end);
  $: bh=normalizeYieldHistory(quoteData?.history).filter(r=>dateMs(r.date)>=start&&dateMs(r.date)<=end);
- $: lookup=new Map(bh.map(r=>[r.date,r[tenor]]));
- $: matched=canSpread?ah.filter(r=>lookup.has(r.date)).map(r=>({date:r.date,value:(r[tenor]-lookup.get(r.date))*100})):[];
- $: latest=matched.at(-1);
+ function matchedHistory(baseRows,quoteRows,maturity,allowed){
+  if(!allowed)return [];
+  const quoteByDate=new Map(quoteRows.map(r=>[r.date,r[maturity]]));
+  return baseRows.filter(r=>quoteByDate.has(r.date)).map(r=>({date:r.date,value:Math.round((r[maturity]-quoteByDate.get(r.date))*1000)/10}));
+ }
+ $: allMatched=matchedHistory(normalizeYieldHistory(baseData?.history),normalizeYieldHistory(quoteData?.history),tenor,canSpread);
+ $: matched=allMatched.filter(r=>dateMs(r.date)>=start&&dateMs(r.date)<=end);
+ $: latest=allMatched.filter(r=>dateMs(r.date)<=end).at(-1);
  $: liveSpread=current&&latest&&end-dateMs(latest.date)<=7?latest.value:null;
  $: series=mode==='spread'?[{name:baseCode+' − '+quoteCode,color:'#a78bfa',rows:matched}]:[{name:names[baseCode],color:'#22c55e',rows:ah.map(r=>({date:r.date,value:r[tenor]}))},{name:names[quoteCode],color:'#60a5fa',rows:bh.map(r=>({date:r.date,value:r[tenor]}))}];
  $: values=series.flatMap(s=>s.rows.map(r=>r.value));
@@ -36,7 +41,7 @@
  function path(rows,s,e,l,h){
   return rows.map((r,i)=>(i?'L':'M')+x(r.date,s,e).toFixed(2)+' '+y(r.value,l,h).toFixed(2)).join(' ');
  }
- $: change=latest&&matched.length>1?latest.value-matched[0].value:null;
+ $: change=matched.length>1?matched.at(-1).value-matched[0].value:null;
 </script>
 <section class="pair-bond-comparison" aria-label="Government bond yield comparison">
  <h3>Government Bond Yield Comparison</h3>
@@ -70,7 +75,7 @@
    <text x="58" y="214">{new Date(start).toISOString().slice(0,10)}</text>
    <text x="622" y="214" text-anchor="end">{asOf.slice(0,10)}</text>
   </svg>
-  {#if mode==='spread'&&Number.isFinite(change)}<p class="note">Change over available matched observations: <strong>{fmt(change,true)}</strong> ({matched[0].date} to {latest.date}).</p>{/if}
+  {#if mode==='spread'&&Number.isFinite(change)}<p class="note">Change over available matched observations: <strong>{fmt(change,true)}</strong> ({matched[0].date} to {matched.at(-1).date}).</p>{/if}
  {:else}
   <p class="note">No observations in the selected period. Try a longer period. Missing data is never estimated.</p>
  {/if}
