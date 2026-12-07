@@ -74,7 +74,7 @@
  {:else}
   <p class="note">No observations in the selected period. Try a longer period. Missing data is never estimated.</p>
  {/if}
- {#if !current}<p class="note">Historical observations may be displayed, but stale or unverified series are not treated as current.</p>{/if}
+ {#if !current}<p class="note">Historical observations may be displayed, but stale or unverified series are not treated as current. {#if a.status!=='current'&&baseData?.error}{names[baseCode]}: source unavailable or permission pending. {/if}{#if b.status!=='current'&&quoteData?.error}{names[quoteCode]}: source unavailable or permission pending.{/if}</p>{/if}
  {#if canSpread&&!compatible}<p class="note">Indicative comparison only: sovereign yield definitions, compounding, issuer and calculation conventions differ. Not an identical-instrument spread.</p>{:else if !canSpread}<p class="note">Spread unavailable: missing series, unclassified instruments or monthly observations cannot be matched as daily observations.</p>{/if}
  <p class="note">Sources: {#if baseData?.source}<a href={baseData.source}>{baseData.provider||names[baseCode]}</a>{:else}{names[baseCode]} data unavailable{/if} · {#if quoteData?.source}<a href={quoteData.source}>{quoteData.provider||names[quoteCode]}</a>{:else}{names[quoteCode]} data unavailable{/if}. Lines connect observed dates only; no missing yields are imputed. Germany is a sovereign proxy for EUR, not the euro-area aggregate. This evidence does not change the 90-day policy model.</p>
 </section>
