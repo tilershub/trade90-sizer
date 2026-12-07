@@ -90,6 +90,14 @@ class DirectProviderTest(unittest.TestCase):
         self.assertEqual(series['source'],'Office for National Statistics')
         self.assertTrue(series['retrievalUrl'].startswith('https://www.ons.gov.uk/'))
         self.assertIn('periodEnd',series['points'][-1])
+    def test_freshness_uses_completed_observation_period(self):
+        from datetime import date
+        q2 = [{'date':'2026-04-01','value':1.0}]
+        self.assertEqual(m.freshness(q2,'Quarterly',date(2026,12,7)),'ok')
+        self.assertEqual(m.freshness(q2,'Quarterly',date(2027,2,1)),'stale')
+        self.assertEqual(m.freshness(q2,'Quarterly',date(2026,6,1)),'stale')
+        self.assertEqual(m.freshness([{'date':'2026-08-01','value':5.0,'periodEnd':'2026-09-30'}],'Monthly',date(2026,12,7)),'ok')
+
     def test_stale_source_not_success(self):
         self.assertEqual(m.freshness([{'date':'2021-01-01','value':2}],'Monthly'),'stale')
 if __name__=='__main__':unittest.main()

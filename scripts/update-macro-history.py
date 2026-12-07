@@ -69,9 +69,22 @@ def download(url, accept='text/csv'):
         if attempt==0: time.sleep(2)
     raise ValueError('Provider request failed: '+str(result.returncode))
 
-def freshness(points, freq):
-    age=(dt.date.today()-dt.date.fromisoformat(points[-1].get('periodEnd',points[-1]['date']))).days
-    return 'stale' if age>(240 if freq=='Quarterly' else 120) else 'ok'
+def freshness(points, freq, today=None):
+    """Use the same observation-period end and age limits as usableSeries in the policy model."""
+    today = today or dt.date.today()
+    if not points or freq not in ('Quarterly', 'Monthly'):
+        return 'stale'
+    point = points[-1]
+    date = dt.date.fromisoformat(point['date'])
+    if point.get('periodEnd'):
+        end = dt.date.fromisoformat(point['periodEnd'])
+    elif date.day == 1 and (freq == 'Monthly' or (date.month - 1) % 3 == 0):
+        month = date.year * 12 + date.month - 1 + (3 if freq == 'Quarterly' else 1)
+        end = dt.date(month // 12, month % 12 + 1, 1) - dt.timedelta(days=1)
+    else:
+        end = date
+    age = (today - end).days
+    return 'ok' if end >= date and 0 <= age <= (210 if freq == 'Quarterly' else 100) else 'stale'
 
 def parse_oecd(body, iso, freq, flow, expenditure='_T'):
     result={}
