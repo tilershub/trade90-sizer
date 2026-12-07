@@ -53,6 +53,13 @@ for(const pair of allTrade90Pairs){
  assert.ok(html.includes('data-divergence-hero'),"Missing prominent divergence research summary on "+slug);
  assert.ok(html.includes('id="policy-outlook"'),"Missing hero anchor on "+slug);
  assert.ok(html.includes('id="policy-evidence"'),"Missing detailed source evidence anchor on "+slug);
+ const ordered=['id="policy-outlook"','id="policy-rates"','id="yield-curve"','id="decisions"','id="economy"','id="gap-history"','id="sources"'];
+ assert.ok(ordered.every(x=>html.includes(x)),"Missing dashboard section "+slug);
+ assert.ok(ordered.every((x,i)=>!i||html.indexOf(ordered[i-1])<html.indexOf(x)),"Incorrect dashboard information hierarchy "+slug);
+ assert.ok(html.includes('aria-label="Switch currency pair"'),"Missing quick pair switch "+slug);
+ assert.ok(html.includes('aria-label="Latest economic observations"'),"Missing dated macro snapshot "+slug);
+ assert.ok(html.includes('compact-overview'),"Missing compact research overview "+slug);
+
  assert.ok(html.indexOf('data-divergence-hero')<html.indexOf('class="comparison"'),"90-day policy outlook must appear before the rate cards on "+slug);
  assert.ok(html.includes('data-outlook-label'),"Headline status must render directly in HTML on "+slug);
  assert.ok(html.includes('href="#policy-evidence"'),"Research verdict must link to bank evidence on "+slug);
