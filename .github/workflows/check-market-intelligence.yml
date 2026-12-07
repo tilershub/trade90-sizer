@@ -9,6 +9,7 @@ on:
       - "scripts/extract-boe-yields.py"
       - "scripts/extract-rbnz-yields.py"
       - "tests/yield-curves.mjs"
+      - "tests/pair-bond-comparison-browser.cjs"
       - "scripts/submit-indexnow.mjs"
       - "tests/indexnow.mjs"
       - ".github/workflows/indexnow-discovery.yml"
@@ -44,7 +45,7 @@ on:
 
 jobs:
   build-and-verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
@@ -152,6 +153,7 @@ jobs:
             if curl --fail --silent http://127.0.0.1:4321/ > /dev/null; then break; fi
             sleep 1
           done
+          node tests/pair-bond-comparison-browser.cjs
           node tests/trade90-v3-browser.cjs
           node tests/trade90-position-size-browser.cjs
           node tests/trade90-reading-browser.cjs
