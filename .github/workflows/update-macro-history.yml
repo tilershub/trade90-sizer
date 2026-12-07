@@ -43,9 +43,10 @@ jobs:
         run: |
           node tests/policy-model.mjs
           node scripts/build-policy-outlook.mjs
+          node scripts/build-refresh-status.mjs
       - name: Publish source-attributed observations
         run: |
-          git add public/data/policy-inputs.json public/data/macro-history.json public/data/policy-outlook.json public/data/policy-outlook-history.json
+          git add public/data/policy-inputs.json public/data/macro-history.json public/data/policy-outlook.json public/data/policy-outlook-history.json public/data/automated-policy-review.json public/data/refresh-status.json
           if ! git diff --cached --quiet; then
             git config user.name 'trade90-macro[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
