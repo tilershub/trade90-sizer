@@ -5,7 +5,11 @@ import {curveAt,pairYieldSpread} from "../lib/trade90-yield-research.js";
 const {pair}=Astro.props;
 const now=new Date().toISOString();
 const base=curveAt(yieldData.currencies?.[pair.base],now),quote=curveAt(yieldData.currencies?.[pair.quote],now);
-const comparisonData=code=>code==="EUR"?yieldData.comparisonBenchmarks?.EUR||null:yieldData.currencies?.[code]||null;
+const comparisonData=code=>{
+ const record=code==="EUR"?yieldData.comparisonBenchmarks?.EUR:yieldData.currencies?.[code];
+ const health=code==="EUR"?yieldData.comparisonBenchmarks?.EUR:yieldData.health?.[code];
+ return record||{source:health?.source,provider:code,error:health?.error,history:[],verified:false};
+};
 const both=base.status==="current"&&quote.status==="current";
 const diff2=both?pairYieldSpread(yieldData.currencies?.[pair.base],yieldData.currencies?.[pair.quote],"2Y",now):null;
 const delta=v=>Number.isFinite(v)?(v>0?"+":"")+Math.round(v)+" bp":"Not available";
@@ -18,8 +22,8 @@ const percent=v=>Number.isFinite(v)?v.toFixed(2)+"%":"—";
  </div>
  {both ? <>
   <div class="bond-metrics">
-   <div><small>{pair.base} 2Y / 10Y</small><strong>{percent(base.yields["2Y"])} / {percent(base.yields["10Y"])}</strong><span>Own-curve slope {delta(base.slopeBp)}</span></div>
-   <div><small>{pair.quote} 2Y / 10Y</small><strong>{percent(quote.yields["2Y"])} / {percent(quote.yields["10Y"])}</strong><span>Own-curve slope {delta(quote.slopeBp)}</span></div>
+   <div><small>{pair.base==="EUR"?"EUR (ECB AAA spot)":pair.base} 2Y / 10Y</small><strong>{percent(base.yields["2Y"])} / {percent(base.yields["10Y"])}</strong><span>Own-curve slope {delta(base.slopeBp)}</span></div>
+   <div><small>{pair.quote==="EUR"?"EUR (ECB AAA spot)":pair.quote} 2Y / 10Y</small><strong>{percent(quote.yields["2Y"])} / {percent(quote.yields["10Y"])}</strong><span>Own-curve slope {delta(quote.slopeBp)}</span></div>
   </div>
   {diff2?.status==="current"?<p class="bond-note">2Y observed yield differential: <strong>{delta(diff2.spreadBp)}</strong>. Sources are same-type government yield measures and observations are dated within three days, though issuer and compounding conventions may differ.</p>:<p class="bond-note">Cross-country 2Y yield spread withheld: {diff2?.reason||"Source definitions or dates are not comparable."}</p>}
   <p class="bond-source">Observed: {pair.base} <time datetime={base.date}>{base.date}</time>, {pair.quote} <time datetime={quote.date}>{quote.date}</time>. These are government bond yields, not central-bank policy rates.</p>
