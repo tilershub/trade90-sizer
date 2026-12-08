@@ -3,6 +3,21 @@
   "description": "Append-only record of verified central-bank policy decisions published by TRADE90.",
   "decisions": [
     {
+      "id": "rba-2026-12-08",
+      "code": "AUD",
+      "short": "RBA",
+      "bank": "Reserve Bank of Australia",
+      "benchmark": "Cash rate target",
+      "decision": "Hold",
+      "decisionDate": "2026-12-08",
+      "effectiveDate": "2026-11-04",
+      "ratePct": 4.85,
+      "previousRatePct": 4.85,
+      "changeBp": 0,
+      "source": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
+      "recordedAt": "2026-12-08T05:48:42.640Z"
+    },
+    {
       "id": "boe-2026-11-05",
       "code": "GBP",
       "short": "BoE",
