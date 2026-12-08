@@ -75,5 +75,16 @@
     "officialSource": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261030a.pdf",
     "publishedBy": "trade90-verified-correction (missed by the automatic parser)",
     "recordedAt": "2026-11-22T11:00:00.000Z"
+  },
+  {
+    "code": "AUD",
+    "previousRatePct": 4.85,
+    "ratePct": 4.85,
+    "benchmark": "Cash rate target",
+    "decisionDate": "2026-12-08",
+    "effectiveDate": "2026-11-04",
+    "officialSource": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
+    "publishedBy": "trade90-autonomous-verified-policy-publisher",
+    "recordedAt": "2026-12-08T03:37:02.923Z"
   }
 ]

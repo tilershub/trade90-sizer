@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-22",
+  "asOf": "2026-12-08",
   "status": "verified_snapshot",
   "description": "Official-source automated verified decision observations, with last verified unchanged bank records retained. Not a streaming market feed.",
   "forwardRatesAvailable": false,
@@ -11,10 +11,10 @@
       "short": "RBA",
       "benchmark": "Cash rate target",
       "rate": 4.85,
-      "decision": "Hike +25 bp",
-      "decisionDate": "2026-11-03",
+      "decision": "Hold",
+      "decisionDate": "2026-12-08",
       "effectiveDate": "2026-11-04",
-      "source": "https://www.rba.gov.au/media-releases/2026/mr-26-30.html"
+      "source": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html"
     },
     {
       "code": "USD",
