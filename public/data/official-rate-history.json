@@ -86,5 +86,16 @@
     "officialSource": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
     "publishedBy": "trade90-autonomous-verified-policy-publisher",
     "recordedAt": "2026-12-08T03:37:02.923Z"
+  },
+  {
+    "code": "CAD",
+    "previousRatePct": 2.5,
+    "ratePct": 2.75,
+    "benchmark": "Target for overnight rate",
+    "decisionDate": "2026-12-09",
+    "effectiveDate": "2026-12-09",
+    "officialSource": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
+    "publishedBy": "trade90-autonomous-verified-policy-publisher",
+    "recordedAt": "2026-12-09T15:00:37.958Z"
   }
 ]

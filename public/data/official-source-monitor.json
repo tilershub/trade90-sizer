@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "monitored",
-  "lastScanAt": "2026-12-09T02:55:18.503Z",
+  "lastScanAt": "2026-12-09T15:00:37.803Z",
   "explanation": "Auto-detected links to central-bank publications. NOT verified rate changes or current live rates.",
   "sources": [
     {
@@ -10,7 +10,7 @@
       "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
       "domain": "federalreserve.gov",
       "status": "available",
-      "lastSuccessAt": "2026-12-09T02:55:18.503Z",
+      "lastSuccessAt": "2026-12-09T15:00:37.803Z",
       "items": [
         {
           "title": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
@@ -76,7 +76,7 @@
       "url": "https://www.ecb.europa.eu/rss/press.html",
       "domain": "ecb.europa.eu",
       "status": "available",
-      "lastSuccessAt": "2026-12-09T02:55:18.503Z",
+      "lastSuccessAt": "2026-12-09T15:00:37.803Z",
       "items": [
         {
           "title": "Boris Vujčić: Effective macroprudential policy in an uncertain world",
@@ -98,7 +98,7 @@
       "url": "https://www.bankofengland.co.uk/news/latest-and-upcoming",
       "domain": "bankofengland.co.uk",
       "status": "available",
-      "lastSuccessAt": "2026-12-09T02:55:18.503Z",
+      "lastSuccessAt": "2026-12-09T15:00:37.803Z",
       "items": [
         {
           "title": "Publication // Monetary Policy Report (MPR) 05 November 2026 Monetary Policy Report - November 2026 Monetary Policy Report - November 2026",
@@ -172,7 +172,7 @@
       "url": "https://www.boj.or.jp/en/whatsnew/",
       "domain": "boj.or.jp",
       "status": "available",
-      "lastSuccessAt": "2026-12-09T02:55:18.503Z",
+      "lastSuccessAt": "2026-12-09T15:00:37.803Z",
       "items": [
         {
           "title": "Statement on Monetary Policy&nbsp;[PDF&nbsp;172KB]",
@@ -254,7 +254,7 @@
       "url": "https://www.rba.gov.au/media-releases/",
       "domain": "rba.gov.au",
       "status": "available",
-      "lastSuccessAt": "2026-12-09T02:55:18.503Z",
+      "lastSuccessAt": "2026-12-09T15:00:37.803Z",
       "items": [
         {
           "title": "Statement by the Monetary Policy Board: Monetary Policy Decision",
@@ -328,7 +328,7 @@
       "url": "https://www.rbnz.govt.nz/feeds/news",
       "domain": "rbnz.govt.nz",
       "status": "available",
-      "lastSuccessAt": "2026-12-09T02:55:18.503Z",
+      "lastSuccessAt": "2026-12-09T15:00:37.803Z",
       "items": [
         {
           "title": "OCR 4.75% – Monetary restraint reduced as inflation converges to target",
@@ -402,15 +402,19 @@
       "url": "https://www.bankofcanada.ca/press/press-releases/",
       "domain": "bankofcanada.ca",
       "status": "available",
-      "lastSuccessAt": "2026-12-09T02:55:18.503Z",
+      "lastSuccessAt": "2026-12-09T15:00:37.803Z",
       "items": [
+        {
+          "title": "Bank of Canada raises the policy rate by 25 basis points to 2¾%",
+          "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/"
+        },
+        {
+          "title": "Monetary Policy Decision Press Conference Opening Statement",
+          "url": "https://www.bankofcanada.ca/2026/12/opening-statement-2026-12-09/"
+        },
         {
           "title": "Canada’s monetary policy framework: A trusted anchor in uncertain waters",
           "url": "https://www.bankofcanada.ca/2026/11/canadas-monetary-policy-framework-a-trusted-anchor-in-uncertain-waters/"
-        },
-        {
-          "title": "Setting the scenario: Monetary policy communications in uncertain times",
-          "url": "https://www.bankofcanada.ca/2026/11/setting-the-scenario-monetary-policy-communications-in-uncertain-times/"
         },
         {
           "title": "Joint Statement of the Government of Canada and the Bank of Canada on the Renewal of the Monetary Policy Framework",
@@ -427,10 +431,6 @@
         {
           "title": "Bank of Canada publishes its 2027 schedule for policy interest rate announcements and other major publications",
           "url": "https://www.bankofcanada.ca/2026/07/bank-canada-publishes-2027-schedule-policy-interest-rate-announcements-other-major-publications/"
-        },
-        {
-          "title": "Bank of Canada maintains the policy rate at 2¼%",
-          "url": "https://www.bankofcanada.ca/2026/07/fad-press-release-2026-07-15/"
         }
       ]
     },
@@ -440,7 +440,7 @@
       "url": "https://www.snb.ch/en/news-publications/media-releases",
       "domain": "snb.ch",
       "status": "available",
-      "lastSuccessAt": "2026-12-09T02:55:18.503Z",
+      "lastSuccessAt": "2026-12-09T15:00:37.803Z",
       "items": [
         {
           "title": "24.09.2026 Monetary policy assessment of 24 September 2026 &#65279;",

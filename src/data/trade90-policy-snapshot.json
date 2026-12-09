@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-08",
+  "asOf": "2026-12-09",
   "status": "verified_snapshot",
   "description": "Official-source automated verified decision observations, with last verified unchanged bank records retained. Not a streaming market feed.",
   "forwardRatesAvailable": false,
@@ -69,11 +69,11 @@
       "name": "Bank of Canada",
       "short": "BoC",
       "benchmark": "Target for overnight rate",
-      "rate": 2.5,
+      "rate": 2.75,
       "decision": "Hike +25 bp",
-      "decisionDate": "2026-10-28",
-      "effectiveDate": "2026-10-28",
-      "source": "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/"
+      "decisionDate": "2026-12-09",
+      "effectiveDate": "2026-12-09",
+      "source": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/"
     },
     {
       "code": "JPY",

@@ -1,9 +1,23 @@
 {
   "schemaVersion": 1,
   "kind": "official_discovered_publications",
-  "lastCompiledAt": "2026-12-09T02:55:18.503Z",
-  "lastSourceScanAt": "2026-12-09T02:55:18.503Z",
+  "lastCompiledAt": "2026-12-09T15:00:37.803Z",
+  "lastSourceScanAt": "2026-12-09T15:00:37.803Z",
   "items": [
+    {
+      "code": "CAD",
+      "bank": "BoC",
+      "title": "Bank of Canada raises the policy rate by 25 basis points to 2¾%",
+      "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
+      "firstSeenAt": "2026-12-09T15:00:37.803Z"
+    },
+    {
+      "code": "CAD",
+      "bank": "BoC",
+      "title": "Monetary Policy Decision Press Conference Opening Statement",
+      "url": "https://www.bankofcanada.ca/2026/12/opening-statement-2026-12-09/",
+      "firstSeenAt": "2026-12-09T15:00:37.803Z"
+    },
     {
       "code": "AUD",
       "bank": "RBA",
