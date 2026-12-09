@@ -5,10 +5,10 @@
     "assessedBanks": 8,
     "directlyVerifiedDecisions": 5,
     "flaggedNewOfficialDecisions": 0,
-    "checkedAt": "2026-12-08T15:38:12.125Z",
+    "checkedAt": "2026-12-09T01:55:19.541Z",
     "isEditorialReview": false
   },
-  "auditedAt": "2026-12-08T15:38:12.301Z",
+  "auditedAt": "2026-12-09T01:55:19.697Z",
   "disclaimer": "Audit time is when TRADE90 evaluated its saved datasets. It is NOT the time each source observation, benchmark or analyst note was verified.",
   "categories": {
     "macro": {
@@ -24,25 +24,25 @@
       "status": "checked"
     },
     "sourceDiscovery": {
-      "checkedAt": "2026-12-08T15:38:09.544Z",
+      "checkedAt": "2026-12-09T01:55:17.562Z",
       "okCount": 8,
       "total": 8,
       "status": "checked"
     },
     "rateDecisionChecks": {
-      "checkedAt": "2026-12-08T15:38:09.672Z",
+      "checkedAt": "2026-12-09T01:55:17.694Z",
       "okCount": 5,
       "total": 8,
       "status": "partial"
     },
     "model": {
-      "generatedAt": "2026-12-08T15:38:12.125Z",
+      "generatedAt": "2026-12-09T01:55:19.541Z",
       "activePairs": 28,
       "totalPairs": 28,
       "status": "checked"
     },
     "automatedPolicyReview": {
-      "checkedAt": "2026-12-08T15:38:12.125Z",
+      "checkedAt": "2026-12-09T01:55:19.541Z",
       "okCount": 8,
       "total": 8,
       "status": "checked"
@@ -86,63 +86,68 @@
       "category": "marketReports",
       "reason": "Curated material has not received a new documented review within 14 days",
       "status": "manual_review_due"
+    },
+    {
+      "category": "meetingCalendar",
+      "reason": "Not all eight central banks have a forthcoming dated meeting in the curated calendar",
+      "status": "manual_review_due"
     }
   ],
   "bankChecks": [
     {
       "code": "AUD",
       "state": "Decision matches published benchmark",
-      "checkedAt": "2026-12-08T15:38:09.672Z",
+      "checkedAt": "2026-12-09T01:55:17.694Z",
       "source": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
       "decisionDate": "2026-12-08",
-      "attemptedAt": "2026-12-08T15:38:09.672Z"
+      "attemptedAt": "2026-12-09T01:55:17.694Z"
     },
     {
       "code": "USD",
       "state": "Decision matches published benchmark",
-      "checkedAt": "2026-12-08T15:38:09.672Z",
+      "checkedAt": "2026-12-09T01:55:17.694Z",
       "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
       "decisionDate": "2026-10-28",
-      "attemptedAt": "2026-12-08T15:38:09.672Z"
+      "attemptedAt": "2026-12-09T01:55:17.694Z"
     },
     {
       "code": "GBP",
       "state": "Decision matches published benchmark",
-      "checkedAt": "2026-12-08T15:38:09.672Z",
+      "checkedAt": "2026-12-09T01:55:17.694Z",
       "source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026",
       "decisionDate": "2026-11-05",
-      "attemptedAt": "2026-12-08T15:38:09.672Z"
+      "attemptedAt": "2026-12-09T01:55:17.694Z"
     },
     {
       "code": "NZD",
       "state": "No safely verified new decision",
-      "attemptedAt": "2026-12-08T15:38:09.672Z"
+      "attemptedAt": "2026-12-09T01:55:17.694Z"
     },
     {
       "code": "EUR",
       "state": "No parseable decision in official feed",
-      "attemptedAt": "2026-12-08T15:38:09.672Z"
+      "attemptedAt": "2026-12-09T01:55:17.694Z"
     },
     {
       "code": "CAD",
       "state": "Decision matches published benchmark",
-      "checkedAt": "2026-12-08T15:38:09.672Z",
+      "checkedAt": "2026-12-09T01:55:17.694Z",
       "source": "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/",
       "decisionDate": "2026-10-28",
-      "attemptedAt": "2026-12-08T15:38:09.672Z"
+      "attemptedAt": "2026-12-09T01:55:17.694Z"
     },
     {
       "code": "JPY",
       "state": "No parseable decision in official feed",
-      "attemptedAt": "2026-12-08T15:38:09.672Z"
+      "attemptedAt": "2026-12-09T01:55:17.694Z"
     },
     {
       "code": "CHF",
       "state": "Decision matches published benchmark",
-      "checkedAt": "2026-12-08T15:38:09.672Z",
+      "checkedAt": "2026-12-09T01:55:17.694Z",
       "source": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20260924",
       "decisionDate": "2026-09-24",
-      "attemptedAt": "2026-12-08T15:38:09.672Z"
+      "attemptedAt": "2026-12-09T01:55:17.694Z"
     }
   ]
 }
