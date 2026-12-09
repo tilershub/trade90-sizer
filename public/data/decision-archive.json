@@ -3,6 +3,21 @@
   "description": "Append-only record of verified central-bank policy decisions published by TRADE90.",
   "decisions": [
     {
+      "id": "boc-2026-12-09",
+      "code": "CAD",
+      "short": "BoC",
+      "bank": "Bank of Canada",
+      "benchmark": "Target for overnight rate",
+      "decision": "Hike +25 bp",
+      "decisionDate": "2026-12-09",
+      "effectiveDate": "2026-12-09",
+      "ratePct": 2.75,
+      "previousRatePct": 2.5,
+      "changeBp": 25,
+      "source": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
+      "recordedAt": "2026-12-09T19:27:54.703Z"
+    },
+    {
       "id": "rba-2026-12-08",
       "code": "AUD",
       "short": "RBA",
