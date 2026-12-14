@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T19:27:54.659Z",
+  "generatedAt": "2026-12-14T09:54:05.502Z",
   "purpose": "Independent research validation only; not used by policy divergence engine",
   "horizonDays": 90,
   "minimumIndependentOutcomes": 30,
   "status": "insufficient_verified_policy_outcomes",
   "completedBacktestOutcomes": 0,
   "comparablePairCountWithCompleteRateHistory": 0,
-  "recordedPolicyDecisionEvents": 9,
+  "recordedPolicyDecisionEvents": 12,
   "hitRate": null,
   "confidence": null,
   "improvementVsMacroBaseline": null,
@@ -21,41 +21,41 @@
   "coverage": {
     "USD": {
       "sourceStatus": "current",
-      "historyPoints": 234,
+      "historyPoints": 237,
       "earliestObservation": "2026-01-02",
-      "latestObservation": "2026-12-08",
-      "recordedPolicyDecisions": 1,
+      "latestObservation": "2026-12-11",
+      "recordedPolicyDecisions": 2,
       "outcomesWithAtLeast90DaysElapsed": 0
     },
     "EUR": {
       "sourceStatus": "current",
       "historyPoints": 400,
-      "earliestObservation": "2025-05-20",
-      "latestObservation": "2026-12-08",
+      "earliestObservation": "2025-05-22",
+      "latestObservation": "2026-12-10",
       "recordedPolicyDecisions": 1,
       "outcomesWithAtLeast90DaysElapsed": 0
     },
     "GBP": {
       "sourceStatus": "current",
-      "historyPoints": 48,
+      "historyPoints": 50,
       "earliestObservation": "2026-10-01",
-      "latestObservation": "2026-12-08",
+      "latestObservation": "2026-12-10",
       "recordedPolicyDecisions": 1,
       "outcomesWithAtLeast90DaysElapsed": 0
     },
     "JPY": {
       "sourceStatus": "current",
-      "historyPoints": 46,
+      "historyPoints": 49,
       "earliestObservation": "2026-10-01",
-      "latestObservation": "2026-12-08",
+      "latestObservation": "2026-12-11",
       "recordedPolicyDecisions": 1,
       "outcomesWithAtLeast90DaysElapsed": 0
     },
     "AUD": {
       "sourceStatus": "current",
       "historyPoints": 400,
-      "earliestObservation": "2025-05-08",
-      "latestObservation": "2026-12-02",
+      "earliestObservation": "2025-05-15",
+      "latestObservation": "2026-12-09",
       "recordedPolicyDecisions": 2,
       "outcomesWithAtLeast90DaysElapsed": 0
     },
@@ -64,14 +64,14 @@
       "historyPoints": 0,
       "earliestObservation": null,
       "latestObservation": null,
-      "recordedPolicyDecisions": 1,
+      "recordedPolicyDecisions": 2,
       "outcomesWithAtLeast90DaysElapsed": 1
     },
     "CAD": {
       "sourceStatus": "current",
       "historyPoints": 400,
-      "earliestObservation": "2025-05-01",
-      "latestObservation": "2026-12-08",
+      "earliestObservation": "2025-05-05",
+      "latestObservation": "2026-12-10",
       "recordedPolicyDecisions": 2,
       "outcomesWithAtLeast90DaysElapsed": 0
     },
@@ -80,7 +80,7 @@
       "historyPoints": 7,
       "earliestObservation": "2025-01-01",
       "latestObservation": "2025-07-01",
-      "recordedPolicyDecisions": 0,
+      "recordedPolicyDecisions": 1,
       "outcomesWithAtLeast90DaysElapsed": 0
     }
   }

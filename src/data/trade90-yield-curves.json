@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "asOf": "2026-12-08",
-  "generatedAt": "2026-12-09T19:27:51.623Z",
+  "asOf": "2026-12-11",
+  "generatedAt": "2026-12-14T09:54:00.918Z",
   "coverage": {
     "total": 8,
     "current": 6,
@@ -12,14 +12,14 @@
   "currencies": {
     "USD": {
       "verified": true,
-      "asOf": "2026-12-08",
+      "asOf": "2026-12-11",
       "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "kind": "sovereign_par_yield",
       "frequency": "daily",
       "provider": "US Treasury par yield",
       "yields": {
-        "2Y": 4.83,
-        "10Y": 5.01
+        "2Y": 4.74,
+        "10Y": 4.88
       },
       "history": [
         {
@@ -1191,31 +1191,36 @@
           "date": "2026-12-08",
           "2Y": 4.83,
           "10Y": 5.01
+        },
+        {
+          "date": "2026-12-09",
+          "2Y": 4.78,
+          "10Y": 4.92
+        },
+        {
+          "date": "2026-12-10",
+          "2Y": 4.78,
+          "10Y": 4.93
+        },
+        {
+          "date": "2026-12-11",
+          "2Y": 4.74,
+          "10Y": 4.88
         }
       ]
     },
     "EUR": {
       "verified": true,
-      "asOf": "2026-12-08",
+      "asOf": "2026-12-10",
       "source": "https://data.ecb.europa.eu/data/datasets/YC",
       "kind": "fitted_sovereign_spot",
       "frequency": "daily",
       "provider": "ECB euro-area AAA government spot curve",
       "yields": {
-        "2Y": 2.986576681,
-        "10Y": 3.2292059518
+        "2Y": 2.9745528965,
+        "10Y": 3.2006675018
       },
       "history": [
-        {
-          "date": "2025-05-20",
-          "2Y": 1.8402949154,
-          "10Y": 2.7126253145
-        },
-        {
-          "date": "2025-05-21",
-          "2Y": 1.8425789682,
-          "10Y": 2.7335025798
-        },
         {
           "date": "2025-05-22",
           "2Y": 1.8221230663,
@@ -3205,19 +3210,29 @@
           "date": "2026-12-08",
           "2Y": 2.986576681,
           "10Y": 3.2292059518
+        },
+        {
+          "date": "2026-12-09",
+          "2Y": 2.9763739893,
+          "10Y": 3.2302020903
+        },
+        {
+          "date": "2026-12-10",
+          "2Y": 2.9745528965,
+          "10Y": 3.2006675018
         }
       ]
     },
     "GBP": {
       "verified": true,
-      "asOf": "2026-12-08",
+      "asOf": "2026-12-10",
       "source": "https://www.bankofengland.co.uk/statistics/yield-curves",
       "kind": "fitted_sovereign_spot",
       "frequency": "daily",
       "provider": "Bank of England nominal gilt fitted spot curve",
       "yields": {
-        "2Y": 4.667433998370281,
-        "10Y": 5.106013421942555
+        "2Y": 4.663834645048328,
+        "10Y": 5.094062250862587
       },
       "history": [
         {
@@ -3459,19 +3474,29 @@
           "date": "2026-12-08",
           "2Y": 4.667433998370281,
           "10Y": 5.106013421942555
+        },
+        {
+          "date": "2026-12-09",
+          "2Y": 4.655406066773258,
+          "10Y": 5.11560860369424
+        },
+        {
+          "date": "2026-12-10",
+          "2Y": 4.663834645048328,
+          "10Y": 5.094062250862587
         }
       ]
     },
     "JPY": {
       "verified": true,
-      "asOf": "2026-12-08",
+      "asOf": "2026-12-11",
       "source": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/index.htm",
       "kind": "sovereign_constant_maturity",
       "frequency": "daily",
       "provider": "Japan Ministry of Finance constant-maturity JGB yield",
       "yields": {
-        "2Y": 1.837,
-        "10Y": 2.72
+        "2Y": 1.796,
+        "10Y": 2.586
       },
       "history": [
         {
@@ -3703,46 +3728,36 @@
           "date": "2026-12-08",
           "2Y": 1.837,
           "10Y": 2.72
+        },
+        {
+          "date": "2026-12-09",
+          "2Y": 1.822,
+          "10Y": 2.694
+        },
+        {
+          "date": "2026-12-10",
+          "2Y": 1.823,
+          "10Y": 2.681
+        },
+        {
+          "date": "2026-12-11",
+          "2Y": 1.796,
+          "10Y": 2.586
         }
       ]
     },
     "AUD": {
       "verified": true,
-      "asOf": "2026-12-02",
+      "asOf": "2026-12-09",
       "source": "https://www.rba.gov.au/statistics/tables/",
       "kind": "sovereign_assessed_yield",
       "frequency": "weekly_publication",
       "provider": "RBA Australian government bond assessed closing yield",
       "yields": {
-        "2Y": 4.668,
-        "10Y": 4.917
+        "2Y": 4.545,
+        "10Y": 4.762
       },
       "history": [
-        {
-          "date": "2025-05-08",
-          "2Y": 3.315,
-          "10Y": 4.223
-        },
-        {
-          "date": "2025-05-09",
-          "2Y": 3.373,
-          "10Y": 4.273
-        },
-        {
-          "date": "2025-05-12",
-          "2Y": 3.44,
-          "10Y": 4.347
-        },
-        {
-          "date": "2025-05-13",
-          "2Y": 3.529,
-          "10Y": 4.417
-        },
-        {
-          "date": "2025-05-14",
-          "2Y": 3.556,
-          "10Y": 4.467
-        },
         {
           "date": "2025-05-15",
           "2Y": 3.606,
@@ -5717,31 +5732,46 @@
           "date": "2026-12-02",
           "2Y": 4.668,
           "10Y": 4.917
+        },
+        {
+          "date": "2026-12-03",
+          "2Y": 4.659,
+          "10Y": 4.903
+        },
+        {
+          "date": "2026-12-04",
+          "2Y": 4.658,
+          "10Y": 4.887
+        },
+        {
+          "date": "2026-12-07",
+          "2Y": 4.633,
+          "10Y": 4.868
+        },
+        {
+          "date": "2026-12-08",
+          "2Y": 4.553,
+          "10Y": 4.788
+        },
+        {
+          "date": "2026-12-09",
+          "2Y": 4.545,
+          "10Y": 4.762
         }
       ]
     },
     "CAD": {
       "verified": true,
-      "asOf": "2026-12-08",
+      "asOf": "2026-12-10",
       "source": "https://www.bankofcanada.ca/rates/interest-rates/canadian-bonds/",
       "kind": "sovereign_benchmark_yield",
       "frequency": "daily",
       "provider": "Bank of Canada selected government bond benchmark yields",
       "yields": {
-        "2Y": 3.35,
-        "10Y": 3.71
+        "2Y": 3.19,
+        "10Y": 3.59
       },
       "history": [
-        {
-          "date": "2025-05-01",
-          "2Y": 2.5,
-          "10Y": 3.1
-        },
-        {
-          "date": "2025-05-02",
-          "2Y": 2.54,
-          "10Y": 3.18
-        },
         {
           "date": "2025-05-05",
           "2Y": 2.55,
@@ -7731,6 +7761,16 @@
           "date": "2026-12-08",
           "2Y": 3.35,
           "10Y": 3.71
+        },
+        {
+          "date": "2026-12-09",
+          "2Y": 3.23,
+          "10Y": 3.62
+        },
+        {
+          "date": "2026-12-10",
+          "2Y": 3.19,
+          "10Y": 3.59
         }
       ]
     },
@@ -7790,55 +7830,55 @@
       "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "kind": "sovereign_par_yield",
       "frequency": "daily",
-      "latestObservation": "2026-12-08",
-      "historyPoints": 234,
-      "checkedAt": "2026-12-09T19:27:51.623Z",
+      "latestObservation": "2026-12-11",
+      "historyPoints": 237,
+      "checkedAt": "2026-12-14T09:54:00.918Z",
       "error": null,
-      "observationAgeDays": 1
+      "observationAgeDays": 3
     },
     "EUR": {
       "status": "current",
       "source": "https://data.ecb.europa.eu/data/datasets/YC",
       "kind": "fitted_sovereign_spot",
       "frequency": "daily",
-      "latestObservation": "2026-12-08",
+      "latestObservation": "2026-12-10",
       "historyPoints": 400,
-      "checkedAt": "2026-12-09T19:27:51.623Z",
+      "checkedAt": "2026-12-14T09:54:00.918Z",
       "error": null,
-      "observationAgeDays": 1
+      "observationAgeDays": 4
     },
     "GBP": {
       "status": "current",
       "source": "https://www.bankofengland.co.uk/statistics/yield-curves",
       "kind": "fitted_sovereign_spot",
       "frequency": "daily",
-      "latestObservation": "2026-12-08",
-      "historyPoints": 48,
-      "checkedAt": "2026-12-09T19:27:51.623Z",
+      "latestObservation": "2026-12-10",
+      "historyPoints": 50,
+      "checkedAt": "2026-12-14T09:54:00.918Z",
       "error": null,
-      "observationAgeDays": 1
+      "observationAgeDays": 4
     },
     "JPY": {
       "status": "current",
       "source": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/index.htm",
       "kind": "sovereign_constant_maturity",
       "frequency": "daily",
-      "latestObservation": "2026-12-08",
-      "historyPoints": 46,
-      "checkedAt": "2026-12-09T19:27:51.623Z",
+      "latestObservation": "2026-12-11",
+      "historyPoints": 49,
+      "checkedAt": "2026-12-14T09:54:00.918Z",
       "error": null,
-      "observationAgeDays": 1
+      "observationAgeDays": 3
     },
     "AUD": {
       "status": "current",
       "source": "https://www.rba.gov.au/statistics/tables/",
       "kind": "sovereign_assessed_yield",
       "frequency": "weekly_publication",
-      "latestObservation": "2026-12-02",
+      "latestObservation": "2026-12-09",
       "historyPoints": 400,
-      "checkedAt": "2026-12-09T19:27:51.623Z",
+      "checkedAt": "2026-12-14T09:54:00.918Z",
       "error": null,
-      "observationAgeDays": 7
+      "observationAgeDays": 5
     },
     "NZD": {
       "status": "unavailable",
@@ -7847,7 +7887,7 @@
       "frequency": "daily",
       "latestObservation": null,
       "historyPoints": 0,
-      "checkedAt": "2026-12-09T19:27:51.623Z",
+      "checkedAt": "2026-12-14T09:54:00.918Z",
       "error": "RBNZ B2 spreadsheet: HTTP Error 403: Forbidden; HTML: HTTP 403 at www.rbnz.govt.nz",
       "observationAgeDays": null
     },
@@ -7856,11 +7896,11 @@
       "source": "https://www.bankofcanada.ca/rates/interest-rates/canadian-bonds/",
       "kind": "sovereign_benchmark_yield",
       "frequency": "daily",
-      "latestObservation": "2026-12-08",
+      "latestObservation": "2026-12-10",
       "historyPoints": 400,
-      "checkedAt": "2026-12-09T19:27:51.623Z",
+      "checkedAt": "2026-12-14T09:54:00.918Z",
       "error": null,
-      "observationAgeDays": 1
+      "observationAgeDays": 4
     },
     "CHF": {
       "status": "stale_or_source_failed",
@@ -7869,9 +7909,9 @@
       "frequency": "monthly",
       "latestObservation": "2025-07-01",
       "historyPoints": 7,
-      "checkedAt": "2026-12-09T19:27:51.623Z",
+      "checkedAt": "2026-12-14T09:54:00.918Z",
       "error": null,
-      "observationAgeDays": 526
+      "observationAgeDays": 531
     }
   },
   "comparisonBenchmarks": {
@@ -7881,7 +7921,7 @@
       "kind": "sovereign_benchmark_yield",
       "frequency": "daily",
       "verified": true,
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-11",
       "history": [
         {
           "date": "2025-06-05",
@@ -9817,6 +9857,16 @@
           "date": "2026-12-09",
           "2Y": 3,
           "10Y": 3.17
+        },
+        {
+          "date": "2026-12-10",
+          "2Y": 3.02,
+          "10Y": 3.17
+        },
+        {
+          "date": "2026-12-11",
+          "2Y": 2.96,
+          "10Y": 3.13
         }
       ],
       "error": null

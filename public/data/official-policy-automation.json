@@ -1,70 +1,63 @@
 {
   "schemaVersion": 1,
   "status": "automated_fail_closed",
-  "lastCheckedAt": "2026-12-14T09:53:26.381Z",
-  "changedBanks": [
-    "USD",
-    "NZD",
-    "CHF"
-  ],
+  "lastCheckedAt": "2026-12-14T09:53:59.070Z",
+  "changedBanks": [],
   "coverage": [
     {
       "code": "AUD",
       "state": "Decision matches published benchmark",
-      "checkedAt": "2026-12-14T09:53:26.381Z",
+      "checkedAt": "2026-12-14T09:53:59.070Z",
       "source": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
       "decisionDate": "2026-12-08",
-      "attemptedAt": "2026-12-14T09:53:26.381Z"
+      "attemptedAt": "2026-12-14T09:53:59.070Z"
     },
     {
       "code": "USD",
-      "state": "Verified new decision",
-      "checkedAt": "2026-12-14T09:53:26.381Z",
+      "state": "Decision matches published benchmark",
+      "checkedAt": "2026-12-14T09:53:59.070Z",
       "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
       "decisionDate": "2026-12-09",
-      "attemptedAt": "2026-12-14T09:53:26.381Z"
+      "attemptedAt": "2026-12-14T09:53:59.070Z"
     },
     {
       "code": "GBP",
       "state": "Decision matches published benchmark",
-      "checkedAt": "2026-12-14T09:53:26.381Z",
+      "checkedAt": "2026-12-14T09:53:59.070Z",
       "source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026",
       "decisionDate": "2026-11-05",
-      "attemptedAt": "2026-12-14T09:53:26.381Z"
+      "attemptedAt": "2026-12-14T09:53:59.070Z"
     },
     {
       "code": "NZD",
-      "state": "Verified decision from official RBNZ statement",
-      "checkedAt": "2026-12-14T09:53:26.381Z",
-      "source": "https://www.rbnz.govt.nz/-/media/project/sites/rbnz/files/publications/monetary-policy-statements/2026/dec-0912/monetary-policy-statement-dec-2026.pdf#page=8",
-      "decisionDate": "2026-12-09",
-      "attemptedAt": "2026-12-14T09:53:26.381Z"
+      "state": "No safely verified new decision",
+      "attemptedAt": "2026-12-14T09:53:59.070Z"
     },
     {
       "code": "EUR",
       "state": "No parseable decision in official feed",
-      "attemptedAt": "2026-12-14T09:53:26.381Z"
+      "attemptedAt": "2026-12-14T09:53:59.070Z"
     },
     {
       "code": "CAD",
       "state": "Decision matches published benchmark",
-      "checkedAt": "2026-12-14T09:53:26.381Z",
+      "checkedAt": "2026-12-14T09:53:59.070Z",
       "source": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
       "decisionDate": "2026-12-09",
-      "attemptedAt": "2026-12-14T09:53:26.381Z"
+      "attemptedAt": "2026-12-14T09:53:59.070Z"
     },
     {
       "code": "JPY",
       "state": "No parseable decision in official feed",
-      "attemptedAt": "2026-12-14T09:53:26.381Z"
+      "attemptedAt": "2026-12-14T09:53:59.070Z"
     },
     {
       "code": "CHF",
-      "state": "Verified new decision",
-      "checkedAt": "2026-12-14T09:53:26.381Z",
+      "state": "Decision matches published benchmark",
+      "checkedAt": "2026-12-14T09:53:59.070Z",
       "source": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20261210",
       "decisionDate": "2026-12-10",
-      "attemptedAt": "2026-12-14T09:53:26.381Z"
+      "attemptedAt": "2026-12-14T09:53:59.070Z"
     }
   ],
   "failures": [

@@ -3,6 +3,21 @@
   "description": "Append-only record of verified central-bank policy decisions published by TRADE90.",
   "decisions": [
     {
+      "id": "snb-2026-12-10",
+      "code": "CHF",
+      "short": "SNB",
+      "bank": "Swiss National Bank",
+      "benchmark": "SNB policy rate",
+      "decision": "Hold",
+      "decisionDate": "2026-12-10",
+      "effectiveDate": "2026-09-24",
+      "ratePct": 0,
+      "previousRatePct": 0,
+      "changeBp": 0,
+      "source": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20261210",
+      "recordedAt": "2026-12-14T09:54:05.543Z"
+    },
+    {
       "id": "boc-2026-12-09",
       "code": "CAD",
       "short": "BoC",
@@ -16,6 +31,40 @@
       "changeBp": 25,
       "source": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
       "recordedAt": "2026-12-09T19:27:54.703Z"
+    },
+    {
+      "id": "rbnz-2026-12-09",
+      "code": "NZD",
+      "short": "RBNZ",
+      "bank": "Reserve Bank of New Zealand",
+      "benchmark": "Official Cash Rate",
+      "decision": "Hike +25 bp",
+      "decisionDate": "2026-12-09",
+      "effectiveDate": "2026-12-10",
+      "ratePct": 3,
+      "previousRatePct": 2.75,
+      "changeBp": 25,
+      "source": "https://www.rbnz.govt.nz/-/media/project/sites/rbnz/files/publications/monetary-policy-statements/2026/dec-0912/monetary-policy-statement-dec-2026.pdf#page=8",
+      "recordedAt": "2026-12-14T09:54:05.543Z"
+    },
+    {
+      "id": "fed-2026-12-09",
+      "code": "USD",
+      "short": "Fed",
+      "bank": "Federal Reserve",
+      "benchmark": "Federal funds target range midpoint",
+      "decision": "Hike +25 bp",
+      "decisionDate": "2026-12-09",
+      "effectiveDate": "2026-12-10",
+      "ratePct": 4.125,
+      "previousRatePct": 3.875,
+      "changeBp": 25,
+      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "recordedAt": "2026-12-14T09:54:05.543Z",
+      "rangePct": [
+        4,
+        4.25
+      ]
     },
     {
       "id": "rba-2026-12-08",
