@@ -1,9 +1,23 @@
 {
   "schemaVersion": 1,
   "kind": "official_discovered_publications",
-  "lastCompiledAt": "2026-12-09T19:27:50.136Z",
-  "lastSourceScanAt": "2026-12-09T19:27:50.136Z",
+  "lastCompiledAt": "2026-12-14T09:53:26.235Z",
+  "lastSourceScanAt": "2026-12-14T09:53:26.235Z",
   "items": [
+    {
+      "code": "CHF",
+      "bank": "SNB",
+      "title": "10.12.2026 Monetary policy assessment of 10 December 2026 &#65279;",
+      "url": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20261210",
+      "firstSeenAt": "2026-12-14T09:53:26.235Z"
+    },
+    {
+      "code": "JPY",
+      "bank": "BoJ",
+      "title": "Discontinuation of Updates to Items in \"Average Contract Interest Rates on Loans and Discounts\"[PDF&nbsp;238KB]",
+      "url": "https://www.boj.or.jp/en/statistics/outline/notice_2026/not261211a.pdf",
+      "firstSeenAt": "2026-12-14T09:53:26.235Z"
+    },
     {
       "code": "USD",
       "bank": "Fed",

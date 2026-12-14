@@ -2,54 +2,54 @@
   "schemaVersion": 2,
   "automaticPolicySummary": {
     "evaluatedBanks": 8,
-    "assessedBanks": 7,
-    "directlyVerifiedDecisions": 4,
-    "flaggedNewOfficialDecisions": 1,
-    "checkedAt": "2026-12-09T19:27:54.751Z",
+    "assessedBanks": 8,
+    "directlyVerifiedDecisions": 5,
+    "flaggedNewOfficialDecisions": 0,
+    "checkedAt": "2026-12-14T09:53:28.559Z",
     "isEditorialReview": false
   },
-  "auditedAt": "2026-12-09T19:27:55.059Z",
+  "auditedAt": "2026-12-14T09:53:28.871Z",
   "disclaimer": "Audit time is when TRADE90 evaluated its saved datasets. It is NOT the time each source observation, benchmark or analyst note was verified.",
   "categories": {
     "macro": {
       "checkedAt": "2026-12-09T19:27:43.863916+00:00",
       "okCount": 24,
       "total": 24,
-      "status": "checked"
+      "status": "overdue"
     },
     "extra": {
       "checkedAt": "2026-12-09T19:27:45.491213+00:00",
       "okCount": 10,
       "total": 10,
-      "status": "checked"
+      "status": "overdue"
     },
     "sourceDiscovery": {
-      "checkedAt": "2026-12-09T19:27:50.136Z",
+      "checkedAt": "2026-12-14T09:53:26.235Z",
       "okCount": 8,
       "total": 8,
       "status": "checked"
     },
     "rateDecisionChecks": {
-      "checkedAt": "2026-12-09T19:27:50.177Z",
-      "okCount": 4,
+      "checkedAt": "2026-12-14T09:53:26.381Z",
+      "okCount": 5,
       "total": 8,
       "status": "partial"
     },
     "model": {
-      "generatedAt": "2026-12-09T19:27:54.751Z",
+      "generatedAt": "2026-12-14T09:53:28.559Z",
       "activePairs": 28,
       "totalPairs": 28,
       "status": "checked"
     },
     "automatedPolicyReview": {
-      "checkedAt": "2026-12-09T19:27:54.751Z",
-      "okCount": 7,
+      "checkedAt": "2026-12-14T09:53:28.559Z",
+      "okCount": 8,
       "total": 8,
-      "status": "partial"
+      "status": "checked"
     }
   },
   "reviewed": {
-    "benchmarkSnapshot": "2026-12-09",
+    "benchmarkSnapshot": "2026-12-14",
     "policyPublications": "2026-10-15",
     "meetingCalendar": "2026-10-15",
     "policyStatements": "2026-10-16",
@@ -58,12 +58,17 @@
   },
   "warnings": [
     {
-      "category": "rateDecisionChecks",
-      "reason": "Not all inputs could be verified",
-      "status": "partial"
+      "category": "macro",
+      "reason": "Automatic data check is overdue",
+      "status": "overdue"
     },
     {
-      "category": "automatedPolicyReview",
+      "category": "extra",
+      "reason": "Automatic data check is overdue",
+      "status": "overdue"
+    },
+    {
+      "category": "rateDecisionChecks",
       "reason": "Not all inputs could be verified",
       "status": "partial"
     },
@@ -102,54 +107,60 @@
     {
       "code": "AUD",
       "state": "Decision matches published benchmark",
-      "checkedAt": "2026-12-09T19:27:50.177Z",
+      "checkedAt": "2026-12-14T09:53:26.381Z",
       "source": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
       "decisionDate": "2026-12-08",
-      "attemptedAt": "2026-12-09T19:27:50.177Z"
+      "attemptedAt": "2026-12-14T09:53:26.381Z"
     },
     {
       "code": "USD",
-      "state": "No safely verified new decision",
-      "attemptedAt": "2026-12-09T19:27:50.177Z"
+      "state": "Verified new decision",
+      "checkedAt": "2026-12-14T09:53:26.381Z",
+      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "decisionDate": "2026-12-09",
+      "attemptedAt": "2026-12-14T09:53:26.381Z"
     },
     {
       "code": "GBP",
       "state": "Decision matches published benchmark",
-      "checkedAt": "2026-12-09T19:27:50.177Z",
+      "checkedAt": "2026-12-14T09:53:26.381Z",
       "source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026",
       "decisionDate": "2026-11-05",
-      "attemptedAt": "2026-12-09T19:27:50.177Z"
+      "attemptedAt": "2026-12-14T09:53:26.381Z"
     },
     {
       "code": "NZD",
-      "state": "No safely verified new decision",
-      "attemptedAt": "2026-12-09T19:27:50.177Z"
+      "state": "Verified decision from official RBNZ statement",
+      "checkedAt": "2026-12-14T09:53:26.381Z",
+      "source": "https://www.rbnz.govt.nz/-/media/project/sites/rbnz/files/publications/monetary-policy-statements/2026/dec-0912/monetary-policy-statement-dec-2026.pdf#page=8",
+      "decisionDate": "2026-12-09",
+      "attemptedAt": "2026-12-14T09:53:26.381Z"
     },
     {
       "code": "EUR",
       "state": "No parseable decision in official feed",
-      "attemptedAt": "2026-12-09T19:27:50.177Z"
+      "attemptedAt": "2026-12-14T09:53:26.381Z"
     },
     {
       "code": "CAD",
       "state": "Decision matches published benchmark",
-      "checkedAt": "2026-12-09T19:27:50.177Z",
+      "checkedAt": "2026-12-14T09:53:26.381Z",
       "source": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
       "decisionDate": "2026-12-09",
-      "attemptedAt": "2026-12-09T19:27:50.177Z"
+      "attemptedAt": "2026-12-14T09:53:26.381Z"
     },
     {
       "code": "JPY",
       "state": "No parseable decision in official feed",
-      "attemptedAt": "2026-12-09T19:27:50.177Z"
+      "attemptedAt": "2026-12-14T09:53:26.381Z"
     },
     {
       "code": "CHF",
-      "state": "Decision matches published benchmark",
-      "checkedAt": "2026-12-09T19:27:50.177Z",
-      "source": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20260924",
-      "decisionDate": "2026-09-24",
-      "attemptedAt": "2026-12-09T19:27:50.177Z"
+      "state": "Verified new decision",
+      "checkedAt": "2026-12-14T09:53:26.381Z",
+      "source": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20261210",
+      "decisionDate": "2026-12-10",
+      "attemptedAt": "2026-12-14T09:53:26.381Z"
     }
   ]
 }

@@ -97,5 +97,39 @@
     "officialSource": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
     "publishedBy": "trade90-autonomous-verified-policy-publisher",
     "recordedAt": "2026-12-09T15:00:37.958Z"
+  },
+  {
+    "code": "USD",
+    "previousRatePct": 3.875,
+    "ratePct": 4.125,
+    "benchmark": "Federal funds target range midpoint",
+    "decisionDate": "2026-12-09",
+    "effectiveDate": "2026-12-10",
+    "officialSource": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+    "publishedBy": "trade90-autonomous-verified-policy-publisher",
+    "recordedAt": "2026-12-14T09:53:26.381Z"
+  },
+  {
+    "code": "NZD",
+    "previousRatePct": 2.75,
+    "ratePct": 3,
+    "benchmark": "Official Cash Rate",
+    "decisionDate": "2026-12-09",
+    "effectiveDate": "2026-12-10",
+    "officialSource": "https://www.rbnz.govt.nz/-/media/project/sites/rbnz/files/publications/monetary-policy-statements/2026/dec-0912/monetary-policy-statement-dec-2026.pdf#page=8",
+    "effectiveDateSource": "https://www.rbnz.govt.nz/news-and-events/how-we-release-information/ocr-decision-dates-and-financial-stability-report-dates-to-feb-2028",
+    "publishedBy": "trade90-autonomous-verified-policy-publisher",
+    "recordedAt": "2026-12-14T09:53:26.381Z"
+  },
+  {
+    "code": "CHF",
+    "previousRatePct": 0,
+    "ratePct": 0,
+    "benchmark": "SNB policy rate",
+    "decisionDate": "2026-12-10",
+    "effectiveDate": "2026-09-24",
+    "officialSource": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20261210",
+    "publishedBy": "trade90-autonomous-verified-policy-publisher",
+    "recordedAt": "2026-12-14T09:53:26.381Z"
   }
 ]
