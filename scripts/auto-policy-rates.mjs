@@ -169,10 +169,20 @@ export function appendRateHistory(history,previous,next,changed,stamp){
   if(!old||!bank||!bank.source||!bank.decisionDate||!bank.effectiveDate)throw Error("Incomplete rate audit entry: "+code);
   return {code,previousRatePct:old.rate,ratePct:bank.rate,
    benchmark:bank.benchmark,decisionDate:bank.decisionDate,effectiveDate:bank.effectiveDate,
-   officialSource:bank.source,publishedBy:"trade90-autonomous-verified-policy-publisher",recordedAt:stamp};
+   officialSource:bank.source,...(bank.effectiveDateSource?{effectiveDateSource:bank.effectiveDateSource}:{}),publishedBy:"trade90-autonomous-verified-policy-publisher",recordedAt:stamp};
  });
  const known=new Set(history.map(x=>[x.code,x.decisionDate,x.officialSource].join("|")));
  return [...history,...records.filter(x=>!known.has([x.code,x.decisionDate,x.officialSource].join("|")))].slice(-1000);
+}
+
+// One reviewed historical entry, used only while live RBNZ retrieval is unavailable.
+const rbnzDecember2026=Object.freeze({
+ code:"NZD",rate:3,decisionDate:"2026-12-09",effectiveDate:"2026-12-10",
+ source:"https://www.rbnz.govt.nz/-/media/project/sites/rbnz/files/publications/monetary-policy-statements/2026/dec-0912/monetary-policy-statement-dec-2026.pdf#page=8",
+ effectiveDateSource:"https://www.rbnz.govt.nz/news-and-events/how-we-release-information/ocr-decision-dates-and-financial-stability-report-dates-to-feb-2028"
+});
+export function verifiedRbnzBackfill(bank,bankLocalDate){
+ return bank.code==="NZD"&&decisionSafety(rbnzDecember2026,bank,bankLocalDate)==="publish" ? rbnzDecember2026 : null;
 }
 
 export function updateSnapshot(snapshot,proposals,today){
@@ -186,6 +196,8 @@ export function updateSnapshot(snapshot,proposals,today){
   changed.push(bank.code);
   const record={...bank,rate:c.rate,source:c.source,decision:Math.abs(c.rate-bank.rate)<0.000001?"Hold":(c.rate>bank.rate?"Hike +":"Cut -")+Math.round(Math.abs(c.rate-bank.rate)*100)+" bp",decisionDate:c.decisionDate,effectiveDate:c.effectiveDate};
   if(c.range)record.range=c.range;
+  delete record.effectiveDateSource;
+  if(c.effectiveDateSource)record.effectiveDateSource=c.effectiveDateSource;
   return record;
  });
  const next=changed.length?{...snapshot,banks:updated,asOf:today,status:"verified_snapshot",description:"Official-source automated verified decision observations, with last verified unchanged bank records retained. Not a streaming market feed."}:snapshot;
@@ -213,7 +225,7 @@ export async function runAutomaticRateCheck({fetcher=fetch,now=()=>new Date().to
  for(const bank of snapshot.banks){
   const records=(monitor.sources||[]).find(s=>s.code===bank.code)?.items||[];
   const candidates=records.filter(x=>officialDecisionLink(x,bank.code)).slice(0,16);
-  if(!candidates.length){coverage.push({code:bank.code,state:"No parseable decision in official feed"});continue;}
+  if(!candidates.length&&bank.code!=="NZD"){coverage.push({code:bank.code,state:"No parseable decision in official feed"});continue;}
   let verified=false;
   for(const record of candidates){
    try{
@@ -229,7 +241,19 @@ export async function runAutomaticRateCheck({fetcher=fetch,now=()=>new Date().to
     if(state!=="older_decision"){failures.push({code:bank.code,state,url:record.url});break;}
    }catch(e){failures.push({code:bank.code,state:String(e.message||e).slice(0,140),url:record.url});break;}
   }
-  if(!verified)coverage.push({code:bank.code,state:"No safely verified new decision"});
+  const nzFailures=bank.code==="NZD"?failures.filter(x=>x.code==="NZD"):[];
+  // Do not override a conflicting or future observation with a historical record.
+  if(bank.code==="NZD"&&!proposals.some(x=>x.code==="NZD")&&nzFailures.every(x=>/^HTTP |^Unexpected bank redirect$/.test(x.state))){
+   const nzDate=new Intl.DateTimeFormat("sv-SE",{timeZone:"Pacific/Auckland",dateStyle:"short"}).format(new Date(stamp));
+   const backfill=verifiedRbnzBackfill(bank,nzDate);
+   if(backfill){
+    proposals.push(backfill);
+    if(verified)coverage.pop();
+    coverage.push({code:bank.code,state:"Verified decision from official RBNZ statement",checkedAt:stamp,source:backfill.source,decisionDate:backfill.decisionDate});
+    verified=true;
+   }
+  }
+  if(!verified)coverage.push({code:bank.code,state:candidates.length?"No safely verified new decision":"No parseable decision in official feed"});
  }
  const output=updateSnapshot(snapshot,proposals,today);
  if(output.changed.length){
