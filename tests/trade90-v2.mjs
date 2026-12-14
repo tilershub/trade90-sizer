@@ -6,6 +6,7 @@ import { policyUpdates, validatePolicyUpdates, policyUpdateRelatedPairs, policyC
 import { getNextPolicyDecisions, validatePolicyDecisionCalendar, officialPolicyDecisionCalendar, decisionCalendarReviewedAt } from "../src/data/trade90-decision-calendar.js";
 import { policyGuidance, getGuidanceForPair, guidanceCurrencies, validatePolicyGuidance, policyGuidanceReviewedAt } from "../src/data/trade90-policy-guidance.js";
 import { getExpectedRows, getExpectedChanges, validateForwardSnapshot, classifyExpectedGap } from "../src/lib/trade90-forward-rates.js";
+import { verifiedRbnzBackfill } from "../scripts/auto-policy-rates.mjs";
 const snapshot=JSON.parse(readFileSync(new URL("../src/data/trade90-policy-snapshot.json",import.meta.url),"utf8"));
 assert.equal(snapshot.banks.length,8);
 assert.equal(new Set(snapshot.banks.map(b=>b.code)).size,8);
@@ -66,54 +67,65 @@ assert.deepEqual(emptyHistory,[]);
 assert.equal(validateForwardSnapshot(awaiting).valid,false);
 const fixedNow = Date.parse("2026-10-15T12:00:00Z");
 const asof = "2026-10-15T11:55:00Z";
-const synthetic = {
+const fixtureBanks=snapshot.banks.map(bank=>({...bank,rate:({AUD:4.85,CAD:2.75,CHF:0,EUR:2.5,GBP:4,JPY:1.25,NZD:2.75,USD:3.875})[bank.code]}));
+const makeSynthetic = banks => ({
  schemaVersion:1,status:"verified",dataKind:"market_implied_policy_level",
  provider:"SYNTHETIC TEST PROVIDER — NEVER PUBLISH",
  observedAt:asof,
  methodology:"Synthetic fixture for automated formula testing only, not genuine market expectations.",
  license:{publicRedisplayAuthorized:true,reference:"SYNTHETIC-TEST-NO-REAL-LICENSE"},
- rates:Object.fromEntries(snapshot.banks.map(bank=>[
+ rates:Object.fromEntries(banks.map(bank=>[
   bank.code,
   Object.fromEntries(["3M","6M","12M"].map((h,i)=>[h,{
     ratePct:bank.rate+(i+1)*0.05+(bank.code==="USD"?0.1:0),
     observedAt:asof,sourceUrl:"https://example.org/test-not-real",instrument:"SYNTHETIC-TEST-POLICY-LEVEL"
   }]))
  ]))
-};
+});
+const synthetic = makeSynthetic(fixtureBanks);
 const serialized=JSON.stringify(synthetic);
 assert.equal(validateForwardSnapshot(synthetic,fixedNow).valid,true);
-const result=getExpectedRows(synthetic,snapshot.banks,"3M",fixedNow);
+const result=getExpectedRows(synthetic,fixtureBanks,"3M",fixedNow);
 assert.equal(result.availableCount,28);
 assert.equal(result.rows.length,28);
 assert.equal(result.rows.find(p=>p.symbol==="USDCHF").expectedSignedBp,397.5);
 assert.equal(result.rows.find(p=>p.symbol==="USDCHF").changeVsCurrentBp,10);
+for(const banks of [snapshot.banks, snapshot.banks.map(bank=>bank.code==="USD"?{...bank,rate:bank.rate+0.25}:bank)]){
+ const row=getExpectedRows(makeSynthetic(banks),banks,"3M",fixedNow).rows.find(p=>p.symbol==="USDCHF");
+ assert.equal(row.changeVsCurrentBp,10,"synthetic forward spread stays 10 bp above a changing spot gap");
+}
+const nzPrior={code:"NZD",rate:2.75,decisionDate:"2026-10-28",effectiveDate:"2026-09-02"};
+assert.equal(verifiedRbnzBackfill(nzPrior,"2026-12-09"),null,"do not publish before implementation");
+assert.equal(verifiedRbnzBackfill(nzPrior,"2026-12-10").rate,3);
+assert.equal(verifiedRbnzBackfill({...nzPrior,decisionDate:"2026-12-09"},"2026-12-10"),null,"never overwrite an already recorded decision");
+assert.equal(verifiedRbnzBackfill({...nzPrior,decisionDate:"2027-02-10"},"2027-02-11"),null,"never overwrite a more recent decision");
 assert.equal(classifyExpectedGap(100,120),"Widening");
 assert.equal(classifyExpectedGap(-100,-70),"Narrowing");
 assert.equal(classifyExpectedGap(100,-20),"Reversal");
 assert.equal(classifyExpectedGap(0,0),"Unchanged");
 const withoutLicense=JSON.parse(serialized);
 withoutLicense.license.publicRedisplayAuthorized=false;
-assert.equal(getExpectedRows(withoutLicense,snapshot.banks,"3M",fixedNow).availableCount,0);
+assert.equal(getExpectedRows(withoutLicense,fixtureBanks,"3M",fixedNow).availableCount,0);
 const skewed=JSON.parse(serialized);
 skewed.rates.USD["3M"].observedAt="2026-10-15T11:00:00Z";
 assert.equal(validateForwardSnapshot(skewed,fixedNow).valid,false);
 const staleNow=fixedNow+100*60*60*1000;
-assert.equal(getExpectedRows(synthetic,snapshot.banks,"3M",staleNow).availableCount,0);
+assert.equal(getExpectedRows(synthetic,fixtureBanks,"3M",staleNow).availableCount,0);
 const partial=JSON.parse(serialized);
 delete partial.rates.USD;
-const partialResult=getExpectedRows(partial,snapshot.banks,"3M",fixedNow);
+const partialResult=getExpectedRows(partial,fixtureBanks,"3M",fixedNow);
 assert.equal(partialResult.availableCount,21,"seven USD related pair gaps withheld");
 const prior=JSON.parse(serialized);
 prior.observedAt="2026-10-14T11:55:00Z";
 for (const horizons of Object.values(prior.rates)) for(const entry of Object.values(horizons)) entry.observedAt=prior.observedAt;
 for (const entry of Object.values(prior.rates.USD)) entry.ratePct-=0.1;
-const changedForward=getExpectedChanges(synthetic,[prior],snapshot.banks,"3M",24,fixedNow);
+const changedForward=getExpectedChanges(synthetic,[prior],fixtureBanks,"3M",24,fixedNow);
 assert.equal(changedForward.available,true);
 assert.equal(changedForward.rows.length,28);
 assert.equal(changedForward.rows.filter(row=>Math.abs(row.revisionBp)>0.001).length,7,"USD forward repricing impacts seven pairs");
-assert.equal(getExpectedChanges(synthetic,[],snapshot.banks,"3M",24,fixedNow).available,false);
-assert.throws(()=>getExpectedRows(synthetic,snapshot.banks,"2M",fixedNow));
-assert.throws(()=>getExpectedChanges(synthetic,[prior],snapshot.banks,"3M",12,fixedNow));
+assert.equal(getExpectedChanges(synthetic,[],fixtureBanks,"3M",24,fixedNow).available,false);
+assert.throws(()=>getExpectedRows(synthetic,fixtureBanks,"2M",fixedNow));
+assert.throws(()=>getExpectedChanges(synthetic,[prior],fixtureBanks,"3M",12,fixedNow));
 
 
 const policyAudit=validatePolicyUpdates();
