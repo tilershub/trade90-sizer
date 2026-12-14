@@ -598,7 +598,13 @@ html[data-theme="light"] body main .info h2 {color:#102033 !important;}
  * Keep component semantics and signal colors; improve muted copy and links. */
 html:not([data-theme="light"]) {
  --muted:#b8c7d7;
+ --read-ink:#f8fafc;
+ --read-body:#cbd5e1;
  --read-muted:#b8c7d7;
+ --read-accent:#93c5fd;
+ --read-surface:#0f172a;
+ --read-soft:#17263a;
+ --read-line:#334155;
 }
 html:not([data-theme="light"]) .home .minor,
 html:not([data-theme="light"]) .home .outlook-card small,
