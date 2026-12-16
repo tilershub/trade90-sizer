@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "asOf": "2026-12-15",
-  "generatedAt": "2026-12-16T16:19:49.490Z",
+  "asOf": "2026-12-16",
+  "generatedAt": "2026-12-16T23:35:44.154Z",
   "coverage": {
     "total": 8,
     "current": 6,
@@ -12,14 +12,14 @@
   "currencies": {
     "USD": {
       "verified": true,
-      "asOf": "2026-12-15",
+      "asOf": "2026-12-16",
       "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "kind": "sovereign_par_yield",
       "frequency": "daily",
       "provider": "US Treasury par yield",
       "yields": {
-        "2Y": 4.67,
-        "10Y": 4.84
+        "2Y": 4.71,
+        "10Y": 4.9
       },
       "history": [
         {
@@ -1216,6 +1216,11 @@
           "date": "2026-12-15",
           "2Y": 4.67,
           "10Y": 4.84
+        },
+        {
+          "date": "2026-12-16",
+          "2Y": 4.71,
+          "10Y": 4.9
         }
       ]
     },
@@ -7865,11 +7870,11 @@
       "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "kind": "sovereign_par_yield",
       "frequency": "daily",
-      "latestObservation": "2026-12-15",
-      "historyPoints": 239,
-      "checkedAt": "2026-12-16T16:19:49.490Z",
+      "latestObservation": "2026-12-16",
+      "historyPoints": 240,
+      "checkedAt": "2026-12-16T23:35:44.154Z",
       "error": null,
-      "observationAgeDays": 1
+      "observationAgeDays": 0
     },
     "EUR": {
       "status": "current",
@@ -7878,7 +7883,7 @@
       "frequency": "daily",
       "latestObservation": "2026-12-15",
       "historyPoints": 400,
-      "checkedAt": "2026-12-16T16:19:49.490Z",
+      "checkedAt": "2026-12-16T23:35:44.154Z",
       "error": null,
       "observationAgeDays": 1
     },
@@ -7889,7 +7894,7 @@
       "frequency": "daily",
       "latestObservation": "2026-12-15",
       "historyPoints": 53,
-      "checkedAt": "2026-12-16T16:19:49.490Z",
+      "checkedAt": "2026-12-16T23:35:44.154Z",
       "error": null,
       "observationAgeDays": 1
     },
@@ -7900,7 +7905,7 @@
       "frequency": "daily",
       "latestObservation": "2026-12-15",
       "historyPoints": 51,
-      "checkedAt": "2026-12-16T16:19:49.490Z",
+      "checkedAt": "2026-12-16T23:35:44.154Z",
       "error": null,
       "observationAgeDays": 1
     },
@@ -7911,7 +7916,7 @@
       "frequency": "weekly_publication",
       "latestObservation": "2026-12-09",
       "historyPoints": 400,
-      "checkedAt": "2026-12-16T16:19:49.490Z",
+      "checkedAt": "2026-12-16T23:35:44.154Z",
       "error": null,
       "observationAgeDays": 7
     },
@@ -7922,7 +7927,7 @@
       "frequency": "daily",
       "latestObservation": null,
       "historyPoints": 0,
-      "checkedAt": "2026-12-16T16:19:49.490Z",
+      "checkedAt": "2026-12-16T23:35:44.154Z",
       "error": "RBNZ B2 spreadsheet: HTTP Error 403: Forbidden; HTML: HTTP 403 at www.rbnz.govt.nz",
       "observationAgeDays": null
     },
@@ -7933,7 +7938,7 @@
       "frequency": "daily",
       "latestObservation": "2026-12-15",
       "historyPoints": 400,
-      "checkedAt": "2026-12-16T16:19:49.490Z",
+      "checkedAt": "2026-12-16T23:35:44.154Z",
       "error": null,
       "observationAgeDays": 1
     },
@@ -7944,7 +7949,7 @@
       "frequency": "monthly",
       "latestObservation": "2025-07-01",
       "historyPoints": 7,
-      "checkedAt": "2026-12-16T16:19:49.490Z",
+      "checkedAt": "2026-12-16T23:35:44.154Z",
       "error": null,
       "observationAgeDays": 533
     }
