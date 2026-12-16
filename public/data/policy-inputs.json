@@ -344,7 +344,7 @@
             }
           ],
           "status": "ok",
-          "retrievedAt": "2026-12-16T01:35:17.030555+00:00",
+          "retrievedAt": "2026-12-16T16:19:42.269085+00:00",
           "retrievalUrl": "https://sdmx.oecd.org/public/rest/v1/data/OECD.SDD.TPS,DSD_PRICES_COICOP2018@DF_PRICES_C2018_ALL,1.0/CHE+JPN+CAN.M+Q.N.CPI.PA._TXCP01_NRG.N.GY?startPeriod=2020"
         }
       }
@@ -688,7 +688,7 @@
             }
           ],
           "status": "ok",
-          "retrievedAt": "2026-12-16T01:35:17.032093+00:00",
+          "retrievedAt": "2026-12-16T16:19:42.270715+00:00",
           "retrievalUrl": "https://sdmx.oecd.org/public/rest/v1/data/OECD.SDD.TPS,DSD_PRICES_COICOP2018@DF_PRICES_C2018_ALL,1.0/CHE+JPN+CAN.M+Q.N.CPI.PA._TXCP01_NRG.N.GY?startPeriod=2020"
         }
       }
@@ -1036,7 +1036,7 @@
             }
           ],
           "status": "ok",
-          "retrievedAt": "2026-12-16T01:35:17.033671+00:00",
+          "retrievedAt": "2026-12-16T16:19:42.272293+00:00",
           "retrievalUrl": "https://sdmx.oecd.org/public/rest/v1/data/OECD.SDD.TPS,DSD_PRICES_COICOP2018@DF_PRICES_C2018_ALL,1.0/CHE+JPN+CAN.M+Q.N.CPI.PA._TXCP01_NRG.N.GY?startPeriod=2020"
         }
       }
@@ -1128,7 +1128,7 @@
             }
           ],
           "status": "ok",
-          "retrievedAt": "2026-12-16T01:35:17.202804+00:00",
+          "retrievedAt": "2026-12-16T16:19:42.291183+00:00",
           "retrievalUrl": "https://sdmx.oecd.org/public/rest/v1/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/AUS.M+Q.N.CPI.PA._T.N.GY?startPeriod=2020"
         },
         "coreInflation": {
@@ -1216,7 +1216,7 @@
             }
           ],
           "status": "ok",
-          "retrievedAt": "2026-12-16T01:35:17.060342+00:00",
+          "retrievedAt": "2026-12-16T16:19:42.444432+00:00",
           "retrievalUrl": "https://sdmx.oecd.org/public/rest/v1/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/AUS+GBR+NZL.M+Q.N.CPI.PA._TXCP01_NRG.N.GY?startPeriod=2020"
         }
       }
@@ -1560,7 +1560,7 @@
             }
           ],
           "status": "ok",
-          "retrievedAt": "2026-12-16T01:35:17.061386+00:00",
+          "retrievedAt": "2026-12-16T16:19:42.445497+00:00",
           "retrievalUrl": "https://sdmx.oecd.org/public/rest/v1/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/AUS+GBR+NZL.M+Q.N.CPI.PA._TXCP01_NRG.N.GY?startPeriod=2020"
         }
       }
@@ -1684,7 +1684,7 @@
             }
           ],
           "status": "ok",
-          "retrievedAt": "2026-12-16T01:35:17.062307+00:00",
+          "retrievedAt": "2026-12-16T16:19:42.446352+00:00",
           "retrievalUrl": "https://sdmx.oecd.org/public/rest/v1/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/AUS+GBR+NZL.M+Q.N.CPI.PA._TXCP01_NRG.N.GY?startPeriod=2020"
         }
       }
@@ -2032,7 +2032,7 @@
             }
           ],
           "status": "ok",
-          "retrievedAt": "2026-12-16T01:35:17.574020+00:00",
+          "retrievedAt": "2026-12-16T16:19:42.634043+00:00",
           "geography": "EA21",
           "sourceUpdated": "2026-12-01T11:00:00+0100",
           "retrievalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=en&geo=EA21&coicop18=TOT_X_NRG_FOOD&unit=RCH_A&freq=M&sinceTimePeriod=2020-01"
@@ -2618,7 +2618,7 @@
             }
           ],
           "status": "ok",
-          "retrievedAt": "2026-12-16T01:35:17.685928+00:00",
+          "retrievedAt": "2026-12-16T16:19:42.693692+00:00",
           "sourceUpdated": "2026-11-25 7:42 AM CST",
           "retrievalUrl": "https://fred.stlouisfed.org/data/PCEPI.txt",
           "transform": "year-on-year from index"
@@ -3200,7 +3200,7 @@
             }
           ],
           "status": "ok",
-          "retrievedAt": "2026-12-16T01:35:18.629752+00:00",
+          "retrievedAt": "2026-12-16T16:19:43.121599+00:00",
           "sourceUpdated": "2026-11-25 7:42 AM CST",
           "retrievalUrl": "https://fred.stlouisfed.org/data/PCEPILFE.txt",
           "transform": "year-on-year from index"
@@ -3208,5 +3208,5 @@
       }
     }
   },
-  "checkedAt": "2026-12-16T01:35:18.630117+00:00"
+  "checkedAt": "2026-12-16T16:19:43.121934+00:00"
 }
