@@ -344,7 +344,7 @@
             }
           ],
           "status": "ok",
-          "retrievedAt": "2026-12-14T23:30:32.526241+00:00",
+          "retrievedAt": "2026-12-16T01:35:17.030555+00:00",
           "retrievalUrl": "https://sdmx.oecd.org/public/rest/v1/data/OECD.SDD.TPS,DSD_PRICES_COICOP2018@DF_PRICES_C2018_ALL,1.0/CHE+JPN+CAN.M+Q.N.CPI.PA._TXCP01_NRG.N.GY?startPeriod=2020"
         }
       }
@@ -688,7 +688,7 @@
             }
           ],
           "status": "ok",
-          "retrievedAt": "2026-12-14T23:30:32.527278+00:00",
+          "retrievedAt": "2026-12-16T01:35:17.032093+00:00",
           "retrievalUrl": "https://sdmx.oecd.org/public/rest/v1/data/OECD.SDD.TPS,DSD_PRICES_COICOP2018@DF_PRICES_C2018_ALL,1.0/CHE+JPN+CAN.M+Q.N.CPI.PA._TXCP01_NRG.N.GY?startPeriod=2020"
         }
       }
@@ -1029,10 +1029,14 @@
             {
               "date": "2026-10-01",
               "value": 1.62406
+            },
+            {
+              "date": "2026-11-01",
+              "value": 1.79269
             }
           ],
           "status": "ok",
-          "retrievedAt": "2026-12-14T23:30:32.528339+00:00",
+          "retrievedAt": "2026-12-16T01:35:17.033671+00:00",
           "retrievalUrl": "https://sdmx.oecd.org/public/rest/v1/data/OECD.SDD.TPS,DSD_PRICES_COICOP2018@DF_PRICES_C2018_ALL,1.0/CHE+JPN+CAN.M+Q.N.CPI.PA._TXCP01_NRG.N.GY?startPeriod=2020"
         }
       }
@@ -1124,7 +1128,7 @@
             }
           ],
           "status": "ok",
-          "retrievedAt": "2026-12-14T23:30:32.565991+00:00",
+          "retrievedAt": "2026-12-16T01:35:17.202804+00:00",
           "retrievalUrl": "https://sdmx.oecd.org/public/rest/v1/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/AUS.M+Q.N.CPI.PA._T.N.GY?startPeriod=2020"
         },
         "coreInflation": {
@@ -1212,7 +1216,7 @@
             }
           ],
           "status": "ok",
-          "retrievedAt": "2026-12-14T23:30:32.761470+00:00",
+          "retrievedAt": "2026-12-16T01:35:17.060342+00:00",
           "retrievalUrl": "https://sdmx.oecd.org/public/rest/v1/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/AUS+GBR+NZL.M+Q.N.CPI.PA._TXCP01_NRG.N.GY?startPeriod=2020"
         }
       }
@@ -1556,7 +1560,7 @@
             }
           ],
           "status": "ok",
-          "retrievedAt": "2026-12-14T23:30:32.762195+00:00",
+          "retrievedAt": "2026-12-16T01:35:17.061386+00:00",
           "retrievalUrl": "https://sdmx.oecd.org/public/rest/v1/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/AUS+GBR+NZL.M+Q.N.CPI.PA._TXCP01_NRG.N.GY?startPeriod=2020"
         }
       }
@@ -1680,7 +1684,7 @@
             }
           ],
           "status": "ok",
-          "retrievedAt": "2026-12-14T23:30:32.762796+00:00",
+          "retrievedAt": "2026-12-16T01:35:17.062307+00:00",
           "retrievalUrl": "https://sdmx.oecd.org/public/rest/v1/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/AUS+GBR+NZL.M+Q.N.CPI.PA._TXCP01_NRG.N.GY?startPeriod=2020"
         }
       }
@@ -2028,7 +2032,7 @@
             }
           ],
           "status": "ok",
-          "retrievedAt": "2026-12-14T23:30:32.999471+00:00",
+          "retrievedAt": "2026-12-16T01:35:17.574020+00:00",
           "geography": "EA21",
           "sourceUpdated": "2026-12-01T11:00:00+0100",
           "retrievalUrl": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=en&geo=EA21&coicop18=TOT_X_NRG_FOOD&unit=RCH_A&freq=M&sinceTimePeriod=2020-01"
@@ -2614,7 +2618,7 @@
             }
           ],
           "status": "ok",
-          "retrievedAt": "2026-12-14T23:30:32.799003+00:00",
+          "retrievedAt": "2026-12-16T01:35:17.685928+00:00",
           "sourceUpdated": "2026-11-25 7:42 AM CST",
           "retrievalUrl": "https://fred.stlouisfed.org/data/PCEPI.txt",
           "transform": "year-on-year from index"
@@ -3196,7 +3200,7 @@
             }
           ],
           "status": "ok",
-          "retrievedAt": "2026-12-14T23:30:33.021678+00:00",
+          "retrievedAt": "2026-12-16T01:35:18.629752+00:00",
           "sourceUpdated": "2026-11-25 7:42 AM CST",
           "retrievalUrl": "https://fred.stlouisfed.org/data/PCEPILFE.txt",
           "transform": "year-on-year from index"
@@ -3204,5 +3208,5 @@
       }
     }
   },
-  "checkedAt": "2026-12-14T23:30:33.022110+00:00"
+  "checkedAt": "2026-12-16T01:35:18.630117+00:00"
 }
