@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "kind": "official_discovered_publications",
-  "lastCompiledAt": "2026-12-17T19:05:54.227Z",
-  "lastSourceScanAt": "2026-12-17T19:05:54.227Z",
+  "lastCompiledAt": "2026-12-17T21:31:07.834Z",
+  "lastSourceScanAt": "2026-12-17T21:31:07.834Z",
   "items": [
     {
       "code": "EUR",
       "bank": "ECB",
-      "title": "Christine Lagarde, Boris Vujčić: Monetary policy statement",
+      "title": "Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A)",
       "url": "https://www.ecb.europa.eu/press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html",
       "firstSeenAt": "2026-12-17T19:05:54.227Z"
     },

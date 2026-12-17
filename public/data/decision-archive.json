@@ -3,6 +3,21 @@
   "description": "Append-only record of verified central-bank policy decisions published by TRADE90.",
   "decisions": [
     {
+      "id": "boe-2026-12-17",
+      "code": "GBP",
+      "short": "BoE",
+      "bank": "Bank of England",
+      "benchmark": "Bank Rate",
+      "decision": "Hold",
+      "decisionDate": "2026-12-17",
+      "effectiveDate": "2026-11-05",
+      "ratePct": 4,
+      "previousRatePct": 4,
+      "changeBp": 0,
+      "source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
+      "recordedAt": "2026-12-17T21:31:14.487Z"
+    },
+    {
       "id": "snb-2026-12-10",
       "code": "CHF",
       "short": "SNB",

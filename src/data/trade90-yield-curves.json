@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "asOf": "2026-12-16",
-  "generatedAt": "2026-12-17T11:56:10.299Z",
+  "asOf": "2026-12-17",
+  "generatedAt": "2026-12-17T21:31:10.889Z",
   "coverage": {
     "total": 8,
     "current": 6,
@@ -12,14 +12,14 @@
   "currencies": {
     "USD": {
       "verified": true,
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "kind": "sovereign_par_yield",
       "frequency": "daily",
       "provider": "US Treasury par yield",
       "yields": {
-        "2Y": 4.71,
-        "10Y": 4.9
+        "2Y": 4.81,
+        "10Y": 4.99
       },
       "history": [
         {
@@ -1221,6 +1221,11 @@
           "date": "2026-12-16",
           "2Y": 4.71,
           "10Y": 4.9
+        },
+        {
+          "date": "2026-12-17",
+          "2Y": 4.81,
+          "10Y": 4.99
         }
       ]
     },
@@ -5812,21 +5817,16 @@
     },
     "CAD": {
       "verified": true,
-      "asOf": "2026-12-15",
+      "asOf": "2026-12-16",
       "source": "https://www.bankofcanada.ca/rates/interest-rates/canadian-bonds/",
       "kind": "sovereign_benchmark_yield",
       "frequency": "daily",
       "provider": "Bank of Canada selected government bond benchmark yields",
       "yields": {
         "2Y": 3.13,
-        "10Y": 3.56
+        "10Y": 3.58
       },
       "history": [
-        {
-          "date": "2025-05-08",
-          "2Y": 2.58,
-          "10Y": 3.2
-        },
         {
           "date": "2025-05-09",
           "2Y": 2.52,
@@ -7821,6 +7821,11 @@
           "date": "2026-12-15",
           "2Y": 3.13,
           "10Y": 3.56
+        },
+        {
+          "date": "2026-12-16",
+          "2Y": 3.13,
+          "10Y": 3.58
         }
       ]
     },
@@ -7880,11 +7885,11 @@
       "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "kind": "sovereign_par_yield",
       "frequency": "daily",
-      "latestObservation": "2026-12-16",
-      "historyPoints": 240,
-      "checkedAt": "2026-12-17T11:56:10.299Z",
+      "latestObservation": "2026-12-17",
+      "historyPoints": 241,
+      "checkedAt": "2026-12-17T21:31:10.889Z",
       "error": null,
-      "observationAgeDays": 1
+      "observationAgeDays": 0
     },
     "EUR": {
       "status": "current",
@@ -7893,7 +7898,7 @@
       "frequency": "daily",
       "latestObservation": "2026-12-16",
       "historyPoints": 400,
-      "checkedAt": "2026-12-17T11:56:10.299Z",
+      "checkedAt": "2026-12-17T21:31:10.889Z",
       "error": null,
       "observationAgeDays": 1
     },
@@ -7904,7 +7909,7 @@
       "frequency": "daily",
       "latestObservation": "2026-12-16",
       "historyPoints": 54,
-      "checkedAt": "2026-12-17T11:56:10.299Z",
+      "checkedAt": "2026-12-17T21:31:10.889Z",
       "error": null,
       "observationAgeDays": 1
     },
@@ -7915,7 +7920,7 @@
       "frequency": "daily",
       "latestObservation": "2026-12-16",
       "historyPoints": 52,
-      "checkedAt": "2026-12-17T11:56:10.299Z",
+      "checkedAt": "2026-12-17T21:31:10.889Z",
       "error": null,
       "observationAgeDays": 1
     },
@@ -7926,7 +7931,7 @@
       "frequency": "weekly_publication",
       "latestObservation": "2026-12-09",
       "historyPoints": 400,
-      "checkedAt": "2026-12-17T11:56:10.299Z",
+      "checkedAt": "2026-12-17T21:31:10.889Z",
       "error": null,
       "observationAgeDays": 8
     },
@@ -7937,7 +7942,7 @@
       "frequency": "daily",
       "latestObservation": null,
       "historyPoints": 0,
-      "checkedAt": "2026-12-17T11:56:10.299Z",
+      "checkedAt": "2026-12-17T21:31:10.889Z",
       "error": "RBNZ B2 spreadsheet: HTTP Error 403: Forbidden; HTML: HTTP 403 at www.rbnz.govt.nz",
       "observationAgeDays": null
     },
@@ -7946,11 +7951,11 @@
       "source": "https://www.bankofcanada.ca/rates/interest-rates/canadian-bonds/",
       "kind": "sovereign_benchmark_yield",
       "frequency": "daily",
-      "latestObservation": "2026-12-15",
+      "latestObservation": "2026-12-16",
       "historyPoints": 400,
-      "checkedAt": "2026-12-17T11:56:10.299Z",
+      "checkedAt": "2026-12-17T21:31:10.889Z",
       "error": null,
-      "observationAgeDays": 2
+      "observationAgeDays": 1
     },
     "CHF": {
       "status": "stale_or_source_failed",
@@ -7959,7 +7964,7 @@
       "frequency": "monthly",
       "latestObservation": "2025-07-01",
       "historyPoints": 7,
-      "checkedAt": "2026-12-17T11:56:10.299Z",
+      "checkedAt": "2026-12-17T21:31:10.889Z",
       "error": null,
       "observationAgeDays": 534
     }
