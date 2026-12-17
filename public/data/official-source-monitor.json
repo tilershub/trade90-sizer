@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "status": "monitored",
-  "lastScanAt": "2026-12-17T11:56:09.018Z",
+  "lastScanAt": "2026-12-17T13:21:57.926Z",
   "explanation": "Auto-detected links to central-bank publications. NOT verified rate changes or current live rates.",
   "sources": [
     {
@@ -10,7 +10,7 @@
       "url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
       "domain": "federalreserve.gov",
       "status": "available",
-      "lastSuccessAt": "2026-12-17T11:56:09.018Z",
+      "lastSuccessAt": "2026-12-17T13:21:57.926Z",
       "items": [
         {
           "title": "Federal Reserve issues FOMC statement",
@@ -76,8 +76,12 @@
       "url": "https://www.ecb.europa.eu/rss/press.html",
       "domain": "ecb.europa.eu",
       "status": "available",
-      "lastSuccessAt": "2026-12-17T11:56:09.018Z",
+      "lastSuccessAt": "2026-12-17T13:21:57.926Z",
       "items": [
+        {
+          "title": "Monetary policy decisions",
+          "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html"
+        },
         {
           "title": "Boris Vujčić: Effective macroprudential policy in an uncertain world",
           "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261202_2~0eb24b6429.en.html"
@@ -94,7 +98,7 @@
       "url": "https://www.bankofengland.co.uk/news/latest-and-upcoming",
       "domain": "bankofengland.co.uk",
       "status": "available",
-      "lastSuccessAt": "2026-12-17T11:56:09.018Z",
+      "lastSuccessAt": "2026-12-17T13:21:57.926Z",
       "items": [
         {
           "title": "Publication // Monetary Policy Report (MPR) 05 November 2026 Monetary Policy Report - November 2026 Monetary Policy Report - November 2026",
@@ -119,6 +123,10 @@
         {
           "title": "Publication // Monetary Policy Report (MPR) 04 November 2027 Monetary Policy Report - November 2027 (to... Monetary Policy Report - November 2027 (to be published at 12pm)",
           "url": "https://www.bankofengland.co.uk/monetary-policy-report/2027/november-2027"
+        },
+        {
+          "title": "News // Monetary Policy Committee (MPC) 17 December 2026 Bank Rate maintained at 4% - December 2026... Bank Rate maintained at 4% - December 2026 Monetary Policy Summary and Minutes",
+          "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026"
         },
         {
           "title": "News // Monetary Policy Committee (MPC) 05 November 2026 Bank rate increased to 4% - November 2026... Bank rate increased to 4% - November 2026 Monetary Policy Summary and Minutes",
@@ -149,16 +157,12 @@
           "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/february-2026"
         },
         {
-          "title": "News // Monetary Policy Committee (MPC) 18 December 2025 Bank Rate reduced to 3.75% - December 2025... Bank Rate reduced to 3.75% - December 2025 Monetary Policy Summary and Minutes",
-          "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2025/december-2025"
-        },
-        {
-          "title": "News // Monetary Policy Committee (MPC) 17 December 2026 Monetary Policy Summary and minutes of the... Monetary Policy Summary and minutes of the Monetary Policy Committee meeting - December 2026 (to be published...",
-          "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026"
-        },
-        {
           "title": "News // Monetary Policy Committee (MPC) 04 February 2027 Monetary Policy Summary and minutes of the... Monetary Policy Summary and minutes of the Monetary Policy Committee meeting - February 2027 (to be published...",
           "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2027/february-2027"
+        },
+        {
+          "title": "News // Monetary Policy Committee (MPC) 18 March 2027 Monetary Policy Summary and minutes of the... Monetary Policy Summary and minutes of the Monetary Policy Committee meeting - March 2027 (to be published...",
+          "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2027/march-2027"
         }
       ]
     },
@@ -168,7 +172,7 @@
       "url": "https://www.boj.or.jp/en/whatsnew/",
       "domain": "boj.or.jp",
       "status": "available",
-      "lastSuccessAt": "2026-12-17T11:56:09.018Z",
+      "lastSuccessAt": "2026-12-17T13:21:57.926Z",
       "items": [
         {
           "title": "Statement on Monetary Policy&nbsp;[PDF&nbsp;172KB]",
@@ -250,7 +254,7 @@
       "url": "https://www.rba.gov.au/media-releases/",
       "domain": "rba.gov.au",
       "status": "available",
-      "lastSuccessAt": "2026-12-17T11:56:09.018Z",
+      "lastSuccessAt": "2026-12-17T13:21:57.926Z",
       "items": [
         {
           "title": "Statement by the Monetary Policy Board: Monetary Policy Decision",
@@ -324,7 +328,7 @@
       "url": "https://www.rbnz.govt.nz/feeds/news",
       "domain": "rbnz.govt.nz",
       "status": "available",
-      "lastSuccessAt": "2026-12-17T11:56:09.018Z",
+      "lastSuccessAt": "2026-12-17T13:21:57.926Z",
       "items": [
         {
           "title": "OCR 4.75% – Monetary restraint reduced as inflation converges to target",
@@ -398,7 +402,7 @@
       "url": "https://www.bankofcanada.ca/press/press-releases/",
       "domain": "bankofcanada.ca",
       "status": "available",
-      "lastSuccessAt": "2026-12-17T11:56:09.018Z",
+      "lastSuccessAt": "2026-12-17T13:21:57.926Z",
       "items": [
         {
           "title": "Bank of Canada raises the policy rate by 25 basis points to 2¾%",
@@ -432,7 +436,7 @@
       "url": "https://www.snb.ch/en/news-publications/media-releases",
       "domain": "snb.ch",
       "status": "available",
-      "lastSuccessAt": "2026-12-17T11:56:09.018Z",
+      "lastSuccessAt": "2026-12-17T13:21:57.926Z",
       "items": [
         {
           "title": "10.12.2026 Monetary policy assessment of 10 December 2026 &#65279;",

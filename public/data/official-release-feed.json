@@ -1,9 +1,23 @@
 {
   "schemaVersion": 1,
   "kind": "official_discovered_publications",
-  "lastCompiledAt": "2026-12-17T11:56:09.018Z",
-  "lastSourceScanAt": "2026-12-17T11:56:09.018Z",
+  "lastCompiledAt": "2026-12-17T13:21:57.926Z",
+  "lastSourceScanAt": "2026-12-17T13:21:57.926Z",
   "items": [
+    {
+      "code": "EUR",
+      "bank": "ECB",
+      "title": "Monetary policy decisions",
+      "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+      "firstSeenAt": "2026-12-17T13:21:57.926Z"
+    },
+    {
+      "code": "GBP",
+      "bank": "BoE",
+      "title": "News // Monetary Policy Committee (MPC) 18 March 2027 Monetary Policy Summary and minutes of the... Monetary Policy Summary and minutes of the Monetary Policy Committee meeting - March 2027 (to be published...",
+      "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2027/march-2027",
+      "firstSeenAt": "2026-12-17T13:21:57.926Z"
+    },
     {
       "code": "CHF",
       "bank": "SNB",
@@ -721,7 +735,7 @@
     {
       "code": "GBP",
       "bank": "BoE",
-      "title": "News // Monetary Policy Committee (MPC) 17 December 2026 Monetary Policy Summary and minutes of the... Monetary Policy Summary and minutes of the Monetary Policy Committee meeting - December 2026 (to be published...",
+      "title": "News // Monetary Policy Committee (MPC) 17 December 2026 Bank Rate maintained at 4% - December 2026... Bank Rate maintained at 4% - December 2026 Monetary Policy Summary and Minutes",
       "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
       "firstSeenAt": "2026-10-17T12:41:15.375Z"
     },
