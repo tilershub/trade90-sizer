@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import {unappliedDecemberHike} from "../src/data/trade90-reviewed-december-hikes.js";
 // Automatic publication is strictly opt-in per official decision format.
 // Unknown markup, PDFs, undated documents and conflicting figures fail closed.
 import {readFileSync,writeFileSync} from "node:fs";
@@ -225,7 +226,8 @@ export async function runAutomaticRateCheck({fetcher=fetch,now=()=>new Date().to
  for(const bank of snapshot.banks){
   const records=(monitor.sources||[]).find(s=>s.code===bank.code)?.items||[];
   const candidates=records.filter(x=>officialDecisionLink(x,bank.code)).slice(0,16);
-  if(!candidates.length&&bank.code!=="NZD"){coverage.push({code:bank.code,state:"No parseable decision in official feed"});continue;}
+  const reviewedHike=unappliedDecemberHike(bank);
+  if(!candidates.length&&bank.code!=="NZD"&&!reviewedHike){coverage.push({code:bank.code,state:"No parseable decision in official feed"});continue;}
   let verified=false;
   for(const record of candidates){
    try{
@@ -252,6 +254,15 @@ export async function runAutomaticRateCheck({fetcher=fetch,now=()=>new Date().to
     coverage.push({code:bank.code,state:"Verified decision from official RBNZ statement",checkedAt:stamp,source:backfill.source,decisionDate:backfill.decisionDate});
     verified=true;
    }
+  }
+  // A reviewed official release can cover a missing parser or transport error.
+  // Do not use it to override a conflicting, newer, or unverified live decision.
+  const bankFailures=failures.filter(x=>x.code===bank.code);
+  if(reviewedHike&&!verified&&bankFailures.every(x=>/^HTTP |^Unexpected bank redirect$/.test(x.state))
+     &&decisionSafety(reviewedHike,bank,today)==="publish"){
+   proposals.push(reviewedHike);
+   coverage.push({code:bank.code,state:"Verified decision from reviewed official release",checkedAt:stamp,source:reviewedHike.source,decisionDate:reviewedHike.decisionDate});
+   verified=true;
   }
   if(!verified)coverage.push({code:bank.code,state:candidates.length?"No safely verified new decision":"No parseable decision in official feed"});
  }
