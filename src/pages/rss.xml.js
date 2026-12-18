@@ -6,7 +6,11 @@ import { lessons } from "../data/v2-lessons.js";
 const ORIGIN = "https://tradeninety.com";
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 export function feedItems() {
-  const items = [];
+  const items = [
+    { title: "Why Is Gold Falling During War? Oil, Fed & Shutdown Risk", link: ORIGIN + "/learn/why-gold-falls-during-war/", date: new Date("2026-12-18T00:00:00Z"), description: "Dated research on Hormuz, oil inflation, real yields, government funding risks and year-end liquidity.", category: "Macro research" },
+    { title: "Bond Yields Explained: How They Move the Forex Market", link: ORIGIN + "/learn/bond-yields-explained-forex/", date: new Date("2026-12-06T00:00:00Z"), description: "Bond yields, yield curves and forex research checklist.", category: "Guide" },
+    { title: "The 1–1–1 Trading Rule for Funded Forex Traders", link: ORIGIN + "/learn/1-1-1-trading-rule/", date: new Date("2026-12-06T00:00:00Z"), description: "One session, one pair and one trade; a worked example.", category: "Trading education" }
+  ];
   for (const d of weeklyDigests().completed) items.push({ title: "Central bank rates this week: " + d.rangeLabel, link: ORIGIN + "/weekly/" + d.slug + "/", date: new Date(Date.parse(d.end + "T00:00:00Z") + 86400000), description: d.summary, category: "Weekly digest" });
   for (const d of decisionArchive()) {
     const verb = decisionVerb(d), rate = archiveRateText(d);
@@ -19,7 +23,7 @@ export function feedItems() {
 export function GET() {
   const items = feedItems();
   const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
-    + "<title>TRADE90: central bank rates and forex rate gaps</title><link>" + ORIGIN + "/</link>"
+    + "<title>TRADE90: forex fundamental analysis and macro research</title><link>" + ORIGIN + "/</link>"
     + "<description>Weekly digests, verified central bank decisions and guides on interest-rate differentials across 28 forex pairs.</description>"
     + "<language>en</language>" + '<atom:link href="' + ORIGIN + '/rss.xml" rel="self" type="application/rss+xml"/>'
     + (items[0] ? "<lastBuildDate>" + items[0].date.toUTCString() + "</lastBuildDate>" : "")
