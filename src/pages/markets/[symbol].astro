@@ -37,6 +37,7 @@ const schemas = [
     <p class="direct-answer">{answer}</p>
     <p class="byline">By <a href="/about/#publisher" rel="author">Charitha Amarasinghe</a>, TRADE90 · Data updated <time datetime={asOf}>{usDate(asOf)}</time> · Research, not trading advice</p>
   </header>
+  {m.slug==="xauusd" && <section class="section article-section"><div class="eyebrow">DATED MACRO RESEARCH · 18 DEC 2026</div><h2>Why gold can fall during war</h2><p>Oil-driven inflation, real yields, Federal Reserve expectations and fiscal uncertainty can offset safe-haven demand. <a href="/learn/why-gold-falls-during-war/">Read the US–Iran, Hormuz and shutdown risk analysis →</a></p></section>}
   <section class="section article-section"><h2>What is {m.symbol}?</h2><p>{m.whatIs}</p></section>
   <UsRateContext ctx={ctx} heading={"US rates that matter for " + m.symbol + " today"} />
   <section class="section article-section"><h2>How Fed interest rates affect {m.symbol}</h2>

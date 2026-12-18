@@ -10,7 +10,9 @@ const base="http://127.0.0.1:4321";
  try{
   const page=await browser.newPage({viewport:{width:1366,height:850}});
   await page.goto(base+"/",{waitUntil:"networkidle"});
-  await page.getByRole("heading",{name:/Which forex interest-rate gaps could/i}).waitFor();
+  await page.getByRole("heading",{name:/Forex Fundamental Analysis Dashboard/i}).waitFor();
+  assert.ok(await page.getByRole("heading",{name:"Latest macroeconomic research"}).isVisible());
+  assert.equal(await page.locator('section[aria-labelledby="latest-research-heading"] a[href="/learn/why-gold-falls-during-war/"]').count(),1);
   assert.equal((await page.locator(".topbar .brand").innerText()).replace(/\s/g,""),"TRADE90");
   assert.equal(await page.locator("#trade90-pair-search").count(),1);
   assert.equal(await page.locator(".outlook-summary strong").count(),4,"Four coverage counters must be visible");
@@ -52,6 +54,7 @@ const base="http://127.0.0.1:4321";
   await eurLink.click();
   await page.waitForURL("**/pairs/eur-usd/");
   await page.getByRole("heading",{name:/EUR\/USD Interest Rate Differential/i}).waitFor();
+  assert.ok(await page.getByRole("heading",{name:/EUR\/USD fundamental analysis: what matters now/i}).isVisible());
   const hero=page.locator(".outlook-hero");
   assert.equal(await hero.count(),1);
   assert.match(await hero.locator("[data-outlook-label]").innerText(),/WIDENING|NARROWING|UNCERTAIN|UNCHANGED BIAS|UNAVAILABLE/);
@@ -102,7 +105,7 @@ const base="http://127.0.0.1:4321";
   await page.goto(base+"/decisions/",{waitUntil:"networkidle"});
   assert.ok(await page.getByRole("heading",{name:/Next Major Interest Rate Decisions/}).isVisible());
   const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
-  for(const route of ["/","/yield-curves/","/rate-gaps/","/pairs/eur-usd/","/central-banks/","/decisions/"]){
+  for(const route of ["/","/yield-curves/","/rate-gaps/","/pairs/eur-usd/","/central-banks/","/decisions/","/learn/","/learn/why-gold-falls-during-war/"]){
    await mobile.goto(base+route,{waitUntil:"networkidle"});
    const size=await mobile.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:window.innerWidth}));
    assert.ok(size.scroll<=size.viewport+4,"Mobile overflow: "+route+" "+JSON.stringify(size));
