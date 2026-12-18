@@ -153,3 +153,53 @@ assert.equal(parseOfficialDecision(real[6][1],"NZD",real[6][2].replace("28 Octob
 assert.equal(parseOfficialDecision({title:"OCR increased to 3%",url:"https://www.rbnz.govt.nz/news-and-events/news/2026/12/ocr-increased-to-3-percent"},"NZD","<p>9 December 2026</p><p>The Committee today agreed to increase the OCR by 25 basis points to 3.00 percent.</p>"),null);
 console.log("Real-wording parser checks passed: BoE vote sentences, RBA/ECB/RBNZ/SNB holds, RBA next-day effect, SNB 'applies from tomorrow'.");
 
+
+const {reviewedDecemberHikes,unappliedDecemberHike}=await import("../src/data/trade90-reviewed-december-hikes.js");
+const decemberFixture={...baseline,banks:baseline.banks.map(b=>{
+ const record=reviewedDecemberHikes[b.code];
+ if(b.code==="NZD")return {...b,rate:3,decisionDate:"2026-12-09",effectiveDate:"2026-12-10"};
+ return record?{...b,rate:record.previousRate,decisionDate:"2026-10-29"}:b;
+})};
+const proposals=Object.values(reviewedDecemberHikes);
+assert.deepEqual(updateSnapshot(decemberFixture,proposals,"2026-12-20").changed,[]);
+const japan=updateSnapshot(decemberFixture,proposals,"2026-12-21");
+assert.deepEqual(japan.changed,["JPY"]);
+const rate=(s,c)=>s.banks.find(b=>b.code===c).rate;
+const eurJpy=s=>Math.round((rate(s,"EUR")-rate(s,"JPY"))*100);
+assert.equal(eurJpy(decemberFixture),125);
+assert.equal(eurJpy(japan.next),100);
+assert.equal(unappliedDecemberHike(japan.next.banks.find(b=>b.code==="JPY")),null);
+assert.deepEqual(updateSnapshot(japan.next,proposals,"2026-12-22").changed,[]);
+const euro=updateSnapshot(japan.next,proposals,"2026-12-23");
+assert.deepEqual(euro.changed,["EUR"]);
+assert.equal(eurJpy(euro.next),125);
+assert.deepEqual(updateSnapshot(euro.next,proposals,"2026-12-24").changed,[]);
+assert.equal(unappliedDecemberHike({...euro.next.banks.find(b=>b.code==="EUR"),rate:2.50,decisionDate:"2026-12-24"}),null);
+console.log("Reviewed December hikes tested before, between and after separate effective dates.");
+
+const rolloverDir=fs.mkdtempSync(path.join(os.tmpdir(),"trade90-december-rollover-"));
+try {
+ process.chdir(rolloverDir);
+ fs.mkdirSync("src/data",{recursive:true});
+ fs.mkdirSync("public/data",{recursive:true});
+ const snapPath="src/data/trade90-policy-snapshot.json";
+ fs.writeFileSync(snapPath,JSON.stringify(decemberFixture));
+ const ecb={title:"Monetary policy decisions",url:reviewedDecemberHikes.EUR.source};
+ fs.writeFileSync("public/data/official-source-monitor.json",JSON.stringify({sources:[{code:"EUR",items:[ecb]}]}));
+ const ecbBody="<h1>Monetary policy decisions</h1><p>17 December 2026</p><p>The interest rates on the deposit facility, the main refinancing operations and the marginal lending facility will be increased to 2.75%, 2.90% and 3.15% respectively, with effect from 23 December 2026.</p>";
+ const fetchEcb=async()=>new Response(ecbBody);
+ const run=(day,fetcher=fetchEcb)=>runAutomaticRateCheck({fetcher,now:()=>day+"T04:18:00Z"});
+ assert.deepEqual((await run("2026-12-20")).changed,[]);
+ assert.deepEqual((await run("2026-12-21")).changed,["JPY"]);
+ assert.equal(eurJpy(JSON.parse(fs.readFileSync(snapPath,"utf8"))),100);
+ // A malformed live ECB document fails closed, despite the reviewed fallback.
+ assert.deepEqual((await run("2026-12-23",async()=>new Response("Malformed"))).changed,[]);
+ assert.deepEqual((await run("2026-12-23")).changed,["EUR"]);
+ assert.equal(eurJpy(JSON.parse(fs.readFileSync(snapPath,"utf8"))),125);
+ assert.deepEqual((await run("2026-12-24")).changed,[]);
+ const audit=JSON.parse(fs.readFileSync("public/data/official-rate-history.json","utf8"));
+ assert.deepEqual(audit.map(b=>[b.code,b.effectiveDate]),[["JPY","2026-12-21"],["EUR","2026-12-23"]]);
+} finally {
+ process.chdir(cwd);
+ fs.rmSync(rolloverDir,{recursive:true,force:true});
+}
