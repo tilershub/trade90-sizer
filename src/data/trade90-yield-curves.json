@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "asOf": "2026-12-17",
-  "generatedAt": "2026-12-18T06:01:08.119Z",
+  "generatedAt": "2026-12-18T11:38:14.017Z",
   "coverage": {
     "total": 8,
     "current": 6,
@@ -1231,21 +1231,16 @@
     },
     "EUR": {
       "verified": true,
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "source": "https://data.ecb.europa.eu/data/datasets/YC",
       "kind": "fitted_sovereign_spot",
       "frequency": "daily",
       "provider": "ECB euro-area AAA government spot curve",
       "yields": {
-        "2Y": 2.8671340957,
-        "10Y": 3.1523735295
+        "2Y": 2.9694385018,
+        "10Y": 3.2139250102
       },
       "history": [
-        {
-          "date": "2025-05-28",
-          "2Y": 1.7958959811,
-          "10Y": 2.6447977997
-        },
         {
           "date": "2025-05-29",
           "2Y": 1.7724631081,
@@ -3240,6 +3235,11 @@
           "date": "2026-12-16",
           "2Y": 2.8671340957,
           "10Y": 3.1523735295
+        },
+        {
+          "date": "2026-12-17",
+          "2Y": 2.9694385018,
+          "10Y": 3.2139250102
         }
       ]
     },
@@ -7892,7 +7892,7 @@
       "frequency": "daily",
       "latestObservation": "2026-12-17",
       "historyPoints": 241,
-      "checkedAt": "2026-12-18T06:01:08.119Z",
+      "checkedAt": "2026-12-18T11:38:14.017Z",
       "error": null,
       "observationAgeDays": 1
     },
@@ -7901,11 +7901,11 @@
       "source": "https://data.ecb.europa.eu/data/datasets/YC",
       "kind": "fitted_sovereign_spot",
       "frequency": "daily",
-      "latestObservation": "2026-12-16",
+      "latestObservation": "2026-12-17",
       "historyPoints": 400,
-      "checkedAt": "2026-12-18T06:01:08.119Z",
+      "checkedAt": "2026-12-18T11:38:14.017Z",
       "error": null,
-      "observationAgeDays": 2
+      "observationAgeDays": 1
     },
     "GBP": {
       "status": "current",
@@ -7914,7 +7914,7 @@
       "frequency": "daily",
       "latestObservation": "2026-12-16",
       "historyPoints": 54,
-      "checkedAt": "2026-12-18T06:01:08.119Z",
+      "checkedAt": "2026-12-18T11:38:14.017Z",
       "error": null,
       "observationAgeDays": 2
     },
@@ -7925,7 +7925,7 @@
       "frequency": "daily",
       "latestObservation": "2026-12-17",
       "historyPoints": 53,
-      "checkedAt": "2026-12-18T06:01:08.119Z",
+      "checkedAt": "2026-12-18T11:38:14.017Z",
       "error": null,
       "observationAgeDays": 1
     },
@@ -7936,7 +7936,7 @@
       "frequency": "weekly_publication",
       "latestObservation": "2026-12-16",
       "historyPoints": 400,
-      "checkedAt": "2026-12-18T06:01:08.119Z",
+      "checkedAt": "2026-12-18T11:38:14.017Z",
       "error": null,
       "observationAgeDays": 2
     },
@@ -7947,7 +7947,7 @@
       "frequency": "daily",
       "latestObservation": null,
       "historyPoints": 0,
-      "checkedAt": "2026-12-18T06:01:08.119Z",
+      "checkedAt": "2026-12-18T11:38:14.017Z",
       "error": "RBNZ B2 spreadsheet: HTTP Error 403: Forbidden; HTML: HTTP 403 at www.rbnz.govt.nz",
       "observationAgeDays": null
     },
@@ -7958,7 +7958,7 @@
       "frequency": "daily",
       "latestObservation": "2026-12-16",
       "historyPoints": 400,
-      "checkedAt": "2026-12-18T06:01:08.119Z",
+      "checkedAt": "2026-12-18T11:38:14.017Z",
       "error": null,
       "observationAgeDays": 2
     },
@@ -7969,7 +7969,7 @@
       "frequency": "monthly",
       "latestObservation": "2025-07-01",
       "historyPoints": 7,
-      "checkedAt": "2026-12-18T06:01:08.119Z",
+      "checkedAt": "2026-12-18T11:38:14.017Z",
       "error": null,
       "observationAgeDays": 535
     }
