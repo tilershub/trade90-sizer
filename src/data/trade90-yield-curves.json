@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "asOf": "2026-12-17",
-  "generatedAt": "2026-12-18T11:38:14.017Z",
+  "asOf": "2026-12-18",
+  "generatedAt": "2026-12-18T21:18:57.455Z",
   "coverage": {
     "total": 8,
     "current": 6,
@@ -12,14 +12,14 @@
   "currencies": {
     "USD": {
       "verified": true,
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "kind": "sovereign_par_yield",
       "frequency": "daily",
       "provider": "US Treasury par yield",
       "yields": {
         "2Y": 4.81,
-        "10Y": 4.99
+        "10Y": 4.98
       },
       "history": [
         {
@@ -1226,6 +1226,11 @@
           "date": "2026-12-17",
           "2Y": 4.81,
           "10Y": 4.99
+        },
+        {
+          "date": "2026-12-18",
+          "2Y": 4.81,
+          "10Y": 4.98
         }
       ]
     },
@@ -3245,14 +3250,14 @@
     },
     "GBP": {
       "verified": true,
-      "asOf": "2026-12-16",
+      "asOf": "2026-12-17",
       "source": "https://www.bankofengland.co.uk/statistics/yield-curves",
       "kind": "fitted_sovereign_spot",
       "frequency": "daily",
       "provider": "Bank of England nominal gilt fitted spot curve",
       "yields": {
-        "2Y": 4.436286924947882,
-        "10Y": 4.971357034495806
+        "2Y": 4.482756590478949,
+        "10Y": 5.040203576958196
       },
       "history": [
         {
@@ -3524,6 +3529,11 @@
           "date": "2026-12-16",
           "2Y": 4.436286924947882,
           "10Y": 4.971357034495806
+        },
+        {
+          "date": "2026-12-17",
+          "2Y": 4.482756590478949,
+          "10Y": 5.040203576958196
         }
       ]
     },
@@ -7890,11 +7900,11 @@
       "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "kind": "sovereign_par_yield",
       "frequency": "daily",
-      "latestObservation": "2026-12-17",
-      "historyPoints": 241,
-      "checkedAt": "2026-12-18T11:38:14.017Z",
+      "latestObservation": "2026-12-18",
+      "historyPoints": 242,
+      "checkedAt": "2026-12-18T21:18:57.455Z",
       "error": null,
-      "observationAgeDays": 1
+      "observationAgeDays": 0
     },
     "EUR": {
       "status": "current",
@@ -7903,7 +7913,7 @@
       "frequency": "daily",
       "latestObservation": "2026-12-17",
       "historyPoints": 400,
-      "checkedAt": "2026-12-18T11:38:14.017Z",
+      "checkedAt": "2026-12-18T21:18:57.455Z",
       "error": null,
       "observationAgeDays": 1
     },
@@ -7912,11 +7922,11 @@
       "source": "https://www.bankofengland.co.uk/statistics/yield-curves",
       "kind": "fitted_sovereign_spot",
       "frequency": "daily",
-      "latestObservation": "2026-12-16",
-      "historyPoints": 54,
-      "checkedAt": "2026-12-18T11:38:14.017Z",
+      "latestObservation": "2026-12-17",
+      "historyPoints": 55,
+      "checkedAt": "2026-12-18T21:18:57.455Z",
       "error": null,
-      "observationAgeDays": 2
+      "observationAgeDays": 1
     },
     "JPY": {
       "status": "current",
@@ -7925,7 +7935,7 @@
       "frequency": "daily",
       "latestObservation": "2026-12-17",
       "historyPoints": 53,
-      "checkedAt": "2026-12-18T11:38:14.017Z",
+      "checkedAt": "2026-12-18T21:18:57.455Z",
       "error": null,
       "observationAgeDays": 1
     },
@@ -7936,7 +7946,7 @@
       "frequency": "weekly_publication",
       "latestObservation": "2026-12-16",
       "historyPoints": 400,
-      "checkedAt": "2026-12-18T11:38:14.017Z",
+      "checkedAt": "2026-12-18T21:18:57.455Z",
       "error": null,
       "observationAgeDays": 2
     },
@@ -7947,7 +7957,7 @@
       "frequency": "daily",
       "latestObservation": null,
       "historyPoints": 0,
-      "checkedAt": "2026-12-18T11:38:14.017Z",
+      "checkedAt": "2026-12-18T21:18:57.455Z",
       "error": "RBNZ B2 spreadsheet: HTTP Error 403: Forbidden; HTML: HTTP 403 at www.rbnz.govt.nz",
       "observationAgeDays": null
     },
@@ -7958,7 +7968,7 @@
       "frequency": "daily",
       "latestObservation": "2026-12-16",
       "historyPoints": 400,
-      "checkedAt": "2026-12-18T11:38:14.017Z",
+      "checkedAt": "2026-12-18T21:18:57.455Z",
       "error": null,
       "observationAgeDays": 2
     },
@@ -7969,7 +7979,7 @@
       "frequency": "monthly",
       "latestObservation": "2025-07-01",
       "historyPoints": 7,
-      "checkedAt": "2026-12-18T11:38:14.017Z",
+      "checkedAt": "2026-12-18T21:18:57.455Z",
       "error": null,
       "observationAgeDays": 535
     }
@@ -7981,7 +7991,7 @@
       "kind": "sovereign_benchmark_yield",
       "frequency": "daily",
       "verified": true,
-      "asOf": "2026-12-17",
+      "asOf": "2026-12-18",
       "history": [
         {
           "date": "2025-06-05",
@@ -9947,6 +9957,11 @@
           "date": "2026-12-17",
           "2Y": 2.97,
           "10Y": 3.14
+        },
+        {
+          "date": "2026-12-18",
+          "2Y": 3.03,
+          "10Y": 3.18
         }
       ],
       "error": null
