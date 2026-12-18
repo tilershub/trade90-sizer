@@ -1,6 +1,18 @@
 {
   "schemaVersion": 1,
   "meaning": "Scheduled central-bank decisions whose announcement date has passed but which TRADE90 has not yet recorded.",
-  "missed": [],
-  "changedAt": "2026-11-22T10:49:55.789Z"
+  "missed": [
+    {
+      "code": "EUR",
+      "bank": "ECB",
+      "name": "European Central Bank",
+      "meetingDate": "2026-12-17",
+      "title": "Governing Council monetary policy decision",
+      "calendarSource": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+      "recordedDecisionDate": "2026-10-29",
+      "recordedRatePct": 2.5,
+      "hoursOverdue": 40
+    }
+  ],
+  "changedAt": "2026-12-18T16:20:59.223Z"
 }
