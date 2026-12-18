@@ -17,13 +17,13 @@ const automaticCount=currentOutlooks.filter(item=>item.outlook.evidenceTier==='a
 const automaticCoverage=policyOutlook.automatedPolicyCoverage||{assessed:0,total:8,verifiedDecisions:0,unverifiedNewDecisions:0};
 const outlookCounts={widening:currentOutlooks.filter(item=>item.outlook.state==="widening").length,narrowing:currentOutlooks.filter(item=>item.outlook.state==="narrowing").length,uncertain:currentOutlooks.filter(item=>item.outlook.state==="uncertain"||item.outlook.state==="unclear").length};
 ---
-<Layout title="Interest Rate Divergence Dashboard for 28 Forex Pairs" description="TRADE90 compares central-bank interest-rate differentials across 28 forex pairs, with source-dated macro evidence and conditional 90-day widening or narrowing outlooks." canonical="/">
+<Layout title="Forex Fundamental Analysis &amp; Interest Rates" description="Compare interest rates, inflation, employment, GDP and bond yields across 28 forex pairs. Explore conditional 90-day policy divergence and dated macro research." canonical="/">
 <main class="wrap home">
  <section class="hero" aria-labelledby="hero-heading">
   <div class="hero-content">
    <div class="eyebrow">TRADE90 · INTEREST RATE DIVERGENCE DASHBOARD · 28 FX PAIRS</div>
-   <h1 id="hero-heading">Which forex interest-rate gaps could <em>widen or narrow?</em></h1>
-   <p>TRADE90 compares eight central banks across 28 currency pairs. Start with the current policy-rate gap, then examine our conditional 90-day divergence assessment and the dated economic evidence behind it. This is policy research, not an FX price prediction.</p>
+   <h1 id="hero-heading">Forex Fundamental Analysis <em>Dashboard</em></h1>
+   <p>Compare eight central banks across 28 currency pairs: official interest-rate differentials, inflation, employment, GDP and sovereign bond yields. Explore conditional 90-day policy divergence with dated evidence. Independent macro research, not FX price predictions.</p>
    <p><a class="primary-action" href="#outlook">Explore 90-day divergence →</a> <a href="/pairs/">Compare all 28 pairs →</a></p>
    <PairFinder client:load pairs={majors.concat(allTrade90Pairs.filter(p=>p.base!=="USD" && p.quote!=="USD")).map(({symbol,label,signedBp,baseBank,quoteBank})=>({symbol,label,signedBp,baseBank:{short:baseBank.short},quoteBank:{short:quoteBank.short}}))} limit={7}/>
    <div class="popular"><span>Explore popular pairs:</span>{["EURUSD","GBPUSD","USDJPY","AUDUSD"].map(symbol=><a href={pairUrl(symbol)}>{symbol.slice(0,3)}/{symbol.slice(3)}</a>)}<a href="/pairs/">All 28 →</a></div>
@@ -51,6 +51,14 @@ const outlookCounts={widening:currentOutlooks.filter(item=>item.outlook.state===
  <section class="home-daily" aria-labelledby="daily-heading">
   <div><div class="eyebrow">YOUR DAILY RESEARCH ROUTINE</div><h2 id="daily-heading">What changed for your currency pairs?</h2><p>Review changes in policy outlooks, source-dated macroeconomic evidence and upcoming decisions in one place. An automated refresh alone does not mean the outlook changed.</p></div>
   <a href="/daily/">Open daily dashboard →</a>
+ </section>
+ <section class="block" aria-labelledby="latest-research-heading">
+  <div class="section-head"><div><div class="eyebrow">MARKET RESEARCH · SOURCE-LINKED</div><h2 id="latest-research-heading">Latest macroeconomic research</h2><p>Understand the forces behind market moves and distinguish observed evidence from conditional scenarios.</p></div><a href="/learn/#market-research">Explore research →</a></div>
+  <div class="guides">
+   <a href="/learn/why-gold-falls-during-war/"><img src="/images/gold-war/cover.svg" alt="Gold, oil and monetary policy research illustration" width="1200" height="630" loading="lazy" style="width:100%;height:auto;display:block;border-radius:8px;margin-bottom:10px"/><strong>Why Is Gold Falling During War?</strong><span>US–Iran conflict, Hormuz, Fed rates and government funding risk.</span><small><time datetime="2026-12-18">18 Dec 2026</time> · Dated research</small></a>
+   <a href="/weekly/"><strong>Weekly central bank rate digest</strong><span>Verified decisions and their effects on all 28 policy-rate gaps.</span></a>
+   <a href="/daily/"><strong>Daily forex fundamental analysis</strong><span>Compare source-dated economic evidence, policy changes and upcoming events.</span></a>
+  </div>
  </section>
  <section class="block" aria-labelledby="guides-heading">
   <div class="section-head"><div><h2 id="guides-heading">Understand the rates behind your currency pair</h2><p>Start with the calculation, then check the economic evidence and its limits.</p></div></div>
