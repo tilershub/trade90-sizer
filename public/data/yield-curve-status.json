@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T11:01:32.721Z",
+  "generatedAt": "2026-12-19T20:33:16.929Z",
   "coverage": {
     "total": 8,
     "current": 6,
@@ -15,7 +15,7 @@
       "frequency": "daily",
       "latestObservation": "2026-12-18",
       "historyPoints": 242,
-      "checkedAt": "2026-12-19T11:01:32.721Z",
+      "checkedAt": "2026-12-19T20:33:16.929Z",
       "error": null,
       "observationAgeDays": 1
     },
@@ -26,7 +26,7 @@
       "frequency": "daily",
       "latestObservation": "2026-12-17",
       "historyPoints": 400,
-      "checkedAt": "2026-12-19T11:01:32.721Z",
+      "checkedAt": "2026-12-19T20:33:16.929Z",
       "error": null,
       "observationAgeDays": 2
     },
@@ -37,7 +37,7 @@
       "frequency": "daily",
       "latestObservation": "2026-12-17",
       "historyPoints": 55,
-      "checkedAt": "2026-12-19T11:01:32.721Z",
+      "checkedAt": "2026-12-19T20:33:16.929Z",
       "error": null,
       "observationAgeDays": 2
     },
@@ -48,7 +48,7 @@
       "frequency": "daily",
       "latestObservation": "2026-12-17",
       "historyPoints": 53,
-      "checkedAt": "2026-12-19T11:01:32.721Z",
+      "checkedAt": "2026-12-19T20:33:16.929Z",
       "error": null,
       "observationAgeDays": 2
     },
@@ -59,7 +59,7 @@
       "frequency": "weekly_publication",
       "latestObservation": "2026-12-16",
       "historyPoints": 400,
-      "checkedAt": "2026-12-19T11:01:32.721Z",
+      "checkedAt": "2026-12-19T20:33:16.929Z",
       "error": null,
       "observationAgeDays": 3
     },
@@ -70,7 +70,7 @@
       "frequency": "daily",
       "latestObservation": null,
       "historyPoints": 0,
-      "checkedAt": "2026-12-19T11:01:32.721Z",
+      "checkedAt": "2026-12-19T20:33:16.929Z",
       "error": "RBNZ B2 spreadsheet: HTTP Error 403: Forbidden; HTML: HTTP 403 at www.rbnz.govt.nz",
       "observationAgeDays": null
     },
@@ -81,7 +81,7 @@
       "frequency": "daily",
       "latestObservation": "2026-12-16",
       "historyPoints": 400,
-      "checkedAt": "2026-12-19T11:01:32.721Z",
+      "checkedAt": "2026-12-19T20:33:16.929Z",
       "error": null,
       "observationAgeDays": 3
     },
@@ -92,7 +92,7 @@
       "frequency": "monthly",
       "latestObservation": "2025-07-01",
       "historyPoints": 7,
-      "checkedAt": "2026-12-19T11:01:32.721Z",
+      "checkedAt": "2026-12-19T20:33:16.929Z",
       "error": null,
       "observationAgeDays": 536
     }
