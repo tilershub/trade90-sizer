@@ -11,8 +11,19 @@
       "calendarSource": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
       "recordedDecisionDate": "2026-10-29",
       "recordedRatePct": 2.5,
-      "hoursOverdue": 54
+      "hoursOverdue": 61
+    },
+    {
+      "code": "JPY",
+      "bank": "BoJ",
+      "name": "Bank of Japan",
+      "meetingDate": "2026-12-18",
+      "title": "Monetary Policy Meeting",
+      "calendarSource": "https://www.boj.or.jp/en/mopo/mpmsche_minu/",
+      "recordedDecisionDate": "2026-10-30",
+      "recordedRatePct": 1.25,
+      "hoursOverdue": 37
     }
   ],
-  "changedAt": "2026-12-19T06:25:28.455Z"
+  "changedAt": "2026-12-19T13:21:07.353Z"
 }
