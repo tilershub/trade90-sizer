@@ -11,7 +11,7 @@
       "calendarSource": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
       "recordedDecisionDate": "2026-10-29",
       "recordedRatePct": 2.5,
-      "hoursOverdue": 70
+      "hoursOverdue": 73
     },
     {
       "code": "JPY",
@@ -22,8 +22,8 @@
       "calendarSource": "https://www.boj.or.jp/en/mopo/mpmsche_minu/",
       "recordedDecisionDate": "2026-10-30",
       "recordedRatePct": 1.25,
-      "hoursOverdue": 46
+      "hoursOverdue": 49
     }
   ],
-  "changedAt": "2026-12-19T22:16:21.864Z"
+  "changedAt": "2026-12-20T01:09:12.534Z"
 }
