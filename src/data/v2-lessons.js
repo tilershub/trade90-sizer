@@ -80,7 +80,8 @@ export const lessons = [
     ],
     "related": [
       "what-is-interest-rate-divergence",
-      "central-bank-policy-divergence-checklist"
+      "central-bank-policy-divergence-checklist",
+      "cpi-inflation-forex"
     ]
   },
   {
@@ -1016,7 +1017,8 @@ export const lessons = [
     "related": [
       "how-interest-rates-affect-forex",
       "forex-fundamental-analysis",
-      "high-interest-rates-currency-strength"
+      "high-interest-rates-currency-strength",
+      "cpi-inflation-forex"
     ],
     "updated": "2026-11-13"
   },
@@ -1118,5 +1120,93 @@ export const lessons = [
       "how-to-prepare-for-central-bank-rate-decisions"
     ],
     "updated": "2026-11-13"
+  },
+  {
+    "slug": "cpi-inflation-forex",
+    "title": "What Is CPI in Forex? How Inflation Surprises Move Currencies",
+    "description": "Learn how CPI inflation affects forex, calculate an inflation surprise, compare headline and core CPI with PCE, and research both currencies before drawing conclusions.",
+    "answer": "CPI measures changes in consumer prices. In forex, an inflation release matters most when it changes expectations for the relative paths of two central banks. A higher-than-expected CPI reading can support a currency if it raises expected interest rates relative to the other currency, but the reaction is not guaranteed.",
+    "updated": "2026-12-20",
+    "sections": [
+      {
+        "heading": "What does CPI measure?",
+        "paragraphs": [
+          "The consumer price index (CPI) tracks the changing cost of a basket of consumer goods and services. A rise in the index means that the measured basket costs more than before. The US Bureau of Labor Statistics (BLS) publishes CPI measures for different populations and categories; other statistical agencies use their own coverage and definitions.",
+          "A year-on-year inflation rate compares the index with the same month a year earlier. A month-on-month rate compares adjacent months. US monthly headline changes are commonly reported on a seasonally adjusted basis, while annual headline changes are usually unadjusted. Read the series label rather than comparing those percentages as if they were equivalent.",
+          "Illustration: if an index rises from 120.0 to 123.6 over a year, the annual inflation rate is (123.6 ÷ 120.0 − 1) × 100 = 3.0%. If the rate later falls to 2.0%, prices are still higher than one year earlier; the pace of increase has slowed."
+        ]
+      },
+      {
+        "heading": "Why inflation surprises matter more than the headline number",
+        "paragraphs": [
+          "A release can surprise markets even when inflation is slowing. The surprise is the actual reported rate minus the pre-release consensus for the same series and period. Consensus comes from surveys or market-data providers, not the statistical agency’s historical series. Record the source and the time of the expectation before publication.",
+          "Hypothetical US annual CPI: previous 3.4%, consensus 3.0%, actual 3.2%. Inflation has slowed by 0.2 percentage point from the previous reading, but it exceeded expectations by 0.2 percentage point (20 basis points). Both statements are true. Do not describe this as a 20-basis-point Fed rate hike; the policy rate is a different measure.",
+          "The usual research chain is: inflation surprise → reassessment of persistence and economic conditions → possible change in expected relative policy rates → possible repricing of currencies. Each link is conditional. A Federal Reserve staff analysis of the global tightening episode examined surprise changes in interest-rate expectations and found that those shocks explained only part of exchange-rate movements."
+        ]
+      },
+      {
+        "heading": "Headline CPI, core CPI and PCE: which should you follow?",
+        "paragraphs": [
+          "Headline CPI includes the full measured basket. In the US, the commonly cited core CPI excludes food and energy, which can be volatile. Core inflation can help assess persistence, but households still pay food and energy bills, and excluding these categories does not automatically remove every temporary price shock.",
+          "The Federal Reserve defines its longer-run 2% inflation goal using the annual change in the personal consumption expenditures (PCE) price index, not CPI. PCE has different expenditure coverage, weights and calculation methods. CPI remains useful because it offers timely evidence about consumer prices; a CPI surprise is not itself proof that the Fed’s preferred measure changed by the same amount.",
+          "For the euro area, headline HICP and HICP excluding energy, food, alcohol and tobacco are commonly used. These exclusions differ from US core CPI. When comparing the two economies, record each series, period and definition instead of presenting different indices as identical."
+        ]
+      },
+      {
+        "heading": "How does CPI affect EUR/USD and GBP/USD?",
+        "paragraphs": [
+          "Suppose US inflation exceeds expectations and the market revises the anticipated Fed policy path upward, while the expected ECB path is unchanged. This may make dollar-denominated assets relatively more attractive and put downward pressure on EUR/USD, because the pair measures dollars per euro. It is a conditional mechanism, not a forecast.",
+          "If the same US release is accompanied by a severe growth shock, or if the inflation surprise was already broadly priced in, the exchange-rate response may be weaker or reversed. If euro-area inflation also changes the anticipated ECB path, compare the magnitude and direction of both changes. GBP/USD requires the same two-sided comparison with Bank of England policy.",
+          "Consider a second hypothetical example: US inflation surprises upward because of energy while underlying price measures soften and employment weakens. The policy implication is ambiguous. A central bank may treat a temporary supply shock differently from sustained demand pressure, and an oil-price shock can also affect trade balances and real household income."
+        ]
+      },
+      {
+        "heading": "A repeatable CPI release research checklist",
+        "paragraphs": [
+          "Before publication, write down the exact headline and core series, expected value, previous value, release date and local time, and both central banks’ latest effective policy benchmarks. Keep the observation month separate from the release date.",
+          "After publication, calculate the surprise on a like-for-like basis, check the report’s major components and note any revisions or seasonal adjustments. Compare the newest evidence with the other currency’s inflation and labour-market data. If you observe a change in yields or rate expectations, record the instrument and timestamp; do not label a historical policy rate as a market-implied forecast.",
+          "Trade90’s EUR/USD and GBP/USD pair pages provide dated macro evidence, selected effective policy benchmarks and available sovereign yield observations. The daily dashboard shows conditional policy research. Trade90 does not provide a verified live CPI consensus feed on these pages; obtain a separate timestamped consensus before assessing surprises. Do not substitute different reference months or a missing observation with an assumption.",
+          "A research note should end with three statements: what the release actually showed, what policy interpretation is plausible, and what evidence would invalidate that interpretation. News releases can produce wider spreads, gaps and slippage; a stop order does not guarantee its execution price."
+        ]
+      },
+      {
+        "heading": "Does higher CPI always strengthen a currency?",
+        "paragraphs": [
+          "No. The reaction depends on what was expected, the composition and persistence of the inflation shock, how policymakers might respond, the other economy’s policy outlook and broader risk sentiment. A higher inflation rate can also erode purchasing power. A single release cannot establish a reliable exchange-rate direction."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "US Bureau of Labor Statistics: Consumer Price Index questions and answers",
+        "url": "https://www.bls.gov/cpi/questions-and-answers.htm"
+      },
+      {
+        "name": "US Bureau of Labor Statistics: CPI seasonal adjustment",
+        "url": "https://www.bls.gov/cpi/seasonal-adjustment/questions-and-answers.htm"
+      },
+      {
+        "name": "Federal Reserve: inflation (PCE) and the longer-run goal",
+        "url": "https://www.federalreserve.gov/economy-at-a-glance-inflation-pce.htm"
+      },
+      {
+        "name": "Federal Reserve staff: Monetary Policy and Exchange Rates during the Global Tightening (May 2024)",
+        "url": "https://www.federalreserve.gov/econres/notes/feds-notes/monetary-policy-and-exchange-rates-during-the-global-tightening-20240510.html"
+      },
+      {
+        "name": "Federal Reserve: What is inflation and how is it evaluated?",
+        "url": "https://www.federalreserve.gov/faqs/economy_14419.htm"
+      }
+    ],
+    "relatedPairs": [
+      "eur-usd",
+      "gbp-usd"
+    ],
+    "related": [
+      "forex-fundamental-analysis",
+      "real-interest-rates-forex",
+      "how-interest-rates-affect-forex",
+      "expected-rate-gaps"
+    ]
   }
 ];
