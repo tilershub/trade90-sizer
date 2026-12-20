@@ -1,3 +1,5 @@
+import { reviewedDecemberHikes } from '../data/trade90-reviewed-december-hikes.js';
+
 // A scheduled central-bank decision is "missed" when its announcement date has passed
 // (plus a grace period for time zones and the hourly source check) but the published
 // rate record still carries an older decision. Pure function: no I/O, no clock.
@@ -10,7 +12,19 @@ export function findMissedDecisions({ snapshot, calendar, now, graceHours = GRAC
       .filter(e => e.currency === bank.code && /^\d{4}-\d{2}-\d{2}$/.test(e.date))
       .filter(e => Date.parse(e.date + 'T00:00:00Z') + graceHours * 3600e3 <= now)
       .sort((a, b) => b.date.localeCompare(a.date))[0];
-    if (!due || !(bank.decisionDate < due.date)) continue;
+    if (!due) continue;
+    // An officially reviewed decision can be known before its new rate is in
+    // force. Until that UTC date, the verified predecessor is still current.
+    // Use the same boundary as the publisher; never modify the snapshot here.
+    const reviewed = reviewedDecemberHikes[bank.code];
+    const reviewedMeeting = reviewed?.decisionDate === due.date;
+    if (reviewedMeeting && bank.decisionDate < due.date
+      && bank.rate === reviewed.previousRate
+      && now < Date.parse(reviewed.effectiveDate + 'T00:00:00Z')) continue;
+    const older = bank.decisionDate < due.date;
+    const wrongEffectiveRate = reviewedMeeting && bank.decisionDate === due.date
+      && now >= Date.parse(reviewed.effectiveDate + 'T00:00:00Z') && bank.rate !== reviewed.rate;
+    if (!older && !wrongEffectiveRate) continue;
     missed.push({
       code: bank.code, bank: bank.short, name: bank.name, meetingDate: due.date, title: due.title,
       calendarSource: due.source, recordedDecisionDate: bank.decisionDate, recordedRatePct: bank.rate,
