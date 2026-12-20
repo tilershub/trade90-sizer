@@ -1,29 +1,6 @@
 {
   "schemaVersion": 1,
   "meaning": "Scheduled central-bank decisions whose announcement date has passed but which TRADE90 has not yet recorded.",
-  "missed": [
-    {
-      "code": "EUR",
-      "bank": "ECB",
-      "name": "European Central Bank",
-      "meetingDate": "2026-12-17",
-      "title": "Governing Council monetary policy decision",
-      "calendarSource": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
-      "recordedDecisionDate": "2026-10-29",
-      "recordedRatePct": 2.5,
-      "hoursOverdue": 73
-    },
-    {
-      "code": "JPY",
-      "bank": "BoJ",
-      "name": "Bank of Japan",
-      "meetingDate": "2026-12-18",
-      "title": "Monetary Policy Meeting",
-      "calendarSource": "https://www.boj.or.jp/en/mopo/mpmsche_minu/",
-      "recordedDecisionDate": "2026-10-30",
-      "recordedRatePct": 1.25,
-      "hoursOverdue": 49
-    }
-  ],
-  "changedAt": "2026-12-20T01:09:12.534Z"
+  "missed": [],
+  "changedAt": "2026-12-20T06:32:27.577Z"
 }
