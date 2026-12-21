@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T15:19:15.207Z",
+  "generatedAt": "2026-12-21T23:49:55.752Z",
   "purpose": "Independent research validation only; not used by policy divergence engine",
   "horizonDays": 90,
   "minimumIndependentOutcomes": 30,
@@ -21,17 +21,17 @@
   "coverage": {
     "USD": {
       "sourceStatus": "current",
-      "historyPoints": 242,
+      "historyPoints": 243,
       "earliestObservation": "2026-01-02",
-      "latestObservation": "2026-12-18",
+      "latestObservation": "2026-12-21",
       "recordedPolicyDecisions": 2,
       "outcomesWithAtLeast90DaysElapsed": 0
     },
     "EUR": {
-      "sourceStatus": "stale",
+      "sourceStatus": "current",
       "historyPoints": 400,
-      "earliestObservation": "2025-05-29",
-      "latestObservation": "2026-12-17",
+      "earliestObservation": "2025-05-30",
+      "latestObservation": "2026-12-18",
       "recordedPolicyDecisions": 1,
       "outcomesWithAtLeast90DaysElapsed": 1
     },
