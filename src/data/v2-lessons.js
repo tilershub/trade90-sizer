@@ -81,7 +81,8 @@ export const lessons = [
     "related": [
       "what-is-interest-rate-divergence",
       "central-bank-policy-divergence-checklist",
-      "cpi-inflation-forex"
+      "cpi-inflation-forex",
+      "nfp-nonfarm-payrolls-forex"
     ]
   },
   {
@@ -1205,6 +1206,97 @@ export const lessons = [
     "related": [
       "forex-fundamental-analysis",
       "real-interest-rates-forex",
+      "how-interest-rates-affect-forex",
+      "expected-rate-gaps",
+      "nfp-nonfarm-payrolls-forex"
+    ]
+  },
+  {
+    "slug": "nfp-nonfarm-payrolls-forex",
+    "title": "What Is NFP in Forex? How Nonfarm Payrolls Affect Currency Markets",
+    "description": "Learn how NFP affects forex, calculate payroll surprises and interpret unemployment, wage growth and revisions using macroeconomic evidence.",
+    "answer": "Nonfarm payrolls (NFP) measure jobs on US nonfarm payrolls. Forex traders follow the monthly change because employment can affect expectations for Federal Reserve policy and relative US interest rates. Stronger-than-expected payroll growth may support the dollar if it raises expected US rates relative to other economies, but the response is not guaranteed.",
+    "updated": "2026-12-21",
+    "sections": [
+      {
+        "heading": "What does the NFP report measure?",
+        "paragraphs": [
+          "The US Bureau of Labor Statistics (BLS) releases the Employment Situation using two distinct surveys. The establishment survey estimates payroll jobs, hours and earnings. The household survey measures people’s employment and unemployment status and labour force participation. A person with two covered payroll jobs can be counted twice in the establishment survey, while the household survey counts an employed person once.",
+          "Nonfarm payrolls generally cover wage and salary jobs in nonfarm businesses and government; they exclude farm workers, the unincorporated self-employed and certain other groups. The headline monthly payroll change is normally seasonally adjusted. It is a change in estimated jobs, not a count of new individual workers or a direct measure of vacancies.",
+          "The unemployment rate measures unemployed people as a share of the labour force. Participation measures the labour force as a share of the relevant civilian noninstitutional population. Average hourly earnings describe pay per hour for covered employees, not total household income. These measures can diverge because their populations and methods differ."
+        ]
+      },
+      {
+        "heading": "How do you calculate an NFP surprise?",
+        "paragraphs": [
+          "Payroll surprise = reported monthly change in jobs minus the pre-release consensus for the same release. Consensus estimates come from external surveys or market-data providers; the BLS does not publish an official market consensus. Record its source and timestamp.",
+          "Hypothetical example: previous monthly growth +180,000 jobs, consensus +150,000, actual +220,000. The surprise is +70,000 jobs (220,000 minus 150,000), while the increase relative to the previous reported month is +40,000 jobs. They answer different questions. All figures in this example are illustrative, not current market data.",
+          "A negative headline can also be a positive surprise: an actual loss of 20,000 jobs versus an expected loss of 50,000 gives a surprise of +30,000. Employment still fell. Always separate the sign of employment growth from the sign of the surprise."
+        ]
+      },
+      {
+        "heading": "How does NFP affect EUR/USD and other forex pairs?",
+        "paragraphs": [
+          "The Federal Reserve pursues maximum employment and stable prices. A stronger-than-expected jobs report can change perceptions of labour-market tightness and the expected policy path. If investors reassess US rates upward while expectations elsewhere are unchanged, relative US yields may rise and the dollar may receive support. Each step is conditional, not a mechanical trading rule.",
+          "EUR/USD is quoted in dollars per euro, so a stronger dollar relative to the euro implies a lower pair price, all else equal. GBP/USD has the same quote-currency convention; USD/JPY has USD as its base currency, so the direction convention is reversed. Compare both economies rather than assuming a US release determines every pair.",
+          "A two-year government yield may react to policy expectations, but it also reflects risk compensation. Distinguish a dated market yield from an official policy benchmark and from the expected path of future central bank decisions."
+        ]
+      },
+      {
+        "heading": "Why can the dollar fall after a strong NFP report?",
+        "paragraphs": [
+          "Suppose the payroll headline exceeds expectations by 40,000 jobs, but previous months are revised down by a combined 100,000. The picture may be less robust than the headline suggests. These numbers are hypothetical. Revisions refer to earlier periods and should not simply be subtracted from the current month's surprise as if they measured the same thing.",
+          "Other signals can conflict: unemployment may rise, earnings growth may disappoint, or participation may change. A strong release may have been anticipated before publication. Risk sentiment, positioning, other countries' data and changes in relative rate expectations may outweigh the headline. No single number establishes a dependable FX direction."
+        ]
+      },
+      {
+        "heading": "Why do payroll revisions matter?",
+        "paragraphs": [
+          "Initial payroll estimates are revised as more survey responses become available. Annual benchmarking can also alter the historical series. Record the release vintage when studying a historical market reaction; the latest revised series may contain information traders did not know at the time.",
+          "The household and establishment surveys are not interchangeable. If payroll jobs increase while household employment falls, inspect survey definitions, reference periods and uncertainty before drawing conclusions. Neither estimate is a complete description of the labour market."
+        ]
+      },
+      {
+        "heading": "A repeatable NFP research checklist",
+        "paragraphs": [
+          "Before the release: record the expected payroll change, source and timestamp, prior estimates, the release date and both central banks' policy benchmarks. After publication: calculate the surprise, check revisions separately, review earnings, unemployment and participation, then compare the evidence with inflation and the other economy's outlook.",
+          "Trade90’s EUR/USD, GBP/USD and USD/JPY research pages provide dated economic observations and policy context; its yield-curve tool lets you compare available sovereign yields. These are research tools, not a verified live payroll consensus feed. Obtain separately sourced expectations and record market observations with timestamps.",
+          "End the research note with the actual reported evidence, a conditional policy interpretation, and what would invalidate it. News releases can cause volatility, wider spreads and slippage; stop orders do not guarantee execution prices. Keep risk decisions separate from macroeconomic interpretation."
+        ]
+      },
+      {
+        "heading": "Does stronger NFP always strengthen the US dollar?",
+        "paragraphs": [
+          "No. The response depends on the surprise relative to expectations, revisions, earnings, unemployment, inflation, the relative outlook for both central banks and market conditions. NFP is an employment indicator, not an independent trading signal."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "US Bureau of Labor Statistics: Employment Situation technical notes",
+        "url": "https://www.bls.gov/news.release/empsit.tn.htm"
+      },
+      {
+        "name": "US Bureau of Labor Statistics: Comparing household and payroll surveys",
+        "url": "https://www.bls.gov/web/empsit/ces_cps_trends.htm"
+      },
+      {
+        "name": "Federal Reserve: Monetary policy",
+        "url": "https://www.federalreserve.gov/monetarypolicy.htm"
+      },
+      {
+        "name": "FRED: All Employees, Total Nonfarm (PAYEMS), sourced from BLS",
+        "url": "https://fred.stlouisfed.org/series/PAYEMS"
+      }
+    ],
+    "relatedPairs": [
+      "eur-usd",
+      "gbp-usd",
+      "usd-jpy"
+    ],
+    "related": [
+      "cpi-inflation-forex",
+      "forex-fundamental-analysis",
       "how-interest-rates-affect-forex",
       "expected-rate-gaps"
     ]
