@@ -3,6 +3,21 @@
   "description": "Append-only record of verified central-bank policy decisions published by TRADE90.",
   "decisions": [
     {
+      "id": "boj-2026-12-18",
+      "code": "JPY",
+      "short": "BoJ",
+      "bank": "Bank of Japan",
+      "benchmark": "Complementary deposit facility interest rate",
+      "decision": "Hike +25 bp",
+      "decisionDate": "2026-12-18",
+      "effectiveDate": "2026-12-21",
+      "ratePct": 1.5,
+      "previousRatePct": 1.25,
+      "changeBp": 25,
+      "source": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf#page=1",
+      "recordedAt": "2026-12-21T13:34:43.161Z"
+    },
+    {
       "id": "boe-2026-12-17",
       "code": "GBP",
       "short": "BoE",
