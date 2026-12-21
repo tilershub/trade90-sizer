@@ -5,14 +5,14 @@
     "total": 8,
     "verifiedDecisions": 5,
     "unverifiedNewDecisions": 1,
-    "generatedAt": "2026-12-21T02:17:24.372Z"
+    "generatedAt": "2026-12-21T10:48:10.272Z"
   },
   "scenarioPolicy": "macro_and_central_bank_policy_evidence_only",
   "modelVersion": "4.0.1",
   "workflowVersion": "2.0.0",
   "experimental": true,
-  "generatedAt": "2026-12-21T02:17:24.372Z",
-  "inputFingerprint": "8a3f8069e8dd65446b938e29e26e5fe92bcded2d4285854ce242e53ddae1d6ab",
+  "generatedAt": "2026-12-21T10:48:10.272Z",
+  "inputFingerprint": "b539f4c7ec8b9ea1aebd75f5628e9ad041dd83fa528be216ed0648f67e207739",
   "horizonDays": 90,
   "banks": {
     "CHF": {
@@ -181,10 +181,10 @@
         "underlyingTrend": 1
       },
       "policyEvidenceReviewed": false,
-      "expiresAt": "2026-12-23T02:17:24.372Z",
+      "expiresAt": "2026-12-23T10:48:10.272Z",
       "automatedAssessment": {
         "currency": "CHF",
-        "checkedAt": "2026-12-21T02:17:24.372Z",
+        "checkedAt": "2026-12-21T10:48:10.272Z",
         "assessmentMethod": "deterministic_macro_plus_official_decision_context",
         "isEditorialReview": false,
         "isVerifiedStatementInterpretation": false,
@@ -378,10 +378,10 @@
         "underlyingTrend": 0
       },
       "policyEvidenceReviewed": false,
-      "expiresAt": "2026-12-23T02:17:24.372Z",
+      "expiresAt": "2026-12-23T10:48:10.272Z",
       "automatedAssessment": {
         "currency": "AUD",
-        "checkedAt": "2026-12-21T02:17:24.372Z",
+        "checkedAt": "2026-12-21T10:48:10.272Z",
         "assessmentMethod": "deterministic_macro_plus_official_decision_context",
         "isEditorialReview": false,
         "isVerifiedStatementInterpretation": false,
@@ -573,10 +573,10 @@
         "underlyingTrend": 0
       },
       "policyEvidenceReviewed": false,
-      "expiresAt": "2026-12-23T02:17:24.372Z",
+      "expiresAt": "2026-12-23T10:48:10.272Z",
       "automatedAssessment": {
         "currency": "EUR",
-        "checkedAt": "2026-12-21T02:17:24.372Z",
+        "checkedAt": "2026-12-21T10:48:10.272Z",
         "assessmentMethod": "deterministic_macro_plus_official_decision_context",
         "isEditorialReview": false,
         "isVerifiedStatementInterpretation": false,
@@ -771,10 +771,10 @@
         "underlyingTrend": 0
       },
       "policyEvidenceReviewed": false,
-      "expiresAt": "2026-12-23T02:17:24.372Z",
+      "expiresAt": "2026-12-23T10:48:10.272Z",
       "automatedAssessment": {
         "currency": "CAD",
-        "checkedAt": "2026-12-21T02:17:24.372Z",
+        "checkedAt": "2026-12-21T10:48:10.272Z",
         "assessmentMethod": "deterministic_macro_plus_official_decision_context",
         "isEditorialReview": false,
         "isVerifiedStatementInterpretation": false,
@@ -967,10 +967,10 @@
         "underlyingTrend": 1
       },
       "policyEvidenceReviewed": false,
-      "expiresAt": "2026-12-23T02:17:24.372Z",
+      "expiresAt": "2026-12-23T10:48:10.272Z",
       "automatedAssessment": {
         "currency": "JPY",
-        "checkedAt": "2026-12-21T02:17:24.372Z",
+        "checkedAt": "2026-12-21T10:48:10.272Z",
         "assessmentMethod": "deterministic_macro_plus_official_decision_context",
         "isEditorialReview": false,
         "isVerifiedStatementInterpretation": false,
@@ -988,7 +988,7 @@
           "verifiedDecisionThisRun": false,
           "sourceScanCurrent": true,
           "newerOfficialDecision": null,
-          "sourceCheck": "Verified decision from reviewed official release",
+          "sourceCheck": "No parseable decision in official feed",
           "macroScore": 2,
           "inflationPillar": 2
         },
@@ -1164,10 +1164,10 @@
         "underlyingTrend": 0
       },
       "policyEvidenceReviewed": false,
-      "expiresAt": "2026-12-23T02:17:24.372Z",
+      "expiresAt": "2026-12-23T10:48:10.272Z",
       "automatedAssessment": {
         "currency": "GBP",
-        "checkedAt": "2026-12-21T02:17:24.372Z",
+        "checkedAt": "2026-12-21T10:48:10.272Z",
         "assessmentMethod": "deterministic_macro_plus_official_decision_context",
         "isEditorialReview": false,
         "isVerifiedStatementInterpretation": false,
@@ -1360,10 +1360,10 @@
         "underlyingTrend": 0
       },
       "policyEvidenceReviewed": false,
-      "expiresAt": "2026-12-23T02:17:24.372Z",
+      "expiresAt": "2026-12-23T10:48:10.272Z",
       "automatedAssessment": {
         "currency": "NZD",
-        "checkedAt": "2026-12-21T02:17:24.372Z",
+        "checkedAt": "2026-12-21T10:48:10.272Z",
         "assessmentMethod": "deterministic_macro_plus_official_decision_context",
         "isEditorialReview": false,
         "isVerifiedStatementInterpretation": false,
@@ -1555,10 +1555,10 @@
         "underlyingTrend": 0
       },
       "policyEvidenceReviewed": false,
-      "expiresAt": "2026-12-23T02:17:24.372Z",
+      "expiresAt": "2026-12-23T10:48:10.272Z",
       "automatedAssessment": {
         "currency": "USD",
-        "checkedAt": "2026-12-21T02:17:24.372Z",
+        "checkedAt": "2026-12-21T10:48:10.272Z",
         "assessmentMethod": "deterministic_macro_plus_official_decision_context",
         "isEditorialReview": false,
         "isVerifiedStatementInterpretation": false,
@@ -1644,7 +1644,7 @@
             "source": "https://www.rba.gov.au/media-releases/2026/mr-26-27.html",
             "automatic": {
               "currency": "AUD",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -1675,7 +1675,7 @@
             "source": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20260924",
             "automatic": {
               "currency": "CHF",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -1754,7 +1754,7 @@
           "source": "https://www.rba.gov.au/media-releases/2026/mr-26-27.html",
           "automatic": {
             "currency": "AUD",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -1785,7 +1785,7 @@
           "source": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20260924",
           "automatic": {
             "currency": "CHF",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -1841,7 +1841,7 @@
       "tone": "neutral",
       "signedDirection": "Indicative pressure towards AUD",
       "unchangedPossible": true,
-      "expiresAt": "2026-12-23T02:17:24.372Z"
+      "expiresAt": "2026-12-23T10:48:10.272Z"
     },
     "USDCHF": {
       "base": "USD",
@@ -1902,7 +1902,7 @@
             "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
             "automatic": {
               "currency": "USD",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -1933,7 +1933,7 @@
             "source": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20260924",
             "automatic": {
               "currency": "CHF",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -2012,7 +2012,7 @@
           "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
           "automatic": {
             "currency": "USD",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -2043,7 +2043,7 @@
           "source": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20260924",
           "automatic": {
             "currency": "CHF",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -2099,7 +2099,7 @@
       "tone": "neutral",
       "signedDirection": "Indicative pressure towards USD",
       "unchangedPossible": true,
-      "expiresAt": "2026-12-23T02:17:24.372Z"
+      "expiresAt": "2026-12-23T10:48:10.272Z"
     },
     "GBPCHF": {
       "base": "GBP",
@@ -2160,7 +2160,7 @@
             "source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/september-2026",
             "automatic": {
               "currency": "GBP",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -2191,7 +2191,7 @@
             "source": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20260924",
             "automatic": {
               "currency": "CHF",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -2270,7 +2270,7 @@
           "source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/september-2026",
           "automatic": {
             "currency": "GBP",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -2301,7 +2301,7 @@
           "source": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20260924",
           "automatic": {
             "currency": "CHF",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -2357,7 +2357,7 @@
       "tone": "neutral",
       "signedDirection": "Indicative pressure towards GBP",
       "unchangedPossible": true,
-      "expiresAt": "2026-12-23T02:17:24.372Z"
+      "expiresAt": "2026-12-23T10:48:10.272Z"
     },
     "AUDJPY": {
       "base": "AUD",
@@ -2418,7 +2418,7 @@
             "source": "https://www.rba.gov.au/media-releases/2026/mr-26-27.html",
             "automatic": {
               "currency": "AUD",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -2449,7 +2449,7 @@
             "source": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918a.pdf",
             "automatic": {
               "currency": "JPY",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -2467,7 +2467,7 @@
                 "verifiedDecisionThisRun": false,
                 "sourceScanCurrent": true,
                 "newerOfficialDecision": null,
-                "sourceCheck": "Verified decision from reviewed official release",
+                "sourceCheck": "No parseable decision in official feed",
                 "macroScore": 2,
                 "inflationPillar": 2
               },
@@ -2528,7 +2528,7 @@
           "source": "https://www.rba.gov.au/media-releases/2026/mr-26-27.html",
           "automatic": {
             "currency": "AUD",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -2559,7 +2559,7 @@
           "source": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918a.pdf",
           "automatic": {
             "currency": "JPY",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -2577,7 +2577,7 @@
               "verifiedDecisionThisRun": false,
               "sourceScanCurrent": true,
               "newerOfficialDecision": null,
-              "sourceCheck": "Verified decision from reviewed official release",
+              "sourceCheck": "No parseable decision in official feed",
               "macroScore": 2,
               "inflationPillar": 2
             },
@@ -2615,7 +2615,7 @@
       "tone": "neutral",
       "signedDirection": "Direction not established",
       "unchangedPossible": true,
-      "expiresAt": "2026-12-23T02:17:24.372Z"
+      "expiresAt": "2026-12-23T10:48:10.272Z"
     },
     "NZDCHF": {
       "base": "NZD",
@@ -2676,7 +2676,7 @@
             "source": "https://www.rbnz.govt.nz/monetary-policy/monetary-policy-statement/monetary-policy-statement-filtered-listing-page/2026/sep-0209/monetary-policy-statement-september-2026/web-version",
             "automatic": {
               "currency": "NZD",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -2707,7 +2707,7 @@
             "source": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20260924",
             "automatic": {
               "currency": "CHF",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -2786,7 +2786,7 @@
           "source": "https://www.rbnz.govt.nz/monetary-policy/monetary-policy-statement/monetary-policy-statement-filtered-listing-page/2026/sep-0209/monetary-policy-statement-september-2026/web-version",
           "automatic": {
             "currency": "NZD",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -2817,7 +2817,7 @@
           "source": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20260924",
           "automatic": {
             "currency": "CHF",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -2873,7 +2873,7 @@
       "tone": "neutral",
       "signedDirection": "Indicative pressure towards NZD",
       "unchangedPossible": true,
-      "expiresAt": "2026-12-23T02:17:24.372Z"
+      "expiresAt": "2026-12-23T10:48:10.272Z"
     },
     "CADCHF": {
       "base": "CAD",
@@ -2934,7 +2934,7 @@
             "source": "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/",
             "automatic": {
               "currency": "CAD",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -2965,7 +2965,7 @@
             "source": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20260924",
             "automatic": {
               "currency": "CHF",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -3044,7 +3044,7 @@
           "source": "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/",
           "automatic": {
             "currency": "CAD",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -3075,7 +3075,7 @@
           "source": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20260924",
           "automatic": {
             "currency": "CHF",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -3131,7 +3131,7 @@
       "tone": "neutral",
       "signedDirection": "Direction not established",
       "unchangedPossible": true,
-      "expiresAt": "2026-12-23T02:17:24.372Z"
+      "expiresAt": "2026-12-23T10:48:10.272Z"
     },
     "USDJPY": {
       "base": "USD",
@@ -3192,7 +3192,7 @@
             "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
             "automatic": {
               "currency": "USD",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -3223,7 +3223,7 @@
             "source": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918a.pdf",
             "automatic": {
               "currency": "JPY",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -3241,7 +3241,7 @@
                 "verifiedDecisionThisRun": false,
                 "sourceScanCurrent": true,
                 "newerOfficialDecision": null,
-                "sourceCheck": "Verified decision from reviewed official release",
+                "sourceCheck": "No parseable decision in official feed",
                 "macroScore": 2,
                 "inflationPillar": 2
               },
@@ -3302,7 +3302,7 @@
           "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
           "automatic": {
             "currency": "USD",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -3333,7 +3333,7 @@
           "source": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918a.pdf",
           "automatic": {
             "currency": "JPY",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -3351,7 +3351,7 @@
               "verifiedDecisionThisRun": false,
               "sourceScanCurrent": true,
               "newerOfficialDecision": null,
-              "sourceCheck": "Verified decision from reviewed official release",
+              "sourceCheck": "No parseable decision in official feed",
               "macroScore": 2,
               "inflationPillar": 2
             },
@@ -3389,7 +3389,7 @@
       "tone": "neutral",
       "signedDirection": "Direction not established",
       "unchangedPossible": true,
-      "expiresAt": "2026-12-23T02:17:24.372Z"
+      "expiresAt": "2026-12-23T10:48:10.272Z"
     },
     "EURCHF": {
       "base": "EUR",
@@ -3450,7 +3450,7 @@
             "source": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html",
             "automatic": {
               "currency": "EUR",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -3483,7 +3483,7 @@
             "source": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20260924",
             "automatic": {
               "currency": "CHF",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -3562,7 +3562,7 @@
           "source": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html",
           "automatic": {
             "currency": "EUR",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -3595,7 +3595,7 @@
           "source": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20260924",
           "automatic": {
             "currency": "CHF",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -3651,7 +3651,7 @@
       "tone": "neutral",
       "signedDirection": "Indicative pressure towards EUR",
       "unchangedPossible": true,
-      "expiresAt": "2026-12-23T02:17:24.372Z"
+      "expiresAt": "2026-12-23T10:48:10.272Z"
     },
     "GBPJPY": {
       "base": "GBP",
@@ -3712,7 +3712,7 @@
             "source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/september-2026",
             "automatic": {
               "currency": "GBP",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -3743,7 +3743,7 @@
             "source": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918a.pdf",
             "automatic": {
               "currency": "JPY",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -3761,7 +3761,7 @@
                 "verifiedDecisionThisRun": false,
                 "sourceScanCurrent": true,
                 "newerOfficialDecision": null,
-                "sourceCheck": "Verified decision from reviewed official release",
+                "sourceCheck": "No parseable decision in official feed",
                 "macroScore": 2,
                 "inflationPillar": 2
               },
@@ -3822,7 +3822,7 @@
           "source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/september-2026",
           "automatic": {
             "currency": "GBP",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -3853,7 +3853,7 @@
           "source": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918a.pdf",
           "automatic": {
             "currency": "JPY",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -3871,7 +3871,7 @@
               "verifiedDecisionThisRun": false,
               "sourceScanCurrent": true,
               "newerOfficialDecision": null,
-              "sourceCheck": "Verified decision from reviewed official release",
+              "sourceCheck": "No parseable decision in official feed",
               "macroScore": 2,
               "inflationPillar": 2
             },
@@ -3909,7 +3909,7 @@
       "tone": "neutral",
       "signedDirection": "Indicative pressure towards GBP",
       "unchangedPossible": true,
-      "expiresAt": "2026-12-23T02:17:24.372Z"
+      "expiresAt": "2026-12-23T10:48:10.272Z"
     },
     "EURAUD": {
       "base": "EUR",
@@ -3970,7 +3970,7 @@
             "source": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html",
             "automatic": {
               "currency": "EUR",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -4003,7 +4003,7 @@
             "source": "https://www.rba.gov.au/media-releases/2026/mr-26-27.html",
             "automatic": {
               "currency": "AUD",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -4082,7 +4082,7 @@
           "source": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html",
           "automatic": {
             "currency": "EUR",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -4115,7 +4115,7 @@
           "source": "https://www.rba.gov.au/media-releases/2026/mr-26-27.html",
           "automatic": {
             "currency": "AUD",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -4171,7 +4171,7 @@
       "tone": "neutral",
       "signedDirection": "Indicative pressure towards EUR",
       "unchangedPossible": true,
-      "expiresAt": "2026-12-23T02:17:24.372Z"
+      "expiresAt": "2026-12-23T10:48:10.272Z"
     },
     "AUDCAD": {
       "base": "AUD",
@@ -4232,7 +4232,7 @@
             "source": "https://www.rba.gov.au/media-releases/2026/mr-26-27.html",
             "automatic": {
               "currency": "AUD",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -4263,7 +4263,7 @@
             "source": "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/",
             "automatic": {
               "currency": "CAD",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -4342,7 +4342,7 @@
           "source": "https://www.rba.gov.au/media-releases/2026/mr-26-27.html",
           "automatic": {
             "currency": "AUD",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -4373,7 +4373,7 @@
           "source": "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/",
           "automatic": {
             "currency": "CAD",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -4429,7 +4429,7 @@
       "tone": "neutral",
       "signedDirection": "Direction not established",
       "unchangedPossible": true,
-      "expiresAt": "2026-12-23T02:17:24.372Z"
+      "expiresAt": "2026-12-23T10:48:10.272Z"
     },
     "AUDNZD": {
       "base": "AUD",
@@ -4490,7 +4490,7 @@
             "source": "https://www.rba.gov.au/media-releases/2026/mr-26-27.html",
             "automatic": {
               "currency": "AUD",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -4521,7 +4521,7 @@
             "source": "https://www.rbnz.govt.nz/monetary-policy/monetary-policy-statement/monetary-policy-statement-filtered-listing-page/2026/sep-0209/monetary-policy-statement-september-2026/web-version",
             "automatic": {
               "currency": "NZD",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -4600,7 +4600,7 @@
           "source": "https://www.rba.gov.au/media-releases/2026/mr-26-27.html",
           "automatic": {
             "currency": "AUD",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -4631,7 +4631,7 @@
           "source": "https://www.rbnz.govt.nz/monetary-policy/monetary-policy-statement/monetary-policy-statement-filtered-listing-page/2026/sep-0209/monetary-policy-statement-september-2026/web-version",
           "automatic": {
             "currency": "NZD",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -4687,7 +4687,7 @@
       "tone": "neutral",
       "signedDirection": "Direction not established",
       "unchangedPossible": true,
-      "expiresAt": "2026-12-23T02:17:24.372Z"
+      "expiresAt": "2026-12-23T10:48:10.272Z"
     },
     "EURUSD": {
       "base": "EUR",
@@ -4748,7 +4748,7 @@
             "source": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html",
             "automatic": {
               "currency": "EUR",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -4781,7 +4781,7 @@
             "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
             "automatic": {
               "currency": "USD",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -4860,7 +4860,7 @@
           "source": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html",
           "automatic": {
             "currency": "EUR",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -4893,7 +4893,7 @@
           "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
           "automatic": {
             "currency": "USD",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -4949,7 +4949,7 @@
       "tone": "neutral",
       "signedDirection": "Direction not established",
       "unchangedPossible": true,
-      "expiresAt": "2026-12-23T02:17:24.372Z"
+      "expiresAt": "2026-12-23T10:48:10.272Z"
     },
     "CHFJPY": {
       "base": "CHF",
@@ -5010,7 +5010,7 @@
             "source": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20260924",
             "automatic": {
               "currency": "CHF",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -5041,7 +5041,7 @@
             "source": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918a.pdf",
             "automatic": {
               "currency": "JPY",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -5059,7 +5059,7 @@
                 "verifiedDecisionThisRun": false,
                 "sourceScanCurrent": true,
                 "newerOfficialDecision": null,
-                "sourceCheck": "Verified decision from reviewed official release",
+                "sourceCheck": "No parseable decision in official feed",
                 "macroScore": 2,
                 "inflationPillar": 2
               },
@@ -5120,7 +5120,7 @@
           "source": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20260924",
           "automatic": {
             "currency": "CHF",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -5151,7 +5151,7 @@
           "source": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918a.pdf",
           "automatic": {
             "currency": "JPY",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -5169,7 +5169,7 @@
               "verifiedDecisionThisRun": false,
               "sourceScanCurrent": true,
               "newerOfficialDecision": null,
-              "sourceCheck": "Verified decision from reviewed official release",
+              "sourceCheck": "No parseable decision in official feed",
               "macroScore": 2,
               "inflationPillar": 2
             },
@@ -5207,7 +5207,7 @@
       "tone": "neutral",
       "signedDirection": "Indicative pressure towards JPY",
       "unchangedPossible": true,
-      "expiresAt": "2026-12-23T02:17:24.372Z"
+      "expiresAt": "2026-12-23T10:48:10.272Z"
     },
     "EURGBP": {
       "base": "EUR",
@@ -5268,7 +5268,7 @@
             "source": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html",
             "automatic": {
               "currency": "EUR",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -5301,7 +5301,7 @@
             "source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/september-2026",
             "automatic": {
               "currency": "GBP",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -5380,7 +5380,7 @@
           "source": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html",
           "automatic": {
             "currency": "EUR",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -5413,7 +5413,7 @@
           "source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/september-2026",
           "automatic": {
             "currency": "GBP",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -5469,7 +5469,7 @@
       "tone": "neutral",
       "signedDirection": "Direction not established",
       "unchangedPossible": true,
-      "expiresAt": "2026-12-23T02:17:24.372Z"
+      "expiresAt": "2026-12-23T10:48:10.272Z"
     },
     "NZDJPY": {
       "base": "NZD",
@@ -5530,7 +5530,7 @@
             "source": "https://www.rbnz.govt.nz/monetary-policy/monetary-policy-statement/monetary-policy-statement-filtered-listing-page/2026/sep-0209/monetary-policy-statement-september-2026/web-version",
             "automatic": {
               "currency": "NZD",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -5561,7 +5561,7 @@
             "source": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918a.pdf",
             "automatic": {
               "currency": "JPY",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -5579,7 +5579,7 @@
                 "verifiedDecisionThisRun": false,
                 "sourceScanCurrent": true,
                 "newerOfficialDecision": null,
-                "sourceCheck": "Verified decision from reviewed official release",
+                "sourceCheck": "No parseable decision in official feed",
                 "macroScore": 2,
                 "inflationPillar": 2
               },
@@ -5640,7 +5640,7 @@
           "source": "https://www.rbnz.govt.nz/monetary-policy/monetary-policy-statement/monetary-policy-statement-filtered-listing-page/2026/sep-0209/monetary-policy-statement-september-2026/web-version",
           "automatic": {
             "currency": "NZD",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -5671,7 +5671,7 @@
           "source": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918a.pdf",
           "automatic": {
             "currency": "JPY",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -5689,7 +5689,7 @@
               "verifiedDecisionThisRun": false,
               "sourceScanCurrent": true,
               "newerOfficialDecision": null,
-              "sourceCheck": "Verified decision from reviewed official release",
+              "sourceCheck": "No parseable decision in official feed",
               "macroScore": 2,
               "inflationPillar": 2
             },
@@ -5727,7 +5727,7 @@
       "tone": "neutral",
       "signedDirection": "Direction not established",
       "unchangedPossible": true,
-      "expiresAt": "2026-12-23T02:17:24.372Z"
+      "expiresAt": "2026-12-23T10:48:10.272Z"
     },
     "USDCAD": {
       "base": "USD",
@@ -5788,7 +5788,7 @@
             "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
             "automatic": {
               "currency": "USD",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -5819,7 +5819,7 @@
             "source": "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/",
             "automatic": {
               "currency": "CAD",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -5898,7 +5898,7 @@
           "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
           "automatic": {
             "currency": "USD",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -5929,7 +5929,7 @@
           "source": "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/",
           "automatic": {
             "currency": "CAD",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -5985,7 +5985,7 @@
       "tone": "neutral",
       "signedDirection": "Indicative pressure towards USD",
       "unchangedPossible": true,
-      "expiresAt": "2026-12-23T02:17:24.372Z"
+      "expiresAt": "2026-12-23T10:48:10.272Z"
     },
     "CADJPY": {
       "base": "CAD",
@@ -6046,7 +6046,7 @@
             "source": "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/",
             "automatic": {
               "currency": "CAD",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -6077,7 +6077,7 @@
             "source": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918a.pdf",
             "automatic": {
               "currency": "JPY",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -6095,7 +6095,7 @@
                 "verifiedDecisionThisRun": false,
                 "sourceScanCurrent": true,
                 "newerOfficialDecision": null,
-                "sourceCheck": "Verified decision from reviewed official release",
+                "sourceCheck": "No parseable decision in official feed",
                 "macroScore": 2,
                 "inflationPillar": 2
               },
@@ -6156,7 +6156,7 @@
           "source": "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/",
           "automatic": {
             "currency": "CAD",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -6187,7 +6187,7 @@
           "source": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918a.pdf",
           "automatic": {
             "currency": "JPY",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -6205,7 +6205,7 @@
               "verifiedDecisionThisRun": false,
               "sourceScanCurrent": true,
               "newerOfficialDecision": null,
-              "sourceCheck": "Verified decision from reviewed official release",
+              "sourceCheck": "No parseable decision in official feed",
               "macroScore": 2,
               "inflationPillar": 2
             },
@@ -6243,7 +6243,7 @@
       "tone": "neutral",
       "signedDirection": "Indicative pressure towards JPY",
       "unchangedPossible": true,
-      "expiresAt": "2026-12-23T02:17:24.372Z"
+      "expiresAt": "2026-12-23T10:48:10.272Z"
     },
     "GBPCAD": {
       "base": "GBP",
@@ -6304,7 +6304,7 @@
             "source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/september-2026",
             "automatic": {
               "currency": "GBP",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -6335,7 +6335,7 @@
             "source": "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/",
             "automatic": {
               "currency": "CAD",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -6414,7 +6414,7 @@
           "source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/september-2026",
           "automatic": {
             "currency": "GBP",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -6445,7 +6445,7 @@
           "source": "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/",
           "automatic": {
             "currency": "CAD",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -6501,7 +6501,7 @@
       "tone": "neutral",
       "signedDirection": "Indicative pressure towards GBP",
       "unchangedPossible": true,
-      "expiresAt": "2026-12-23T02:17:24.372Z"
+      "expiresAt": "2026-12-23T10:48:10.272Z"
     },
     "NZDUSD": {
       "base": "NZD",
@@ -6562,7 +6562,7 @@
             "source": "https://www.rbnz.govt.nz/monetary-policy/monetary-policy-statement/monetary-policy-statement-filtered-listing-page/2026/sep-0209/monetary-policy-statement-september-2026/web-version",
             "automatic": {
               "currency": "NZD",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -6593,7 +6593,7 @@
             "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
             "automatic": {
               "currency": "USD",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -6672,7 +6672,7 @@
           "source": "https://www.rbnz.govt.nz/monetary-policy/monetary-policy-statement/monetary-policy-statement-filtered-listing-page/2026/sep-0209/monetary-policy-statement-september-2026/web-version",
           "automatic": {
             "currency": "NZD",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -6703,7 +6703,7 @@
           "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
           "automatic": {
             "currency": "USD",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -6759,7 +6759,7 @@
       "tone": "neutral",
       "signedDirection": "Direction not established",
       "unchangedPossible": true,
-      "expiresAt": "2026-12-23T02:17:24.372Z"
+      "expiresAt": "2026-12-23T10:48:10.272Z"
     },
     "EURJPY": {
       "base": "EUR",
@@ -6820,7 +6820,7 @@
             "source": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html",
             "automatic": {
               "currency": "EUR",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -6853,7 +6853,7 @@
             "source": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918a.pdf",
             "automatic": {
               "currency": "JPY",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -6871,7 +6871,7 @@
                 "verifiedDecisionThisRun": false,
                 "sourceScanCurrent": true,
                 "newerOfficialDecision": null,
-                "sourceCheck": "Verified decision from reviewed official release",
+                "sourceCheck": "No parseable decision in official feed",
                 "macroScore": 2,
                 "inflationPillar": 2
               },
@@ -6932,7 +6932,7 @@
           "source": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html",
           "automatic": {
             "currency": "EUR",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -6965,7 +6965,7 @@
           "source": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918a.pdf",
           "automatic": {
             "currency": "JPY",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -6983,7 +6983,7 @@
               "verifiedDecisionThisRun": false,
               "sourceScanCurrent": true,
               "newerOfficialDecision": null,
-              "sourceCheck": "Verified decision from reviewed official release",
+              "sourceCheck": "No parseable decision in official feed",
               "macroScore": 2,
               "inflationPillar": 2
             },
@@ -7021,7 +7021,7 @@
       "tone": "neutral",
       "signedDirection": "Direction not established",
       "unchangedPossible": true,
-      "expiresAt": "2026-12-23T02:17:24.372Z"
+      "expiresAt": "2026-12-23T10:48:10.272Z"
     },
     "GBPNZD": {
       "base": "GBP",
@@ -7082,7 +7082,7 @@
             "source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/september-2026",
             "automatic": {
               "currency": "GBP",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -7113,7 +7113,7 @@
             "source": "https://www.rbnz.govt.nz/monetary-policy/monetary-policy-statement/monetary-policy-statement-filtered-listing-page/2026/sep-0209/monetary-policy-statement-september-2026/web-version",
             "automatic": {
               "currency": "NZD",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -7192,7 +7192,7 @@
           "source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/september-2026",
           "automatic": {
             "currency": "GBP",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -7223,7 +7223,7 @@
           "source": "https://www.rbnz.govt.nz/monetary-policy/monetary-policy-statement/monetary-policy-statement-filtered-listing-page/2026/sep-0209/monetary-policy-statement-september-2026/web-version",
           "automatic": {
             "currency": "NZD",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -7279,7 +7279,7 @@
       "tone": "neutral",
       "signedDirection": "Indicative pressure towards GBP",
       "unchangedPossible": true,
-      "expiresAt": "2026-12-23T02:17:24.372Z"
+      "expiresAt": "2026-12-23T10:48:10.272Z"
     },
     "GBPAUD": {
       "base": "GBP",
@@ -7340,7 +7340,7 @@
             "source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/september-2026",
             "automatic": {
               "currency": "GBP",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -7371,7 +7371,7 @@
             "source": "https://www.rba.gov.au/media-releases/2026/mr-26-27.html",
             "automatic": {
               "currency": "AUD",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -7450,7 +7450,7 @@
           "source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/september-2026",
           "automatic": {
             "currency": "GBP",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -7481,7 +7481,7 @@
           "source": "https://www.rba.gov.au/media-releases/2026/mr-26-27.html",
           "automatic": {
             "currency": "AUD",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -7537,7 +7537,7 @@
       "tone": "neutral",
       "signedDirection": "Indicative pressure towards GBP",
       "unchangedPossible": true,
-      "expiresAt": "2026-12-23T02:17:24.372Z"
+      "expiresAt": "2026-12-23T10:48:10.272Z"
     },
     "AUDUSD": {
       "base": "AUD",
@@ -7598,7 +7598,7 @@
             "source": "https://www.rba.gov.au/media-releases/2026/mr-26-27.html",
             "automatic": {
               "currency": "AUD",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -7629,7 +7629,7 @@
             "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
             "automatic": {
               "currency": "USD",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -7708,7 +7708,7 @@
           "source": "https://www.rba.gov.au/media-releases/2026/mr-26-27.html",
           "automatic": {
             "currency": "AUD",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -7739,7 +7739,7 @@
           "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
           "automatic": {
             "currency": "USD",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -7795,7 +7795,7 @@
       "tone": "neutral",
       "signedDirection": "Direction not established",
       "unchangedPossible": true,
-      "expiresAt": "2026-12-23T02:17:24.372Z"
+      "expiresAt": "2026-12-23T10:48:10.272Z"
     },
     "EURNZD": {
       "base": "EUR",
@@ -7856,7 +7856,7 @@
             "source": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html",
             "automatic": {
               "currency": "EUR",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -7889,7 +7889,7 @@
             "source": "https://www.rbnz.govt.nz/monetary-policy/monetary-policy-statement/monetary-policy-statement-filtered-listing-page/2026/sep-0209/monetary-policy-statement-september-2026/web-version",
             "automatic": {
               "currency": "NZD",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -7968,7 +7968,7 @@
           "source": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html",
           "automatic": {
             "currency": "EUR",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -8001,7 +8001,7 @@
           "source": "https://www.rbnz.govt.nz/monetary-policy/monetary-policy-statement/monetary-policy-statement-filtered-listing-page/2026/sep-0209/monetary-policy-statement-september-2026/web-version",
           "automatic": {
             "currency": "NZD",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -8057,7 +8057,7 @@
       "tone": "neutral",
       "signedDirection": "Direction not established",
       "unchangedPossible": true,
-      "expiresAt": "2026-12-23T02:17:24.372Z"
+      "expiresAt": "2026-12-23T10:48:10.272Z"
     },
     "EURCAD": {
       "base": "EUR",
@@ -8118,7 +8118,7 @@
             "source": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html",
             "automatic": {
               "currency": "EUR",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -8151,7 +8151,7 @@
             "source": "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/",
             "automatic": {
               "currency": "CAD",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -8230,7 +8230,7 @@
           "source": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260910~314e508016.en.html",
           "automatic": {
             "currency": "EUR",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -8263,7 +8263,7 @@
           "source": "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/",
           "automatic": {
             "currency": "CAD",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -8319,7 +8319,7 @@
       "tone": "neutral",
       "signedDirection": "Indicative pressure towards EUR",
       "unchangedPossible": true,
-      "expiresAt": "2026-12-23T02:17:24.372Z"
+      "expiresAt": "2026-12-23T10:48:10.272Z"
     },
     "NZDCAD": {
       "base": "NZD",
@@ -8380,7 +8380,7 @@
             "source": "https://www.rbnz.govt.nz/monetary-policy/monetary-policy-statement/monetary-policy-statement-filtered-listing-page/2026/sep-0209/monetary-policy-statement-september-2026/web-version",
             "automatic": {
               "currency": "NZD",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -8411,7 +8411,7 @@
             "source": "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/",
             "automatic": {
               "currency": "CAD",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -8490,7 +8490,7 @@
           "source": "https://www.rbnz.govt.nz/monetary-policy/monetary-policy-statement/monetary-policy-statement-filtered-listing-page/2026/sep-0209/monetary-policy-statement-september-2026/web-version",
           "automatic": {
             "currency": "NZD",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -8521,7 +8521,7 @@
           "source": "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/",
           "automatic": {
             "currency": "CAD",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -8577,7 +8577,7 @@
       "tone": "neutral",
       "signedDirection": "Indicative pressure towards NZD",
       "unchangedPossible": true,
-      "expiresAt": "2026-12-23T02:17:24.372Z"
+      "expiresAt": "2026-12-23T10:48:10.272Z"
     },
     "GBPUSD": {
       "base": "GBP",
@@ -8638,7 +8638,7 @@
             "source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/september-2026",
             "automatic": {
               "currency": "GBP",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -8669,7 +8669,7 @@
             "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
             "automatic": {
               "currency": "USD",
-              "checkedAt": "2026-12-21T02:17:24.372Z",
+              "checkedAt": "2026-12-21T10:48:10.272Z",
               "assessmentMethod": "deterministic_macro_plus_official_decision_context",
               "isEditorialReview": false,
               "isVerifiedStatementInterpretation": false,
@@ -8748,7 +8748,7 @@
           "source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/september-2026",
           "automatic": {
             "currency": "GBP",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -8779,7 +8779,7 @@
           "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
           "automatic": {
             "currency": "USD",
-            "checkedAt": "2026-12-21T02:17:24.372Z",
+            "checkedAt": "2026-12-21T10:48:10.272Z",
             "assessmentMethod": "deterministic_macro_plus_official_decision_context",
             "isEditorialReview": false,
             "isVerifiedStatementInterpretation": false,
@@ -8835,7 +8835,7 @@
       "tone": "neutral",
       "signedDirection": "Indicative pressure towards GBP",
       "unchangedPossible": true,
-      "expiresAt": "2026-12-23T02:17:24.372Z"
+      "expiresAt": "2026-12-23T10:48:10.272Z"
     }
   }
 }
