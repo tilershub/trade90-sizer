@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-21",
   "status": "verified_snapshot",
   "description": "Official-source automated verified decision observations, with last verified unchanged bank records retained. Not a streaming market feed.",
   "forwardRatesAvailable": false,
@@ -81,11 +81,12 @@
       "name": "Bank of Japan",
       "short": "BoJ",
       "benchmark": "Complementary deposit facility interest rate",
-      "rate": 1.25,
-      "decision": "Hold",
-      "decisionDate": "2026-10-30",
-      "effectiveDate": "2026-09-24",
-      "source": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261030a.pdf"
+      "rate": 1.5,
+      "decision": "Hike +25 bp",
+      "decisionDate": "2026-12-18",
+      "effectiveDate": "2026-12-21",
+      "source": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf#page=1",
+      "effectiveDateSource": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/mpr261218a.pdf#page=2"
     },
     {
       "code": "CHF",

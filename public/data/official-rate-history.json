@@ -142,5 +142,17 @@
     "officialSource": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
     "publishedBy": "trade90-autonomous-verified-policy-publisher",
     "recordedAt": "2026-12-17T13:21:58.081Z"
+  },
+  {
+    "code": "JPY",
+    "previousRatePct": 1.25,
+    "ratePct": 1.5,
+    "benchmark": "Complementary deposit facility interest rate",
+    "decisionDate": "2026-12-18",
+    "effectiveDate": "2026-12-21",
+    "officialSource": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf#page=1",
+    "effectiveDateSource": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/mpr261218a.pdf#page=2",
+    "publishedBy": "trade90-autonomous-verified-policy-publisher",
+    "recordedAt": "2026-12-21T02:17:20.819Z"
   }
 ]
