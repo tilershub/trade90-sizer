@@ -52,7 +52,9 @@ jobs:
           python tests/macro-history.py
           python tests/policy-inputs.py
       - name: Retrieve and verify data, calculate outlooks and publish matching freshness report
-        run: node scripts/daily-refresh.mjs
+        run: |
+          command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
+          node scripts/daily-refresh.mjs
       - name: Validate published rate arithmetic and model
         run: |
           node tests/trade90-v2.mjs

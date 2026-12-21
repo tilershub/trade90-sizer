@@ -3,7 +3,7 @@
 // Official announcement dates take priority over meeting start dates.
 import { PAIR_SYMBOLS } from "../lib/trade90-rates.js";
 
-export const decisionCalendarReviewedAt = "2026-10-15";
+export const decisionCalendarReviewedAt = "2026-12-21";
 export const officialDecisionSources = {
   USD:{bank:"Federal Reserve",short:"Fed",url:"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
     watch:"Interest-rate decision, FOMC statement and Chair's press conference"},
@@ -50,7 +50,58 @@ export const officialPolicyDecisionCalendar = [
   {currency:"CAD",date:"2026-10-28",title:"Rate decision and Monetary Policy Report"},
   {currency:"CAD",date:"2026-12-09",title:"Rate decision"},
   {currency:"CHF",date:"2026-12-10",title:"Monetary policy assessment"},
-  {currency:"CHF",date:"2027-03-18",title:"Monetary policy assessment"}
+  {currency:"CHF",date:"2027-03-18",title:"Monetary policy assessment"},
+  {currency:"EUR",date:"2027-02-04",startDate:"2027-02-03",title:"Governing Council monetary policy decision"},
+  {currency:"EUR",date:"2027-03-18",startDate:"2027-03-17",title:"Governing Council monetary policy decision"},
+  {currency:"EUR",date:"2027-04-29",startDate:"2027-04-28",title:"Governing Council monetary policy decision"},
+  {currency:"EUR",date:"2027-06-10",startDate:"2027-06-09",title:"Governing Council monetary policy decision"},
+  {currency:"EUR",date:"2027-07-22",startDate:"2027-07-21",title:"Governing Council monetary policy decision"},
+  {currency:"EUR",date:"2027-09-09",startDate:"2027-09-08",title:"Governing Council monetary policy decision"},
+  {currency:"EUR",date:"2027-10-28",startDate:"2027-10-27",title:"Governing Council monetary policy decision"},
+  {currency:"EUR",date:"2027-12-16",startDate:"2027-12-15",title:"Governing Council monetary policy decision"},
+  {currency:"GBP",date:"2027-02-04",title:"MPC rate decision"},
+  {currency:"GBP",date:"2027-03-18",title:"MPC rate decision"},
+  {currency:"GBP",date:"2027-04-29",title:"MPC rate decision"},
+  {currency:"GBP",date:"2027-06-17",title:"MPC rate decision"},
+  {currency:"GBP",date:"2027-07-29",title:"MPC rate decision"},
+  {currency:"GBP",date:"2027-09-16",title:"MPC rate decision"},
+  {currency:"GBP",date:"2027-11-04",title:"MPC rate decision"},
+  {currency:"GBP",date:"2027-12-16",title:"MPC rate decision"},
+  {currency:"JPY",date:"2027-01-22",startDate:"2027-01-21",title:"Monetary Policy Meeting"},
+  {currency:"JPY",date:"2027-03-18",startDate:"2027-03-17",title:"Monetary Policy Meeting"},
+  {currency:"JPY",date:"2027-04-28",startDate:"2027-04-27",title:"Monetary Policy Meeting"},
+  {currency:"JPY",date:"2027-06-11",startDate:"2027-06-10",title:"Monetary Policy Meeting"},
+  {currency:"JPY",date:"2027-07-22",startDate:"2027-07-21",title:"Monetary Policy Meeting"},
+  {currency:"JPY",date:"2027-09-22",startDate:"2027-09-21",title:"Monetary Policy Meeting"},
+  {currency:"JPY",date:"2027-10-29",startDate:"2027-10-28",title:"Monetary Policy Meeting"},
+  {currency:"JPY",date:"2027-12-17",startDate:"2027-12-16",title:"Monetary Policy Meeting"},
+  {currency:"AUD",date:"2027-02-09",startDate:"2027-02-08",title:"Monetary Policy Board decision"},
+  {currency:"AUD",date:"2027-03-23",startDate:"2027-03-22",title:"Monetary Policy Board decision"},
+  {currency:"AUD",date:"2027-05-04",startDate:"2027-05-03",title:"Monetary Policy Board decision"},
+  {currency:"AUD",date:"2027-06-22",startDate:"2027-06-21",title:"Monetary Policy Board decision"},
+  {currency:"AUD",date:"2027-08-10",startDate:"2027-08-09",title:"Monetary Policy Board decision"},
+  {currency:"AUD",date:"2027-09-28",startDate:"2027-09-27",title:"Monetary Policy Board decision"},
+  {currency:"AUD",date:"2027-11-02",startDate:"2027-11-01",title:"Monetary Policy Board decision"},
+  {currency:"AUD",date:"2027-12-14",startDate:"2027-12-13",title:"Monetary Policy Board decision"},
+  {currency:"NZD",date:"2027-02-10",title:"Official Cash Rate decision"},
+  {currency:"NZD",date:"2027-03-17",title:"Official Cash Rate decision"},
+  {currency:"NZD",date:"2027-05-05",title:"Official Cash Rate decision"},
+  {currency:"NZD",date:"2027-06-16",title:"Official Cash Rate decision"},
+  {currency:"NZD",date:"2027-08-04",title:"Official Cash Rate decision"},
+  {currency:"NZD",date:"2027-09-15",title:"Official Cash Rate decision"},
+  {currency:"NZD",date:"2027-10-27",title:"Official Cash Rate decision"},
+  {currency:"NZD",date:"2027-12-08",title:"Official Cash Rate decision"},
+  {currency:"CAD",date:"2027-01-27",title:"Overnight rate decision"},
+  {currency:"CAD",date:"2027-03-03",title:"Overnight rate decision"},
+  {currency:"CAD",date:"2027-04-28",title:"Overnight rate decision"},
+  {currency:"CAD",date:"2027-06-02",title:"Overnight rate decision"},
+  {currency:"CAD",date:"2027-07-21",title:"Overnight rate decision"},
+  {currency:"CAD",date:"2027-09-08",title:"Overnight rate decision"},
+  {currency:"CAD",date:"2027-10-27",title:"Overnight rate decision"},
+  {currency:"CAD",date:"2027-12-08",title:"Overnight rate decision"},
+  {currency:"CHF",date:"2027-06-24",title:"Monetary policy assessment"},
+  {currency:"CHF",date:"2027-09-23",title:"Monetary policy assessment"},
+  {currency:"CHF",date:"2027-12-16",title:"Monetary policy assessment"}
 ].map(entry=>({...entry,bank:officialDecisionSources[entry.currency].short,
   source:officialDecisionSources[entry.currency].url,
   watch:officialDecisionSources[entry.currency].watch}));
@@ -86,6 +137,6 @@ export function validatePolicyDecisionCalendar(entries=officialPolicyDecisionCal
     if(dates.some(event=>!validDate(event.date)||(event.startDate&&(!validDate(event.startDate)||event.startDate>event.date))))return {valid:false,reason:"Invalid announcement date for "+currency};
   }
   if(new Set(entries.map(event=>event.currency+"|"+event.date)).size!==entries.length)return {valid:false,reason:"Duplicate policy calendar entries"};
-  if(entries.some(event=>event.date<decisionCalendarReviewedAt))return {valid:false,reason:"Expired meeting in calendar collection"};
+  // Historical rows are also used to detect missed decisions. Upcoming views filter by their own as-of date.
   return {valid:true,reason:null,count:entries.length};
 }

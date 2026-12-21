@@ -37,8 +37,8 @@ export function datedPolicyRelease(link,code){
   m=path.match(/pre_(20\d{2})(\d{2})(\d{2})/i);
   if(m)date=m[1]+'-'+m[2]+'-'+m[3];
  }
- if(code==='JPY'&&/statement on monetary policy/i.test(title)){
-  m=path.match(/\/(?:mpr_20\d{2}|state_20\d{2})\/k(\d{2})(\d{2})(\d{2})[a-z]\.pdf?$/i);
+ if(code==='JPY'&&/^(?:statement on monetary policy|change in the guideline for money market operations)\b/i.test(title)){
+  m=path.match(/\/(?:mpr_20\d{2}|state_20\d{2})\/k(\d{2})(\d{2})(\d{2})a\.pdf$/i);
   if(m)date='20'+m[1]+'-'+m[2]+'-'+m[3];
   m=path.match(/\/state_20\d{2}\/k(\d{2})(\d{2})(\d{2})[a-z]\.htm$/i);
   if(m)date='20'+m[1]+'-'+m[2]+'-'+m[3];
@@ -65,16 +65,24 @@ export function assessAutomaticPolicyBank({currency,bank,snapshotBank,rateCheck,
     !current(snapshotBank.decisionDate,90,now)){
   return {...out,status:'benchmark_unverified',reason:'Missing, stale or invalid benchmark decision evidence'};
  }
- const match=rateCheck&&/^(Decision matches published benchmark|Verified new decision)$/.test(rateCheck.state||'')&&
-  rateCheck.decisionDate===snapshotBank.decisionDate&&rateCheck.source===snapshotBank.source&&
+ const sameDocument=(a,b)=>a?.split('#')[0]===b?.split('#')[0];
+ const pending=rateCheck?.state==='Verified announcement awaiting effective date'&&
+  officialUrl(rateCheck.source,currency)&&isoDay(rateCheck.decisionDate)&&isoDay(rateCheck.effectiveDate)&&
+  rateCheck.decisionDate>snapshotBank.decisionDate&&rateCheck.decisionDate<=checkedAt.slice(0,10)&&
+  rateCheck.effectiveDate>checkedAt.slice(0,10)&&rateCheck.previousRate===snapshotBank.rate&&
+  Number.isFinite(rateCheck.rate)&&current(rateCheck.checkedAt,2,now);
+ const match=pending||rateCheck&&/^(Decision matches published benchmark|Verified new decision)$/.test(rateCheck.state||'')&&
+  rateCheck.decisionDate===snapshotBank.decisionDate&&sameDocument(rateCheck.source,snapshotBank.source)&&
   current(rateCheck.checkedAt,2,now);
+ if(pending)out.evidence.announcedDecision={date:rateCheck.decisionDate,effectiveDate:rateCheck.effectiveDate,rate:rateCheck.rate,url:rateCheck.source};
  out.evidence.verifiedDecisionThisRun=Boolean(match);
  out.evidence.sourceScanCurrent=source?.status==='available'&&current(source?.lastSuccessAt,2,now);
  if(!out.evidence.sourceScanCurrent&&!match){
   return {...out,status:'source_check_unavailable',reason:'Neither a current official release scan nor a directly verified latest decision is available'};
  }
  const releases=(source?.items||[]).map(item=>datedPolicyRelease(item,currency))
-  .filter(x=>x&&x.date>snapshotBank.decisionDate&&x.date<=checkedAt.slice(0,10))
+  .filter(x=>x&&x.date>snapshotBank.decisionDate&&x.date<=checkedAt.slice(0,10)&&
+   !(pending&&x.date<=rateCheck.decisionDate&&(x.date<rateCheck.decisionDate||sameDocument(x.url,rateCheck.source))))
   .sort((a,b)=>b.date.localeCompare(a.date));
  if(releases.length){
   out.evidence.newerOfficialDecision=releases[0];

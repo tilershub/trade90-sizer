@@ -3,15 +3,18 @@ import {unappliedDecemberHike} from "../src/data/trade90-reviewed-december-hikes
 // Automatic publication is strictly opt-in per official decision format.
 // Unknown markup, PDFs, undated documents and conflicting figures fail closed.
 import {readFileSync,writeFileSync} from "node:fs";
+import {spawnSync} from "node:child_process";
 import {resolve} from "node:path";
 import {pathToFileURL} from "node:url";
+import {watchGraceMinutes} from "../src/lib/trade90-refresh-status.js";
 import {getPairs} from "../src/lib/trade90-rates.js";
 export const snapshotPath=resolve("src/data/trade90-policy-snapshot.json");
 export const monitorPath=resolve("public/data/official-source-monitor.json");
 const months={january:1,february:2,march:3,april:4,may:5,june:6,july:7,august:8,september:9,october:10,november:11,december:12};
 export function dateParts(y,m,d){
  const s=String(y)+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0");
- return new Date(s+"T12:00:00Z").toISOString().startsWith(s)?s:null;
+ const stamp=Date.parse(s+"T12:00:00Z");
+ return Number.isFinite(stamp)&&new Date(stamp).toISOString().startsWith(s)?s:null;
 }
 const englishDate=t=>{const m=t.match(/(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(20\d{2})/i);return m?dateParts(m[3],months[m[2].toLowerCase()],m[1]):null};
 const clean=s=>String(s).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi," ").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi," ").replace(/<[^>]*>/g," ").replace(/&nbsp;|&#160;|&#xA0;/gi," ").replace(/&frac14;|&#188;/gi,"1/4").replace(/&amp;/gi,"&").replace(/\s+/g," ");
@@ -25,6 +28,7 @@ export function officialDecisionLink(item,code){
  const tests={
  USD:["www.federalreserve.gov",/\/newsevents\/pressreleases\/monetary20\d{6}a\.htm$/i,/Federal Reserve issues FOMC statement/i],
  EUR:["www.ecb.europa.eu",/\/press\/pr\/date\/20\d{2}\/html\/ecb\.mp\d{6}~[^/]+\.en\.html$/i,/Monetary policy decisions/i],
+ JPY:["www.boj.or.jp",/^\/en\/mopo\/mpmdeci\/mpr_20\d{2}\/k\d{6}a\.pdf$/i,/^(?:Change in the Guideline for Money Market Operations|Statement on Monetary Policy)\b/i],
  GBP:["www.bankofengland.co.uk",/\/monetary-policy-summary-and-minutes\/20\d{2}\/[a-z]+-20\d{2}$/i,/Bank rate .*Monetary Policy Summary and Minutes/i],
  AUD:["www.rba.gov.au",/\/media-releases\/20\d{2}\/mr-\d{2}-\d+\.html$/i,/Statement by the Monetary Policy Board: Monetary Policy Decision/i],
  NZD:["www.rbnz.govt.nz",/\/news-and-events\/news\/20\d{2}\/\d{2}\/(?:ocr-|official-cash-rate)/i,/(?:OCR|official cash rate)/i],
@@ -38,6 +42,23 @@ export function parseOfficialDecision(item,code,html){
  const t=clean(html),p=new URL(item.url).pathname;
  let decisionDate,rate,eff,range;
  let m;
+ if(code==="JPY"){
+  const pathDate=p.match(/mpr_(20\d{2})\/k(\d{2})(\d{2})(\d{2})a\.pdf$/);
+  if(!pathDate||pathDate[1].slice(2)!==pathDate[2])return null;
+  decisionDate=dateParts(pathDate[1],pathDate[3],pathDate[4]);
+  const usDate=value=>{
+   const d=value?.match(/^([A-Za-z]+)\s+(\d{1,2}),?\s+(20\d{2})$/);
+   return d&&months[d[1].toLowerCase()]?dateParts(d[3],months[d[1].toLowerCase()],d[2]):null;
+  };
+  const heading=t.trim().match(/^([A-Za-z]+\s+\d{1,2},?\s+20\d{2})\s+Bank of Japan\s+(?:Change in the Guideline for Money Market Operations|Statement on Monetary Policy)/i);
+  if(!heading||usDate(heading[1])!==decisionDate)return null;
+  // TRADE90 tracks the deposit facility. The call-rate target and basic loan
+  // rate are separate instruments, even when they happen to match it.
+  const rates=[...t.matchAll(/The interest rate applied to the complementary deposit facility\s*(?:\([^)]{1,380}\)\s*)?(?:will be|is set at)\s*(-?\d+(?:\.\d+)?)\s*percent\b/gi)];
+  const dates=[...t.matchAll(/The new interest rate applied to the complementary deposit facility(?: and the new basic loan rate)? will be effective from ([A-Za-z]+\s+\d{1,2},?\s+20\d{2})/gi)];
+  if(rates.length!==1||dates.length!==1)return null;
+  rate=pct(rates[0][1]);eff=usDate(dates[0][1]);
+ }
  if(code==="USD"){
   m=p.match(/monetary(20\d{2})(\d{2})(\d{2})a\.htm$/);
   decisionDate=m&&dateParts(m[1],m[2],m[3]);
@@ -153,11 +174,12 @@ export function decisionSafety(raw,bank,today){
  const candidate=resolveCandidate(raw,bank);
  if(candidate?.conflict)return "conflicting_hold";
  if(!candidate||candidate.code!==bank.code||!Number.isFinite(candidate.rate)||!candidate.decisionDate||!candidate.effectiveDate)return "not_verified";
- if(candidate.decisionDate>today||candidate.effectiveDate>today)return "future_decision";
+ if(candidate.decisionDate>today)return "future_decision";
  if(candidate.decisionDate<bank.decisionDate)return "older_decision";
  if(candidate.decisionDate===bank.decisionDate)return Math.abs(candidate.rate-bank.rate)<.000001?"unchanged":"conflicting_same_date";
  if(Math.abs(candidate.rate-bank.rate)>1.000001)return "unusually_large_change";
  if(!candidate.hold&&candidate.effectiveDate<candidate.decisionDate)return "invalid_effective_date";
+ if(candidate.effectiveDate>today)return "pending_effective_date";
  return "publish";
 }
 // Append-only public record of accepted OFFICIAL decisions, never guesses.
@@ -207,12 +229,27 @@ export function updateSnapshot(snapshot,proposals,today){
 }
 export async function fetchSource(url,fetcher=fetch){
  const u=new URL(url);
- if(!["www.federalreserve.gov","www.ecb.europa.eu","www.bankofengland.co.uk","www.rba.gov.au","www.rbnz.govt.nz","www.bankofcanada.ca","www.snb.ch"].includes(u.hostname)||u.protocol!=="https:")throw Error("Blocked non-official host");
+ const bojPdf=u.hostname==="www.boj.or.jp"&&/^\/en\/mopo\/mpmdeci\/mpr_20\d{2}\/k\d{6}a\.pdf$/.test(u.pathname);
+ if((!bojPdf&&!["www.federalreserve.gov","www.ecb.europa.eu","www.bankofengland.co.uk","www.rba.gov.au","www.rbnz.govt.nz","www.bankofcanada.ca","www.snb.ch"].includes(u.hostname))||u.protocol!=="https:")throw Error("Blocked non-official host");
  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),11000);
- try{const r=await fetcher(url,{signal:ctl.signal,headers:{accept:"text/html","user-agent":"TRADE90PolicyVerification/1.0 (+https://tradeninety.com/data-policy/)"}});
+ try{const r=await fetcher(url,{signal:ctl.signal,headers:{accept:bojPdf?"application/pdf":"text/html","user-agent":"TRADE90PolicyVerification/1.0 (+https://tradeninety.com/data-policy/)"}});
   if(!r.ok)throw Error("HTTP "+r.status);
   if(new URL(r.url||url).hostname!==u.hostname)throw Error("Unexpected bank redirect");
   const ct=r.headers?.get("content-type")||"text/html";
+  if(bojPdf){
+   if(!/^application\/pdf\b/i.test(ct)||new URL(r.url||url).pathname!==u.pathname)throw Error("Unexpected BoJ decision document");
+   const chunks=[];let size=0;
+   for await(const chunk of r.body){
+    size+=chunk.length;
+    if(size>2000000)throw Error("Excessive source length");
+    chunks.push(chunk);
+   }
+   const pdf=Buffer.concat(chunks);
+   if(pdf.subarray(0,5).toString()!=="%PDF-")throw Error("Invalid BoJ decision PDF");
+   const result=spawnSync("pdftotext",["-f","1","-l","1","-layout","-","-"],{input:pdf,encoding:"utf8",maxBuffer:200000,timeout:5000});
+   if(result.status!==0||!result.stdout.trim())throw Error("Could not read BoJ decision PDF");
+   return result.stdout;
+  }
   if(!/html|text/.test(ct))throw Error("Unsupported binary document");
   const body=await r.text();if(body.length>2000000)throw Error("Excessive source length");
   return body;
@@ -225,11 +262,13 @@ export async function runAutomaticRateCheck({fetcher=fetch,now=()=>new Date().to
  const proposals=[],coverage=[],failures=[];
  for(const bank of snapshot.banks){
   const records=(monitor.sources||[]).find(s=>s.code===bank.code)?.items||[];
-  const candidates=records.filter(x=>officialDecisionLink(x,bank.code)).slice(0,16);
+  const candidates=records.filter(x=>officialDecisionLink(x,bank.code));
+  // A news feed can put a prior decision ahead of the supplemental index.
+  if(bank.code==="JPY"||bank.code==="EUR")candidates.sort((a,b)=>b.url.localeCompare(a.url));
   const reviewedHike=unappliedDecemberHike(bank);
   if(!candidates.length&&bank.code!=="NZD"&&!reviewedHike){coverage.push({code:bank.code,state:"No parseable decision in official feed"});continue;}
   let verified=false;
-  for(const record of candidates){
+  for(const record of candidates.slice(0,16)){
    try{
     const html=await fetchSource(record.url,fetcher);let parsed=parseOfficialDecision(record,bank.code,html);
     if(parsed?.reason==="fed_effective_date_unverified"){
@@ -238,6 +277,13 @@ export async function runAutomaticRateCheck({fetcher=fetch,now=()=>new Date().to
       catch(e){parsed=null;}
     }
     const state=decisionSafety(parsed,bank,today);
+    if(reviewedHike&&parsed?.decisionDate===reviewedHike.decisionDate&&(parsed.rate!==reviewedHike.rate||parsed.effectiveDate!==reviewedHike.effectiveDate)){
+     failures.push({code:bank.code,state:"conflicting_reviewed_decision",url:record.url});break;
+    }
+    if(state==="pending_effective_date"){
+     coverage.push({code:bank.code,state:"Verified announcement awaiting effective date",checkedAt:stamp,source:record.url,decisionDate:parsed.decisionDate,effectiveDate:parsed.effectiveDate,rate:parsed.rate,previousRate:bank.rate,...(parsed.range?{range:parsed.range}:{})});
+     verified=true;break;
+    }
     if(state==="publish"){proposals.push(parsed);coverage.push({code:bank.code,state:"Verified new decision",checkedAt:stamp,source:record.url,decisionDate:parsed.decisionDate});verified=true;break;}
     if(state==="unchanged"){coverage.push({code:bank.code,state:"Decision matches published benchmark",checkedAt:stamp,source:record.url,decisionDate:parsed.decisionDate});verified=true;break;}
     if(state!=="older_decision"){failures.push({code:bank.code,state,url:record.url});break;}
@@ -284,8 +330,13 @@ export async function runAutomaticRateCheck({fetcher=fetch,now=()=>new Date().to
   coverage:coverage.map(x=>({...x,attemptedAt:stamp})),
   failures:failures.map(x=>({code:x.code,state:x.state})).slice(0,16),
   explanation:"Strict policy decision parsing: only source-confirmed, dated, effective bank decisions are published; other bank observations retain their last verified values."};
- const last=Date.parse(prior?.lastCheckedAt||""),elapsed=Date.parse(stamp)-last;
- const changes=output.changed.length||JSON.stringify(publicStatus.coverage)!==JSON.stringify(prior?.coverage)||JSON.stringify(publicStatus.failures)!==JSON.stringify(prior?.failures);
+ const gapMinutes=(Date.parse(stamp)-Date.parse(prior?.lastCheckedAt))/60000;
+ if(gapMinutes>watchGraceMinutes){
+  publicStatus.lastMissedCheck={previousCheck:prior.lastCheckedAt,recoveredAt:stamp,elapsedMinutes:Math.round(gapMinutes)};
+  console.warn("::warning title=Official rate check was overdue::"+Math.round(gapMinutes)+" minutes elapsed between checks.");
+ }else if(prior?.lastMissedCheck){
+  publicStatus.lastMissedCheck=prior.lastMissedCheck;
+ }
  writeFileSync(statusPath,JSON.stringify(publicStatus,null,2)+"\n");
  console.log(JSON.stringify({changed:report.changed,coverage:coverage.map(x=>x.code+":"+x.state),failures:failures.length}));
  return report;

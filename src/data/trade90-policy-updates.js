@@ -1,8 +1,9 @@
 import {displayRate,displayBenchmark,midpointNote} from "../lib/trade90-rate-display.js";
 import snapshot from "./trade90-policy-snapshot.json" with { type: "json" };
 import { PAIR_SYMBOLS } from "../lib/trade90-rates.js";
+import {policyGuidance,policyGuidanceReviewedAt} from "./trade90-policy-guidance.js";
 
-export const policyCollectionAsOf = "2026-10-15";
+export const policyCollectionAsOf = policyGuidanceReviewedAt;
 export const bankCodes = ["USD","EUR","GBP","JPY","AUD","NZD","CAD","CHF"];
 
 const officialDomains = {
@@ -66,7 +67,8 @@ const decisionUpdates = snapshot.banks.map(bank => ({
   publishedDate:bank.decisionDate,
   meetingDate:bank.decisionDate,
   title:bank.short+" "+(bank.decision==="Hold"?"holds":bank.decision.startsWith("Hike")?"raises":"adjusts")+" "+displayBenchmark(bank)+" · "+displayRate(bank),
-  summary:decisionNote(bank),
+  summary:policyGuidance[bank.code]?.publishedDate===bank.decisionDate
+    ? decisionNote(bank)+" "+policyGuidance[bank.code].guidance : decisionNote(bank),
   source:bank.source,
   decision:bank.decision,
   observedRatePct:bank.rate,
@@ -74,7 +76,17 @@ const decisionUpdates = snapshot.banks.map(bank => ({
   takeAway:"Official policy benchmark, not a market-implied future rate."
 }));
 
-export const policyUpdates = [...decisionUpdates,...supplemental].sort((a,b)=>
+// Announcements can precede the effective benchmark. Keep the dated summary
+// visible until that decision enters the snapshot, then show it there once.
+const announcedStatements = snapshot.banks.flatMap(bank=>{
+  const note = policyGuidance[bank.code];
+  if (!note || note.publishedDate <= bank.decisionDate) return [];
+  return [{id:bank.code.toLowerCase()+"-statement-"+note.publishedDate,
+    currency:bank.code,bank:bank.short,type:"Policy statement",publishedDate:note.publishedDate,
+    meetingDate:note.publishedDate,title:note.headline,summary:note.guidance,source:note.source,
+    takeAway:note.stance}];
+});
+export const policyUpdates = [...decisionUpdates,...announcedStatements,...supplemental].sort((a,b)=>
   b.publishedDate.localeCompare(a.publishedDate)||a.currency.localeCompare(b.currency)||a.id.localeCompare(b.id)
 );
 

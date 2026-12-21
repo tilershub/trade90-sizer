@@ -10,20 +10,39 @@ on:
       - "tests/monitor-official-sources.mjs"
       - "tests/auto-policy-rates.mjs"
       - "scripts/check-missed-decisions.mjs"
+      - "scripts/state/official-watch-request.json"
   schedule:
-    - cron: "17 * * * *"
+    - cron: "17,47 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
   issues: write
 
-concurrency:
-  group: trade90-data-publication
-  cancel-in-progress: false
-
 jobs:
+  due:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      check: ${{ steps.clock.outputs.check }}
+    steps:
+      - id: clock
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != "schedule" ]; then
+            echo "check=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          last=$(gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/public/data/official-policy-automation.json?ref=main" --jq '.lastCheckedAt' || true)
+          LAST_CHECK="$last" node -e 'const age = Date.now() - Date.parse(process.env.LAST_CHECK); console.log("check=" + (!Number.isFinite(age) || age < 0 || age >= 45 * 60000))' >> "$GITHUB_OUTPUT"
   monitor:
+    needs: due
+    if: needs.due.outputs.check == 'true'
+    concurrency:
+      group: trade90-data-publication
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -38,6 +57,8 @@ jobs:
           node-version: "22"
       - name: Verify source scanner
         run: node tests/monitor-official-sources.mjs
+      - name: Ensure official decision PDFs can be read
+        run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
       - name: Detect official releases and policy-source changes
         run: node scripts/monitor-official-sources.mjs
       - name: Verify autonomous policy publisher against deterministic official-source examples
@@ -72,6 +93,20 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/check-missed-decisions.mjs
+      - name: Report a late source check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if node -e "const s=require('./public/data/official-policy-automation.json');process.exit(s.lastMissedCheck?.recoveredAt===s.lastCheckedAt?0:1)"; then
+            title="Trade90 hourly source check missed"
+            node -e "const g=require('./public/data/official-policy-automation.json').lastMissedCheck;console.log('Time between checks: '+g.elapsedMinutes+' minutes. Previous check: '+g.previousCheck+'. Recovered at: '+g.recoveredAt+'.')" > "$RUNNER_TEMP/watch-gap.md"
+            number=$(gh issue list --state open --search "\"$title\" in:title" --json title,number --jq ".[] | select(.title == \"$title\") | .number" | head -1)
+            if [ -z "$number" ]; then
+              gh issue create --title "$title" --body-file "$RUNNER_TEMP/watch-gap.md"
+            else
+              gh issue edit "$number" --body-file "$RUNNER_TEMP/watch-gap.md"
+            fi
+          fi
       - name: Log new official publications (no routine human approval)
         run: |
           node -e "const r=require('/tmp/trade90-source-monitor-result.json'); console.log('Official source links automatically recorded:',r.changes.length)"

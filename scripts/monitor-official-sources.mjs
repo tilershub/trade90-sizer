@@ -13,7 +13,7 @@ export const SOURCES=[
  {code:"CAD",bank:"BoC",url:"https://www.bankofcanada.ca/press/press-releases/",domain:"bankofcanada.ca"},
  {code:"CHF",bank:"SNB",url:"https://www.snb.ch/en/news-publications/media-releases",domain:"snb.ch"}
 ];
-const relevant=/monetary|policy|interest.rate|cash.rate|bank.rate|official.cash.rate|fomc|governing.council|minutes|inflation.report|assessment|overnight.rate|target.rate/i;
+const relevant=/monetary|policy|guideline for money market operations|interest.rate|cash.rate|bank.rate|official.cash.rate|fomc|governing.council|minutes|inflation.report|assessment|overnight.rate|target.rate/i;
 const file=resolve("public/data/official-source-monitor.json");
 const decode=s=>s.replace(/&amp;/gi,"&").replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'").replace(/&lt;/gi,"<").replace(/&gt;/gi,">");
 
@@ -132,9 +132,10 @@ export async function runMonitor({fetcher=fetch,now=()=>new Date().toISOString()
  let prior={schemaVersion:1,status:"awaiting_first_scan",sources:[]};
  try{prior=JSON.parse(readFileSync(file,"utf8"));}catch{}
  const results={};
+ const year=Number(now().slice(0,4));
  const supplemental={
    EUR:["https://www.ecb.europa.eu/press/govcdec/mopo/html/index.en.html"],
-   JPY:["https://www.boj.or.jp/en/mopo/mpmdeci/state_2026/"],
+   JPY:[year,year-1].map(y=>"https://www.boj.or.jp/en/mopo/mpmdeci/state_"+y+"/"),
    NZD:["https://www.rbnz.govt.nz/monetary-policy/monetary-policy-decisions","https://www.rbnz.govt.nz/monetary-policy/about-monetary-policy/the-official-cash-rate","https://www.rbnz.govt.nz/hub/home"]
  };
  for(const s of SOURCES){

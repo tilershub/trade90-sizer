@@ -10,11 +10,13 @@ export function policyContext(bank,benchmark,now=Date.now()){
  const guidance=bank?.guidance;
  const auto=bank?.automatedAssessment;
  const newer=auto?.evidence?.newerOfficialDecision;
+ const summaryAge=now-Date.parse(guidance?.summaryReviewedAt);
+ const summaryCurrent=summaryAge>=0&&summaryAge<15*86400000&&guidance.publishedDate>=benchmark?.decisionDate&&(!newer||newer.date<=guidance.publishedDate);
  const current=bank?.policyEvidenceReviewed===true&&Date.parse(bank.expiresAt)>now&&
    guidance?.publishedDate>=benchmark?.decisionDate&&(!newer||newer.date<=guidance.publishedDate);
  const action=benchmark?.decision?.startsWith('Hike')?'raised':benchmark?.decision?.startsWith('Cut')?'lowered':benchmark?.decision==='Hold'?'held':null;
  return {
-  current,
+  current,summaryCurrent,
   historicalLabel:guidance&&[benchmark?.decisionDate,newer?.date].some(d=>d>guidance.publishedDate)?'Historical guidance · superseded':'Historical guidance · review expired',
   headline:benchmark?`${benchmark.short} ${action||'published'} ${displayBenchmark(benchmark).toLowerCase()} ${action==='raised'||action==='lowered'?'to':'at'} ${displayRate(benchmark)}`:'Decision evidence unavailable',
   decisionDate:benchmark?.decisionDate,source:benchmark?.source,effectiveDate:benchmark?.effectiveDate,

@@ -177,6 +177,20 @@ assert.deepEqual(updateSnapshot(euro.next,proposals,"2026-12-24").changed,[]);
 assert.equal(unappliedDecemberHike({...euro.next.banks.find(b=>b.code==="EUR"),rate:2.50,decisionDate:"2026-12-24"}),null);
 console.log("Reviewed December hikes tested before, between and after separate effective dates.");
 
+const bojDecision={title:"Change in the Guideline for Money Market Operations",url:reviewedDecemberHikes.JPY.source.split("#")[0]};
+const bojPage="December 18, 2026 Bank of Japan Change in the Guideline for Money Market Operations. The call rate is 1.25 percent. The interest rate applied to the complementary deposit facility (eligible account balances) will be 1.5 percent. The basic loan rate will be 1.75 percent. The new interest rate applied to the complementary deposit facility and the new basic loan rate will be effective from December 21, 2026.";
+const parsedBoj=parseOfficialDecision(bojDecision,"JPY",bojPage);
+assert.equal(parsedBoj.rate,1.5);
+assert.equal(parsedBoj.effectiveDate,"2026-12-21");
+assert.equal(decisionSafety(parsedBoj,decemberFixture.banks.find(b=>b.code==="JPY"),"2026-12-20"),"pending_effective_date");
+for(const invalid of [
+ bojPage.replace("December 18","December 17"),
+ bojPage.replace("will be 1.5 percent","will change"),
+ bojPage.replace("The new interest rate applied to the complementary deposit facility","The new guideline for money market operations"),
+ bojPage+" The interest rate applied to the complementary deposit facility will be 1.75 percent."
+])assert.equal(parseOfficialDecision(bojDecision,"JPY",invalid),null);
+assert.equal(officialDecisionLink({...bojDecision,url:bojDecision.url.replace("18a.pdf","18b.pdf")},"JPY"),false);
+
 const rolloverDir=fs.mkdtempSync(path.join(os.tmpdir(),"trade90-december-rollover-"));
 try {
  process.chdir(rolloverDir);
@@ -189,7 +203,10 @@ try {
  const ecbBody="<h1>Monetary policy decisions</h1><p>17 December 2026</p><p>The interest rates on the deposit facility, the main refinancing operations and the marginal lending facility will be increased to 2.75%, 2.90% and 3.15% respectively, with effect from 23 December 2026.</p>";
  const fetchEcb=async()=>new Response(ecbBody);
  const run=(day,fetcher=fetchEcb)=>runAutomaticRateCheck({fetcher,now:()=>day+"T04:18:00Z"});
- assert.deepEqual((await run("2026-12-20")).changed,[]);
+ const pending=await run("2026-12-20");
+ assert.deepEqual(pending.changed,[]);
+ assert.equal(pending.coverage.find(row=>row.code==="EUR").state,"Verified announcement awaiting effective date");
+ assert.ok(!pending.failures.some(row=>row.code==="EUR"));
  assert.deepEqual((await run("2026-12-21")).changed,["JPY"]);
  assert.equal(eurJpy(JSON.parse(fs.readFileSync(snapPath,"utf8"))),100);
  // A malformed live ECB document fails closed, despite the reviewed fallback.

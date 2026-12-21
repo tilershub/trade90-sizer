@@ -20,6 +20,9 @@ import {allTrade90Pairs,pairSlug,pairUrl,pairInsight,formatPercent,reportDate,ra
 import {formatBp} from "../../lib/trade90-rates.js";
 import {researchForPair,researchUrl} from "../../lib/trade90-research.js";
 import {getPairPolicyUpdates} from "../../data/trade90-policy-updates.js";
+import {outstandingAnnouncement} from "../../data/trade90-reviewed-december-hikes.js";
+import rateChecks from "../../../public/data/official-policy-automation.json";
+import missed from "../../../public/data/missed-decisions.json";
 import {getNextPolicyDecisions} from "../../data/trade90-decision-calendar.js";
 import {decisionArchive} from "../../lib/trade90-content-data.js";
 import {pairTitle,pairDescription,pairNames,PAIR_NICKNAMES,gapMovingDecisions,latestDecisionAnswer,signedBp} from "../../lib/trade90-pair-seo.js";
@@ -35,7 +38,14 @@ const title=pairTitle(pair);
 const description=pairDescription(pair,rateSnapshot.asOf,nextDecision);
 const names=pairNames(pair), nickname=PAIR_NICKNAMES[pair.symbol];
 const moves=gapMovingDecisions(pair,decisionArchive());
-const latestMove=latestDecisionAnswer(pair,moves);
+const pairBanks=[pair.baseBank,pair.quoteBank];
+const announcements=pairBanks.map(bank=>outstandingAnnouncement(bank,rateChecks.coverage,rateChecks.failures)).filter(Boolean)
+ .sort((a,b)=>a.effectiveDate.localeCompare(b.effectiveDate));
+const unverified=missed.missed.filter(item=>pairBanks.some(bank=>bank.code===item.code));
+const conflicting=pairBanks.filter(bank=>rateChecks.failures.some(item=>item.code===bank.code&&item.state.startsWith("conflicting")));
+const latestMove=announcements.length
+ ? announcements.map(item=>pairBanks.find(bank=>bank.code===item.code).short+" announced "+formatPercent(item.rate)+" on "+reportDate(item.decisionDate)+", effective "+reportDate(item.effectiveDate)+".").join(" ")+" The published "+pair.label+" snapshot shows "+signedBp(pair.signedBp)+" bp."
+ : conflicting.length||unverified.length ? null : latestDecisionAnswer(pair,moves);
 const permalink=pairUrl(pair.symbol);
 const majorContext={EURUSD:["Euro-area imported energy costs and the relative Fed/ECB response","Compare the US and euro-area inflation and growth releases; an energy shock can lift both yield curves while weakening European activity."],GBPUSD:["UK services inflation, wages and relative BoE/Fed policy","Separate UK rate repricing from global dollar demand; persistent UK inflation can support yields while growth fears offset it."],USDJPY:["US–Japan yield differential, BoJ policy and imported energy","Higher oil can pressure Japan’s import bill, while defensive flows or a BoJ shift can strengthen the yen. Watch official policy developments and relative two-year yields."],USDCHF:["Fed/SNB divergence and competing safe-haven flows","Dollar and franc can both attract defensive demand; relative yields may not dominate during financial or geopolitical stress."],USDCAD:["Oil export exposure versus US policy and dollar demand","Rising crude oil may support CAD while higher US real yields or risk aversion support USD. Oil and the bilateral yield spread may point in different directions."],AUDUSD:["Australian rates, Chinese demand and global risk appetite","Commodity demand and Australian inflation can affect AUD, but global growth fears and US dollar liquidity may dominate."],NZDUSD:["New Zealand growth, RBNZ policy and global demand","Local inflation and activity shape RBNZ expectations, while changes in risk appetite and US yields can offset a rate advantage."]};
 const context=majorContext[pair.symbol];
@@ -56,6 +66,13 @@ const dataPage={"@context":"https://schema.org","@type":"Dataset","@id":"https:/
    <div class="eyebrow">{names} · {pair.baseBank.short} vs {pair.quoteBank.short}{nickname && <> · “{nickname}”</>}</div>
    <div class="headingline"><div><h1>{pair.label} Interest Rate Differential</h1><p class="pair-sub">{names} · {pair.baseBank.short} vs {pair.quoteBank.short} · Policy rates, bond markets and macro research.</p></div><div class="pair-select"><label for="research-pair">Switch currency pair</label><select id="research-pair" aria-label="Switch currency pair">{allTrade90Pairs.map(p=><option value={pairUrl(p.symbol)} selected={p.symbol===pair.symbol}>{p.label}</option>)}</select><a class="otherpair" href="/pairs/">All 28 pairs →</a></div></div>
   </header>
+  {(announcements.length>0||unverified.length>0||conflicting.length>0)&&<aside class="policy-notice" aria-label="Policy rate update">
+   <h2>Policy rate update</h2>
+   {announcements.map(item=><p><strong>{pairBanks.find(bank=>bank.code===item.code).short}</strong> announced a change from {formatPercent(item.previousRate)} to <strong>{formatPercent(item.rate)}</strong> on <time datetime={item.decisionDate}>{reportDate(item.decisionDate)}</time>, effective <time datetime={item.effectiveDate}>{reportDate(item.effectiveDate)}</time>. <a href={item.source}>Official decision ↗</a></p>)}
+   {unverified.map(item=><p>The {item.bank} meeting on {reportDate(item.meetingDate)} still needs to be reconciled with this snapshot. <a href={item.calendarSource}>Official schedule ↗</a></p>)}
+   {conflicting.map(bank=><p>{bank.short} verification found conflicting decision details. The comparison still uses its last verified benchmark. <a href={bank.source}>Last verified source ↗</a></p>)}
+   <p>The published {pair.label} gap is <strong>{signedBp(pair.signedBp)} bp</strong>, using the {reportDate(rateSnapshot.asOf)} snapshot. Trade90 applies verified changes on their effective dates using UTC.</p>
+  </aside>}
   <nav class="page-nav research-nav" aria-label="On this page"><a href="#policy-outlook">Overview</a><a href="#policy-rates">Policy rates</a><a href="#yield-curve">Bond yields</a><a href="#decisions">Key events</a><a href="#economy">Fundamentals</a><a href="#gap-history">Rate history</a><a href="#sources">Research &amp; sources</a></nav>
   <DivergenceHero pair={pair} model={policyModel} snapshotDate={rateSnapshot.asOf} compact={true}/>
   <section class="section article-section" aria-labelledby="fundamental-interpretation"><div class="eyebrow">FUNDAMENTAL ANALYSIS · SOURCE-DATED EVIDENCE</div><h2 id="fundamental-interpretation">{pair.label} fundamental analysis: what matters now?</h2>{latestMove&&<p><strong>Latest verified policy development:</strong> {latestMove}</p>}<p><strong>What could change the relative outlook:</strong> {explanation.developments}</p>{context&&<><h3>{context[0]}</h3><p>{context[1]}</p></>}<h3>Cross-asset confirmation and invalidation</h3><p>Check the dated <a href="#yield-curve">two-year sovereign yields</a> and <a href="#economy">inflation, employment and GDP observations</a>. A narrowing or widening yield spread can challenge the policy scenario, but differences in observation dates and yield definitions must be respected. New policy guidance, conflicting macro releases or missing comparable yields can invalidate a confident interpretation. Bond yields are contextual evidence, not model inputs or spot-price forecasts.</p>{nextDecision&&<p><strong>Next scheduled policy catalyst:</strong> {nextDecision.bank} on <time datetime={nextDecision.date}>{reportDate(nextDecision.date)}</time>. See the <a href="/decisions/">central bank decision calendar</a>.</p>}<p><a href="/learn/forex-fundamental-analysis/">Two-country fundamental analysis checklist</a> · <a href="/learn/why-gold-falls-during-war/">How oil, geopolitics and real yields can complicate macro analysis</a> · <a href="/daily/">Daily research</a></p></section>
@@ -102,7 +119,7 @@ const dataPage={"@context":"https://schema.org","@type":"Dataset","@id":"https:/
    <RefreshStatus compact={true} client:visible />
    <p><a href="#policy-outlook">Explore the conditional 90-day outlook ↓</a> · <a href="/learn/what-is-interest-rate-divergence/">How interest-rate divergence works →</a></p>
   </section>
-  <PairAnswers pair={pair} snapshotDate={reportDate(rateSnapshot.asOf)} latestMove={latestMove}/>
+  <PairAnswers pair={pair} snapshotDate={reportDate(rateSnapshot.asOf)} latestMove={latestMove} announcements={announcements}/>
   <FtmoAffiliate/>
   <section class="section related"><div class="section-heading"><h2>Explore related currency pairs</h2><a href="/pairs/">All 28 pairs →</a></div><div class="related-links">{relevant.map(p=><a href={pairUrl(p.symbol)}><strong>{p.label}</strong><span>{p.signedBp>0?"+":""}{formatBp(p.signedBp)} bp</span></a>)}</div></section>
  <section class="section article-section"><h2>Understand this policy comparison</h2><ul>{relatedGuides.map(guide=><li><a href={"/learn/"+guide.slug+"/"}>{guide.title}</a></li>)}<li><a href="/learn/central-bank-policy-divergence-checklist/">Central-bank policy research checklist</a></li></ul></section>
@@ -116,6 +133,7 @@ const dataPage={"@context":"https://schema.org","@type":"Dataset","@id":"https:/
 </Layout>
 <style>
 .pair-page{padding-bottom:32px}
+.policy-notice{margin:1rem 0;padding:1rem 1.25rem;border:1px solid var(--read-line,#64748b);border-inline-start:4px solid #d39738;border-radius:.5rem;background:var(--read-soft,#17263a);color:var(--read-ink,#f8fafc)}.policy-notice h2{margin:0;font-size:1.1rem}.policy-notice p{margin:.45rem 0 0}.policy-notice a{text-decoration:underline;color:inherit}
 .pair-sub{color:var(--read-body,#cbd5e1)!important;font-size:.95rem!important;margin:0 0 8px}.gap-moves .moves-wrap{overflow-x:auto;border:1px solid var(--read-line,#334155);border-radius:10px;margin:10px 0}.gap-moves table{width:100%;border-collapse:collapse;font-size:.82rem}.gap-moves th,.gap-moves td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--read-line,#334155);color:var(--read-body,#cbd5e1)}.gap-moves thead th{background:var(--read-soft,#17263a);color:var(--read-ink,#f8fafc);font-size:.72rem}.gap-moves tbody tr:last-child td{border-bottom:0}.moves-note{font-size:.8rem;color:var(--read-muted,#94a3b8)}
 .crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding-top:20px;font-size:.75rem;color:#94a3b8}.crumbs a{color:#bfdbfe}
 .pair-head{padding:23px 0 6px}.eyebrow{color:#60a5fa;font-size:.69rem;font-weight:780;letter-spacing:.1em;text-transform:uppercase}.headingline{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}.headingline h1{font-size:clamp(2rem,4.5vw,3rem);color:#f8fafc;letter-spacing:-.045em;line-height:1.14;margin:8px 0}.headingline p{color:#a5b4c8;max-width:750px;font-size:.9rem}.otherpair{flex:none;margin-top:12px;font-size:.83rem}.finder-shell{margin-top:12px;max-width:570px}.pair-switcher{margin:8px 0 15px}.switcher-label{display:block;color:#94a3b8;font-size:.76rem;font-weight:760;margin:0 0 5px}

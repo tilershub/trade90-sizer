@@ -1,9 +1,128 @@
 {
   "schemaVersion": 1,
   "kind": "official_discovered_publications",
-  "lastCompiledAt": "2026-12-21T13:34:17.350Z",
-  "lastSourceScanAt": "2026-12-21T13:34:17.350Z",
+  "lastCompiledAt": "2026-12-21T15:15:42.647Z",
+  "lastSourceScanAt": "2026-12-21T15:15:42.647Z",
   "items": [
+    {
+      "code": "JPY",
+      "bank": "BoJ",
+      "title": "Change in the Guideline for Money Market Operations&nbsp;[PDF&nbsp;218KB]",
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+      "firstSeenAt": "2026-12-21T15:15:42.647Z"
+    },
+    {
+      "code": "JPY",
+      "bank": "BoJ",
+      "title": "Change in the Guideline for Money Market Operations&nbsp;[PDF&nbsp;204KB]",
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918a.pdf",
+      "firstSeenAt": "2026-12-21T15:15:42.647Z"
+    },
+    {
+      "code": "JPY",
+      "bank": "BoJ",
+      "title": "Change in the Guideline for Money Market Operations&nbsp;[PDF&nbsp;187KB]",
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260616a.pdf",
+      "firstSeenAt": "2026-12-21T15:15:42.647Z"
+    },
+    {
+      "code": "JPY",
+      "bank": "BoJ",
+      "title": "Change in the Guideline for Money Market Operations[PDF&nbsp;223KB]",
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2025/k251219a.pdf",
+      "firstSeenAt": "2026-12-21T15:15:42.647Z"
+    },
+    {
+      "code": "JPY",
+      "bank": "BoJ",
+      "title": "(Reference) Change in the Guideline for Money Market Operations (December 2026 MPM)&nbsp;[PDF&nbsp;200KB]",
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218b.pdf",
+      "firstSeenAt": "2026-12-21T15:15:42.647Z"
+    },
+    {
+      "code": "JPY",
+      "bank": "BoJ",
+      "title": "(Reference) Change in the Guideline for Money Market Operations (September 2026 MPM)&nbsp;[PDF&nbsp;197KB]",
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918b.pdf",
+      "firstSeenAt": "2026-12-21T15:15:42.647Z"
+    },
+    {
+      "code": "JPY",
+      "bank": "BoJ",
+      "title": "(Reference) Change in the Guideline for Money Market Operations (June 2026 MPM)&nbsp;[PDF&nbsp;110KB]",
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260616c.pdf",
+      "firstSeenAt": "2026-12-21T15:15:42.647Z"
+    },
+    {
+      "code": "JPY",
+      "bank": "BoJ",
+      "title": "(Reference) Decision at the December 2025 Monetary Policy Meeting&nbsp;[PDF&nbsp;103KB]",
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2025/k251219b.pdf",
+      "firstSeenAt": "2026-12-21T15:15:42.647Z"
+    },
+    {
+      "code": "JPY",
+      "bank": "BoJ",
+      "title": "Change in the Guideline for Money Market Operations&nbsp;",
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2025/k251219a.htm",
+      "firstSeenAt": "2026-12-21T15:15:42.647Z"
+    },
+    {
+      "code": "JPY",
+      "bank": "BoJ",
+      "title": "Statement on Monetary Policy&nbsp;",
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2025/k251030a.htm",
+      "firstSeenAt": "2026-12-21T15:15:42.647Z"
+    },
+    {
+      "code": "JPY",
+      "bank": "BoJ",
+      "title": "Statement on Monetary Policy&nbsp;",
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2025/k250919a.htm",
+      "firstSeenAt": "2026-12-21T15:15:42.647Z"
+    },
+    {
+      "code": "JPY",
+      "bank": "BoJ",
+      "title": "Statement on Monetary Policy&nbsp;",
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2025/k250731a.htm",
+      "firstSeenAt": "2026-12-21T15:15:42.647Z"
+    },
+    {
+      "code": "JPY",
+      "bank": "BoJ",
+      "title": "Statement on Monetary Policy&nbsp;",
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2025/k250617a.htm",
+      "firstSeenAt": "2026-12-21T15:15:42.647Z"
+    },
+    {
+      "code": "JPY",
+      "bank": "BoJ",
+      "title": "Statement on Monetary Policy&nbsp;",
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2025/k250501a.htm",
+      "firstSeenAt": "2026-12-21T15:15:42.647Z"
+    },
+    {
+      "code": "JPY",
+      "bank": "BoJ",
+      "title": "Statement on Monetary Policy&nbsp;",
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2025/k250319a.htm",
+      "firstSeenAt": "2026-12-21T15:15:42.647Z"
+    },
+    {
+      "code": "JPY",
+      "bank": "BoJ",
+      "title": "(Reference) Decision at the January 2025 Monetary Policy Meeting&nbsp;[PDF&nbsp;435KB]",
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2025/k250124b.pdf",
+      "firstSeenAt": "2026-12-21T15:15:42.647Z"
+    },
+    {
+      "code": "JPY",
+      "bank": "BoJ",
+      "title": "Change in the Guideline for Money Market Operations&nbsp;",
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2025/k250124a.htm",
+      "firstSeenAt": "2026-12-21T15:15:42.647Z"
+    },
     {
       "code": "EUR",
       "bank": "ECB",
@@ -1003,27 +1122,6 @@
       "bank": "Fed",
       "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the June 16-17 FOMC meeting",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617b.htm",
-      "firstSeenAt": "2026-10-17T12:41:15.375Z"
-    },
-    {
-      "code": "USD",
-      "bank": "Fed",
-      "title": "Minutes of the Board's discount rate meeting on April 20 and 29, 2026",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260526a.htm",
-      "firstSeenAt": "2026-10-17T12:41:15.375Z"
-    },
-    {
-      "code": "USD",
-      "bank": "Fed",
-      "title": "Minutes of the Federal Open Market Committee, April 28-29, 2026",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260520a.htm",
-      "firstSeenAt": "2026-10-17T12:41:15.375Z"
-    },
-    {
-      "code": "USD",
-      "bank": "Fed",
-      "title": "Federal Reserve issues FOMC statement",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260429a.htm",
       "firstSeenAt": "2026-10-17T12:41:15.375Z"
     }
   ],

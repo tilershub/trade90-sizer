@@ -25,7 +25,10 @@
     <h3>{item.context.label}</h3><p>{item.context.interpretation}</p>
     {#if item.context.checkedAt}<p class="foot">Automated assessment: {item.context.checkedAt.replace('T',' ').slice(0,16)} UTC</p>{/if}
     <div class="watch"><strong>What could change the outlook?</strong><p>{item.bank?.watch}</p></div>
-    {#if item.context.guidance && !item.context.current}
+    {#if item.context.summaryCurrent && !item.context.current}
+     <h3>{item.context.guidance.headline}</h3><p>{item.context.guidance.guidance}</p>
+     <a href={item.context.guidance.source}>Official statement · {dateLabel(item.context.guidance.publishedDate)} ↗</a>
+    {:else if item.context.guidance && !item.context.current}
      <details><summary>{item.context.historicalLabel} · {dateLabel(item.context.guidance.publishedDate)}</summary>
       <h3>{item.context.guidance.headline}</h3><p>{item.context.guidance.guidance}</p>
       <p>Historical context only; excluded from the current reviewed-policy assessment.</p>

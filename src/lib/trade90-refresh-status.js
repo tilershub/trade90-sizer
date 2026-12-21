@@ -1,5 +1,7 @@
 // Report factual refresh timestamps. Never change the publication or human review date.
 const MS_DAY=86400000;
+export const watchGraceMinutes=75;
+const watchLimitDays=watchGraceMinutes/(24*60);
 export const ageDays=(time,now)=>{const diff=Date.parse(now)-Date.parse(time);return Number.isFinite(diff)&&diff>=-5*60000?Math.max(0,diff)/MS_DAY:Infinity};
 const recent=(timestamp,limit,now)=>ageDays(timestamp,now)<=limit;
 const iso=(time)=>typeof time==='string'&&Number.isFinite(Date.parse(time))?time:null;
@@ -14,7 +16,7 @@ export function buildRefreshStatus({macro,extras,sourceMonitor,rateMonitor,autom
  const good=s=>s?.status==='ok'&&recent(s.retrievedAt,8,nowIso);
  const scan=sourceMonitor?.sources||[];
  const rateCoverage=rateMonitor?.coverage||[];
- const directlyValidated=x=>/^(Decision matches published benchmark|Verified new decision)$/i.test(x?.state||'');
+ const directlyValidated=x=>/^(Decision matches published benchmark|Verified new decision|Verified announcement awaiting effective date)$/i.test(x?.state||'');
  const generated=policyModel?.generatedAt;
  const expiries=Object.values(policyModel?.pairs||{}).map(p=>p?.expiresAt);
  const currentPairs=expiries.filter(t=>t&&Date.parse(t)>Date.parse(nowIso)).length;
@@ -24,8 +26,8 @@ export function buildRefreshStatus({macro,extras,sourceMonitor,rateMonitor,autom
  const categories={
   macro:info(macro?.checkedAt,macroSeries.filter(good).length,macroSeries.length,1.5,nowIso),
   extra:info(extras?.checkedAt,extraSeries.filter(good).length,extraSeries.length,1.5,nowIso),
-  sourceDiscovery:info(sourceMonitor?.lastScanAt,scan.filter(x=>x.status==='available').length,8,1.5,nowIso),
-  rateDecisionChecks:info(rateMonitor?.lastCheckedAt,rateCoverage.filter(directlyValidated).length,8,1.5,nowIso),
+  sourceDiscovery:info(sourceMonitor?.lastScanAt,scan.filter(x=>x.status==='available').length,8,watchLimitDays,nowIso),
+  rateDecisionChecks:info(rateMonitor?.lastCheckedAt,rateCoverage.filter(directlyValidated).length,8,watchLimitDays,nowIso),
   model:{generatedAt:iso(generated),activePairs:currentPairs,totalPairs:expiries.length,status:!recent(generated,1.5,nowIso)?'overdue':currentPairs===expiries.length?'checked':'partial'}
  };
  if(automatedReview){
@@ -57,7 +59,10 @@ export function buildRefreshStatus({macro,extras,sourceMonitor,rateMonitor,autom
 // Re-evaluate persisted status against the visitor's clock, without inventing checks.
 export function refreshStatusAt(report,nowIso){
  if(!report?.categories)return report;
- const categories=Object.fromEntries(Object.entries(report.categories).map(([key,value])=>[key,{...value,status:ageDays(value.checkedAt||value.generatedAt,nowIso)>1.5?'overdue':value.status}]));
+ const categories=Object.fromEntries(Object.entries(report.categories).map(([key,value])=>{
+  const limit=key==='sourceDiscovery'||key==='rateDecisionChecks'?watchLimitDays:1.5;
+  return [key,{...value,status:ageDays(value.checkedAt||value.generatedAt,nowIso)>limit?'overdue':value.status}];
+ }));
  const warnings=[...(report.warnings||[])];
  for(const [category,value] of Object.entries(categories))if(value.status==='overdue'&&!warnings.some(w=>w.category===category&&w.status==='overdue'))warnings.push({category,status:'overdue',reason:'Automatic data check is overdue'});
  return {...report,categories,warnings};

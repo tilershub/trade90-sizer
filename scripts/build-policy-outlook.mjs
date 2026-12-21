@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import {MODEL_VERSION,bankOutlook,pairOutlook} from '../src/lib/trade90-policy-model.js';
-import {policyGuidance} from '../src/data/trade90-policy-guidance.js';
+import {policyGuidance,policyGuidanceReviewedAt} from '../src/data/trade90-policy-guidance.js';
 import {allTrade90Pairs} from '../src/lib/trade90-v3.js';
 import {DIVERGENCE_WORKFLOW_VERSION,buildPairDivergenceWorkflow} from '../src/lib/trade90-divergence-workflow.js';
 import {AUTO_POLICY_VERSION,runAutomaticPolicyReview} from '../src/lib/trade90-auto-policy-review.js';
@@ -12,7 +12,7 @@ const snapshot=read('src/data/trade90-policy-snapshot.json');
 const assessments=read('src/data/trade90-policy-assessments.json');
 const rateMonitor=read('public/data/official-policy-automation.json');
 const sourceMonitor=read('public/data/official-source-monitor.json');
-const guidance=Object.fromEntries(Object.entries(policyGuidance).map(([c,g])=>[c,{...g,assessment:assessments[c],latestDecisionDate:snapshot.banks.find(b=>b.code===c)?.decisionDate}]));
+const guidance=Object.fromEntries(Object.entries(policyGuidance).map(([c,g])=>[c,{...g,summaryReviewedAt:policyGuidanceReviewedAt,assessment:assessments[c],latestDecisionDate:snapshot.banks.find(b=>b.code===c)?.decisionDate}]));
 const now=Date.now(),generatedAt=new Date(now).toISOString();
 const banks=Object.fromEntries(Object.keys(macro.countries).map(c=>[c,bankOutlook(c,macro,guidance,now,extra)]));
 const DAY=86400000;

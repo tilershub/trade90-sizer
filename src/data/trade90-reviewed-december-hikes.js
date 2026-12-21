@@ -15,3 +15,14 @@ export function unappliedDecemberHike(bank) {
  const decision = reviewedDecemberHikes[bank.code];
  return decision && bank.decisionDate < decision.decisionDate && bank.rate === decision.previousRate ? decision : null;
 }
+
+// Only the published snapshot supplies an in-force rate. Announcements may
+// be visible for several days between the decision and the effective date.
+export function outstandingAnnouncement(bank, coverage = [], failures = []) {
+ if (failures.some(row=>row.code===bank.code && row.state.startsWith("conflicting"))) return null;
+ const checked = coverage.find(row => row.code === bank.code);
+ if (checked?.state === "Verified announcement awaiting effective date" &&
+     checked.decisionDate > bank.decisionDate && checked.previousRate === bank.rate)
+   return checked;
+ return unappliedDecemberHike(bank);
+}

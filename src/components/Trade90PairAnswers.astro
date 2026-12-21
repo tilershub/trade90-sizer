@@ -2,9 +2,13 @@
 /** Source-grounded answer snippets shared by all 28 pair pages. */
 import {displayRate,displayBenchmark} from "../lib/trade90-rate-display.js";
 import {getNextPolicyDecisions} from "../data/trade90-decision-calendar.js";
-const { pair, snapshotDate, latestMove } = Astro.props;
+const { pair, snapshotDate, latestMove, announcements=[] } = Astro.props;
 const day=s=>new Date(s+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
-const rateAnswer=bank=>`The ${bank.name} (${bank.short}) ${displayBenchmark(bank).toLowerCase()} is ${displayRate(bank)}, effective ${day(bank.effectiveDate)}. The latest verified decision was "${bank.decision}" on ${day(bank.decisionDate)}.`;
+const rateAnswer=bank=>{
+ const announced=announcements.find(item=>item.code===bank.code);
+ const snapshot=`The published ${bank.name} (${bank.short}) ${displayBenchmark(bank).toLowerCase()} is ${displayRate(bank)}, effective ${day(bank.effectiveDate)}.`;
+ return snapshot+(announced?` On ${day(announced.decisionDate)} the bank announced ${displayRate({...bank,rate:announced.rate,range:announced.range})}, effective ${day(announced.effectiveDate)}.`:` The decision in this snapshot was "${bank.decision}" on ${day(bank.decisionDate)}.`);
+};
 const upcoming=getNextPolicyDecisions(pair).filter(e=>e.date);
 const nextAnswer=upcoming.length?upcoming.map(e=>`${e.bank}: ${day(e.date)} (${e.title})`).join("; ")+". Official schedules can change, so confirm on each bank's published calendar.":"No upcoming decision is confirmed in the TRADE90 calendar. Check each bank's official calendar.";
 const baseHigher = pair.signedBp > 0;
