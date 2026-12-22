@@ -1,6 +1,8 @@
 ---
 import {evidenceLabel} from '../lib/trade90-research-presentation.js';
 import Layout from "../layouts/Trade90V2Layout.astro";
+import {lessons} from "../data/v2-lessons.js";
+const recentGuides=lessons.filter(l=>l.published).sort((a,b)=>b.published.localeCompare(a.published)||a.slug.localeCompare(b.slug)).slice(0,6);
 import PairFinder from "../components/Trade90PairFinder.svelte";
 import YieldShowcase from "../components/Trade90YieldHomeShowcase.astro";
 import {allTrade90Pairs,majors,pairUrl} from "../lib/trade90-v3.js";
@@ -60,6 +62,7 @@ const outlookCounts={widening:currentOutlooks.filter(item=>item.outlook.state===
    <a href="/daily/"><strong>Daily forex fundamental analysis</strong><span>Compare source-dated economic evidence, policy changes and upcoming events.</span></a>
   </div>
  </section>
+ {recentGuides.length>0 && <section class="block" aria-labelledby="recent-guides-heading"><div class="section-head"><div><div class="eyebrow">FOREX EDUCATION</div><h2 id="recent-guides-heading">Latest educational articles</h2><p>Source-linked guides for interpreting macroeconomic releases.</p></div><a href="/learn/">All learning guides →</a></div><div class="guides">{recentGuides.map(lesson=><a href={"/learn/"+lesson.slug+"/"}><strong>{lesson.title}</strong><span>{lesson.description}</span><small>Published <time datetime={lesson.published}>{lesson.published}</time></small></a>)}</div></section>}
  <section class="block" aria-labelledby="guides-heading">
   <div class="section-head"><div><h2 id="guides-heading">Understand the rates behind your currency pair</h2><p>Start with the calculation, then check the economic evidence and its limits.</p></div></div>
   <div class="guides">

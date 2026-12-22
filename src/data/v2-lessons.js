@@ -1208,8 +1208,10 @@ export const lessons = [
       "real-interest-rates-forex",
       "how-interest-rates-affect-forex",
       "expected-rate-gaps",
-      "nfp-nonfarm-payrolls-forex"
-    ]
+      "nfp-nonfarm-payrolls-forex",
+      "gdp-economic-growth-forex"
+    ],
+    "published": "2026-12-20"
   },
   {
     "slug": "nfp-nonfarm-payrolls-forex",
@@ -1298,6 +1300,98 @@ export const lessons = [
       "cpi-inflation-forex",
       "forex-fundamental-analysis",
       "how-interest-rates-affect-forex",
+      "expected-rate-gaps",
+      "gdp-economic-growth-forex"
+    ],
+    "published": "2026-12-21"
+  },
+  {
+    "slug": "gdp-economic-growth-forex",
+    "title": "What Is GDP in Forex? How Economic Growth Affects Currency Strength",
+    "description": "Learn how real GDP growth affects forex, convert annualized and quarterly rates, calculate growth surprises and interpret revisions in currency research.",
+    "answer": "Gross domestic product (GDP) measures economic production within a country over a period. Forex traders follow real GDP growth because unexpected changes in activity can affect central bank expectations and relative currency demand. Stronger growth may support a currency if it raises expected interest rates relative to another economy, but the reaction is conditional.",
+    "published": "2026-12-22",
+    "updated": "2026-12-22",
+    "sections": [
+      {
+        "heading": "What does GDP measure?",
+        "paragraphs": [
+          "GDP measures the value of final goods and services produced within an economy during a period. Nominal GDP values production at current prices; real GDP adjusts for price changes so that growth better reflects changes in output. The two can diverge when inflation is high.",
+          "The expenditure approach groups GDP into household consumption, investment, government consumption and investment, and exports less imports. Imports are subtracted to avoid counting foreign production already included in domestic expenditure; a fall in imports is not automatically evidence of economic strength.",
+          "The headline growth rate is only a starting point. Consumption, business investment, inventory changes and net exports can tell different stories about underlying demand. Read the statistical agency's release and its contribution tables rather than treating every positive headline as equally strong."
+        ]
+      },
+      {
+        "heading": "How do quarterly, annualized and year-on-year GDP rates differ?",
+        "paragraphs": [
+          "Quarter-on-quarter growth compares output with the previous quarter. Year-on-year growth compares the same quarter in consecutive years. The US Bureau of Economic Analysis commonly presents quarterly real GDP growth at an annualized rate: the quarterly pace compounded over four quarters. Annualized growth is not a prediction of the next year and is not the same as year-on-year growth.",
+          "Hypothetical real GDP index: previous quarter 100.0, current quarter 100.5. Quarterly growth is (100.5 ÷ 100.0 − 1) × 100 = 0.5%. Its annualized equivalent is [(1.005)^4 − 1] × 100 ≈ 2.02%. Conversely, a 2.0% annualized rate corresponds to [(1.02)^(1/4) − 1] × 100 ≈ 0.50% quarterly growth.",
+          "If the index was 98.0 in the same quarter one year earlier, year-on-year growth is (100.5 ÷ 98.0 − 1) × 100 ≈ 2.55%. All three rates describe different comparison windows using hypothetical figures. Compare like-for-like conventions when using US and euro-area releases."
+        ]
+      },
+      {
+        "heading": "How do you calculate a GDP surprise?",
+        "paragraphs": [
+          "A GDP surprise is the reported growth rate minus the pre-release consensus for the same series, period and annualization convention. Consensus is a separately sourced expectation, not an official historical statistic. Record its source and timestamp before the release.",
+          "Hypothetical US quarterly growth at an annualized rate: prior 3.0%, consensus 1.8%, actual 2.4%. Growth slowed by 0.6 percentage point relative to the prior reported pace but exceeded consensus by 0.6 percentage point. This is a positive surprise in a slowing economy. It is not a 60-basis-point policy rate change.",
+          "A comparison across countries must use consistent measurement conventions. The apparent difference between a US annualized reading and a euro-area nonannualized quarterly reading can otherwise be mostly a mathematical artifact."
+        ]
+      },
+      {
+        "heading": "How does GDP affect forex?",
+        "paragraphs": [
+          "An upside growth surprise can lead investors to reassess the expected path of monetary policy. If stronger US demand makes future Fed easing appear less likely while the ECB outlook is unchanged, relative US yields may rise and the dollar may strengthen. EUR/USD measures dollars per euro, so that relative dollar move would imply a lower pair price, all else equal.",
+          "But a strong GDP release does not necessarily generate tighter policy expectations. Stronger productivity or temporary inventory accumulation can have different inflation implications from persistent demand pressure. A foreign central bank's outlook may change simultaneously. Risk sentiment, valuation, capital flows and positioning can also overwhelm the growth signal.",
+          "A higher nominal growth rate alone may reflect inflation rather than output. Compare real growth, inflation and labour-market evidence together. A strong report that was already anticipated may have little new information for exchange rates."
+        ]
+      },
+      {
+        "heading": "Why do GDP revisions matter?",
+        "paragraphs": [
+          "The BEA releases advance, second and third quarterly estimates as more source data become available. Annual and comprehensive updates can revise older observations too. An early estimate is not a final measurement.",
+          "Suppose an initial estimate of 2.4% annualized growth is revised to 2.0%. The revision is −0.4 percentage point, not evidence that output fell by 0.4% between release dates. It describes an updated estimate for the same reference quarter. Historical FX research should preserve the release vintage actually available at the time."
+        ]
+      },
+      {
+        "heading": "A repeatable GDP research checklist",
+        "paragraphs": [
+          "Identify the reference quarter, release vintage, real or nominal measure, growth convention and seasonal adjustment. Record the consensus and its timestamp independently. Calculate a comparable surprise, then examine expenditure contributions and revisions.",
+          "Compare inflation, employment and policy conditions for both currencies. Observe dated yield changes when available and separate the observed facts from the conditional policy interpretation. Use Trade90’s pair research pages and yield curve tool to organize evidence; they are not a verified live GDP consensus feed.",
+          "End with what changed, what remains uncertain and which next release might alter the interpretation. GDP is backward-looking, subject to measurement revisions and not a standalone trading signal. Economic announcements can cause volatility, wider spreads and execution slippage."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "US Bureau of Economic Analysis: Gross Domestic Product",
+        "url": "https://www.bea.gov/data/gdp/gross-domestic-product"
+      },
+      {
+        "name": "BEA: Why quarterly percent changes are published at annual rates",
+        "url": "https://www.bea.gov/help/faq/122"
+      },
+      {
+        "name": "BEA: GDP release additional information and revisions",
+        "url": "https://www.bea.gov/news/gdp-release-additional-information"
+      },
+      {
+        "name": "OECD: Real gross domestic product",
+        "url": "https://www.oecd.org/en/data/indicators/real-gross-domestic-product-gdp.html"
+      },
+      {
+        "name": "Federal Reserve: Monetary policy",
+        "url": "https://www.federalreserve.gov/monetarypolicy.htm"
+      }
+    ],
+    "relatedPairs": [
+      "eur-usd",
+      "gbp-usd",
+      "usd-jpy"
+    ],
+    "related": [
+      "cpi-inflation-forex",
+      "nfp-nonfarm-payrolls-forex",
+      "forex-fundamental-analysis",
       "expected-rate-gaps"
     ]
   }

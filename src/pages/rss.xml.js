@@ -17,7 +17,7 @@ export function feedItems() {
     items.push({ title: d.short + " decision, " + longDate(d.decisionDate) + ": rate " + ({ held: "held at ", raised: "raised to ", cut: "cut to ", adjusted: "set at " })[verb] + rate, link: ORIGIN + "/decisions/" + d.id + "/", date: new Date(d.decisionDate + "T12:00:00Z"),
       description: "The " + d.bank + " decision of " + longDate(d.decisionDate) + ": " + d.decision + ", benchmark " + rate + ". Includes the effect on " + d.code + " policy-rate gaps and the next scheduled decision.", category: "Rate decision" });
   }
-  for (const l of lessons) items.push({ title: l.title, link: ORIGIN + "/learn/" + l.slug + "/", date: new Date(l.updated + "T12:00:00Z"), description: l.answer || l.description, category: "Guide" });
+  for (const l of lessons) items.push({ title: l.title, link: ORIGIN + "/learn/" + l.slug + "/", date: new Date((l.published || l.updated) + "T00:00:00Z"), description: l.answer || l.description, category: "Guide" });
   return items.filter(i => Number.isFinite(i.date.getTime())).sort((a, b) => b.date - a.date || a.link.localeCompare(b.link)).slice(0, 60);
 }
 export function GET() {

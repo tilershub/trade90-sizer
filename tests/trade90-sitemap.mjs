@@ -9,8 +9,10 @@ assert.ok(existsSync(new URL("sitemap.xml",root)), "Public /sitemap.xml must be 
 const sitemap = read("sitemap.xml");
 assert.match(sitemap, /^<\?xml version="1\.0" encoding="UTF-8"\?>\n<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
 assert.match(sitemap, /<\/urlset>\s*$/);
-assert.doesNotMatch(sitemap, /<lastmod>/, "Never fabricate last modified dates just because the site was built");
+
 const records = [...sitemap.matchAll(/<url(?:\s[^>]*)?>[\s\S]*?<\/url>/g)].map(m=>m[0]);
+const dates=new Map(lessons.map(l=>["https://tradeninety.com/learn/"+l.slug+"/",l.updated]));
+for(const record of records){const loc=record.match(/<loc>\s*([^<]+)\s*<\/loc>/)?.[1];const lastmod=record.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];if(dates.has(loc)){assert.ok(lastmod,"Missing editorial lastmod: "+loc);assert.equal(lastmod.slice(0,10),dates.get(loc),"Incorrect editorial lastmod: "+loc);}else{assert.equal(lastmod,undefined,"No unsourced modification date: "+loc);}}
 const locs = records.map(xml=>{
  const match = xml.match(/<loc>\s*([^<]+)\s*<\/loc>/);
  assert.ok(match,"Sitemap url record missing loc");
