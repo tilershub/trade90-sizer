@@ -18,6 +18,21 @@
       "recordedAt": "2026-12-21T13:34:43.161Z"
     },
     {
+      "id": "ecb-2026-12-17",
+      "code": "EUR",
+      "short": "ECB",
+      "bank": "European Central Bank",
+      "benchmark": "Deposit facility rate",
+      "decision": "Hike +25 bp",
+      "decisionDate": "2026-12-17",
+      "effectiveDate": "2026-12-23",
+      "ratePct": 2.75,
+      "previousRatePct": 2.5,
+      "changeBp": 25,
+      "source": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+      "recordedAt": "2026-12-23T12:43:08.532Z"
+    },
+    {
       "id": "boe-2026-12-17",
       "code": "GBP",
       "short": "BoE",

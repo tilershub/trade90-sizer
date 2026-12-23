@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T22:29:48.468Z",
+  "generatedAt": "2026-12-23T12:43:08.475Z",
   "purpose": "Independent research validation only; not used by policy divergence engine",
   "horizonDays": 90,
   "minimumIndependentOutcomes": 30,
   "status": "insufficient_verified_policy_outcomes",
   "completedBacktestOutcomes": 0,
   "comparablePairCountWithCompleteRateHistory": 0,
-  "recordedPolicyDecisionEvents": 14,
+  "recordedPolicyDecisionEvents": 15,
   "hitRate": null,
   "confidence": null,
   "improvementVsMacroBaseline": null,
@@ -28,11 +28,11 @@
       "outcomesWithAtLeast90DaysElapsed": 0
     },
     "EUR": {
-      "sourceStatus": "stale",
+      "sourceStatus": "current",
       "historyPoints": 400,
-      "earliestObservation": "2025-05-30",
-      "latestObservation": "2026-12-18",
-      "recordedPolicyDecisions": 1,
+      "earliestObservation": "2025-06-03",
+      "latestObservation": "2026-12-22",
+      "recordedPolicyDecisions": 2,
       "outcomesWithAtLeast90DaysElapsed": 1
     },
     "GBP": {
@@ -45,11 +45,11 @@
     },
     "JPY": {
       "sourceStatus": "current",
-      "historyPoints": 55,
+      "historyPoints": 56,
       "earliestObservation": "2026-10-01",
-      "latestObservation": "2026-12-21",
+      "latestObservation": "2026-12-22",
       "recordedPolicyDecisions": 2,
-      "outcomesWithAtLeast90DaysElapsed": 0
+      "outcomesWithAtLeast90DaysElapsed": 1
     },
     "AUD": {
       "sourceStatus": "current",
@@ -81,7 +81,7 @@
       "earliestObservation": "2025-01-01",
       "latestObservation": "2025-07-01",
       "recordedPolicyDecisions": 1,
-      "outcomesWithAtLeast90DaysElapsed": 0
+      "outcomesWithAtLeast90DaysElapsed": 1
     }
   }
 }
