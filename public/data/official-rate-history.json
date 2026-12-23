@@ -154,5 +154,16 @@
     "effectiveDateSource": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/mpr261218a.pdf#page=2",
     "publishedBy": "trade90-autonomous-verified-policy-publisher",
     "recordedAt": "2026-12-21T02:17:20.819Z"
+  },
+  {
+    "code": "EUR",
+    "previousRatePct": 2.5,
+    "ratePct": 2.75,
+    "benchmark": "Deposit facility rate",
+    "decisionDate": "2026-12-17",
+    "effectiveDate": "2026-12-23",
+    "officialSource": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+    "publishedBy": "trade90-autonomous-verified-policy-publisher",
+    "recordedAt": "2026-12-23T03:26:53.255Z"
   }
 ]

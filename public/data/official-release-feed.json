@@ -1,9 +1,16 @@
 {
   "schemaVersion": 1,
   "kind": "official_discovered_publications",
-  "lastCompiledAt": "2026-12-22T23:16:59.131Z",
-  "lastSourceScanAt": "2026-12-22T23:16:59.131Z",
+  "lastCompiledAt": "2026-12-23T03:26:53.030Z",
+  "lastSourceScanAt": "2026-12-23T03:26:53.030Z",
   "items": [
+    {
+      "code": "JPY",
+      "bank": "BoJ",
+      "title": "Minutes of the Monetary Policy Meeting on October 29 and 30, 2026[PDF&nbsp;343KB]",
+      "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2026/g261030.pdf",
+      "firstSeenAt": "2026-12-23T03:26:53.030Z"
+    },
     {
       "code": "JPY",
       "bank": "BoJ",
@@ -1115,13 +1122,6 @@
       "bank": "Fed",
       "title": "Federal Reserve issues FOMC statement",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617a.htm",
-      "firstSeenAt": "2026-10-17T12:41:15.375Z"
-    },
-    {
-      "code": "USD",
-      "bank": "Fed",
-      "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the June 16-17 FOMC meeting",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617b.htm",
       "firstSeenAt": "2026-10-17T12:41:15.375Z"
     }
   ],
