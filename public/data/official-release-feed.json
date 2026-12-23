@@ -1,9 +1,16 @@
 {
   "schemaVersion": 1,
   "kind": "official_discovered_publications",
-  "lastCompiledAt": "2026-12-23T17:58:09.805Z",
-  "lastSourceScanAt": "2026-12-23T17:58:09.805Z",
+  "lastCompiledAt": "2026-12-23T22:15:12.167Z",
+  "lastSourceScanAt": "2026-12-23T22:15:12.167Z",
   "items": [
+    {
+      "code": "CAD",
+      "bank": "BoC",
+      "title": "Summary of Governing Council deliberations: Fixed announcement date of December&nbsp;9, 2026",
+      "url": "https://www.bankofcanada.ca/2026/12/summary-of-governing-council-deliberations-fixed-announcement-date-of-december-9-2026/",
+      "firstSeenAt": "2026-12-23T22:15:12.167Z"
+    },
     {
       "code": "JPY",
       "bank": "BoJ",
@@ -1115,13 +1122,6 @@
       "bank": "Fed",
       "title": "Minutes of the Federal Open Market Committee, June 16-17, 2026",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260708a.htm",
-      "firstSeenAt": "2026-10-17T12:41:15.375Z"
-    },
-    {
-      "code": "USD",
-      "bank": "Fed",
-      "title": "Federal Reserve issues FOMC statement",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617a.htm",
       "firstSeenAt": "2026-10-17T12:41:15.375Z"
     }
   ],
