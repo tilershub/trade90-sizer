@@ -1,25 +1,25 @@
 {
   "schemaVersion": 2,
-  "asOf": "2026-12-23",
-  "generatedAt": "2026-12-24T12:49:19.790Z",
+  "asOf": "2026-12-24",
+  "generatedAt": "2026-12-24T22:12:46.098Z",
   "coverage": {
     "total": 8,
-    "current": 5,
-    "stale": 2,
+    "current": 6,
+    "stale": 1,
     "unavailable": 1
   },
   "notes": "2Y and 10Y sovereign yields. Instrument definitions and publication frequencies differ; pair spreads are context only. Never use this file as policy-rate forecasts.",
   "currencies": {
     "USD": {
       "verified": true,
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-24",
       "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "kind": "sovereign_par_yield",
       "frequency": "daily",
       "provider": "US Treasury par yield",
       "yields": {
-        "2Y": 4.86,
-        "10Y": 5.03
+        "2Y": 4.85,
+        "10Y": 5.04
       },
       "history": [
         {
@@ -1246,26 +1246,26 @@
           "date": "2026-12-23",
           "2Y": 4.86,
           "10Y": 5.03
+        },
+        {
+          "date": "2026-12-24",
+          "2Y": 4.85,
+          "10Y": 5.04
         }
       ]
     },
     "EUR": {
-      "verified": false,
-      "asOf": "2026-12-22",
+      "verified": true,
+      "asOf": "2026-12-23",
       "source": "https://data.ecb.europa.eu/data/datasets/YC",
       "kind": "fitted_sovereign_spot",
       "frequency": "daily",
       "provider": "ECB euro-area AAA government spot curve",
       "yields": {
-        "2Y": 3.0002736791,
-        "10Y": 3.2798342713
+        "2Y": 3.026664969,
+        "10Y": 3.2953301081
       },
       "history": [
-        {
-          "date": "2025-06-03",
-          "2Y": 1.7609713344,
-          "10Y": 2.5938344853
-        },
         {
           "date": "2025-06-04",
           "2Y": 1.7934058136,
@@ -3260,6 +3260,11 @@
           "date": "2026-12-22",
           "2Y": 3.0002736791,
           "10Y": 3.2798342713
+        },
+        {
+          "date": "2026-12-23",
+          "2Y": 3.026664969,
+          "10Y": 3.2953301081
         }
       ]
     },
@@ -5867,21 +5872,16 @@
     },
     "CAD": {
       "verified": true,
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-23",
       "source": "https://www.bankofcanada.ca/rates/interest-rates/canadian-bonds/",
       "kind": "sovereign_benchmark_yield",
       "frequency": "daily",
       "provider": "Bank of Canada selected government bond benchmark yields",
       "yields": {
-        "2Y": 3.28,
+        "2Y": 3.27,
         "10Y": 3.73
       },
       "history": [
-        {
-          "date": "2025-05-15",
-          "2Y": 2.53,
-          "10Y": 3.16
-        },
         {
           "date": "2025-05-16",
           "2Y": 2.53,
@@ -7876,6 +7876,11 @@
           "date": "2026-12-22",
           "2Y": 3.28,
           "10Y": 3.73
+        },
+        {
+          "date": "2026-12-23",
+          "2Y": 3.27,
+          "10Y": 3.73
         }
       ]
     },
@@ -7935,22 +7940,22 @@
       "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "kind": "sovereign_par_yield",
       "frequency": "daily",
-      "latestObservation": "2026-12-23",
-      "historyPoints": 245,
-      "checkedAt": "2026-12-24T12:49:19.790Z",
+      "latestObservation": "2026-12-24",
+      "historyPoints": 246,
+      "checkedAt": "2026-12-24T22:12:46.098Z",
       "error": null,
-      "observationAgeDays": 1
+      "observationAgeDays": 0
     },
     "EUR": {
-      "status": "stale_or_source_failed",
+      "status": "current",
       "source": "https://data.ecb.europa.eu/data/datasets/YC",
       "kind": "fitted_sovereign_spot",
       "frequency": "daily",
-      "latestObservation": "2026-12-22",
+      "latestObservation": "2026-12-23",
       "historyPoints": 400,
-      "checkedAt": "2026-12-24T12:49:19.790Z",
-      "error": "The operation was aborted due to timeout",
-      "observationAgeDays": 2
+      "checkedAt": "2026-12-24T22:12:46.098Z",
+      "error": null,
+      "observationAgeDays": 1
     },
     "GBP": {
       "status": "current",
@@ -7959,7 +7964,7 @@
       "frequency": "daily",
       "latestObservation": "2026-12-17",
       "historyPoints": 55,
-      "checkedAt": "2026-12-24T12:49:19.790Z",
+      "checkedAt": "2026-12-24T22:12:46.098Z",
       "error": null,
       "observationAgeDays": 7
     },
@@ -7970,7 +7975,7 @@
       "frequency": "daily",
       "latestObservation": "2026-12-23",
       "historyPoints": 57,
-      "checkedAt": "2026-12-24T12:49:19.790Z",
+      "checkedAt": "2026-12-24T22:12:46.098Z",
       "error": null,
       "observationAgeDays": 1
     },
@@ -7981,7 +7986,7 @@
       "frequency": "weekly_publication",
       "latestObservation": "2026-12-16",
       "historyPoints": 400,
-      "checkedAt": "2026-12-24T12:49:19.790Z",
+      "checkedAt": "2026-12-24T22:12:46.098Z",
       "error": null,
       "observationAgeDays": 8
     },
@@ -7992,7 +7997,7 @@
       "frequency": "daily",
       "latestObservation": null,
       "historyPoints": 0,
-      "checkedAt": "2026-12-24T12:49:19.790Z",
+      "checkedAt": "2026-12-24T22:12:46.098Z",
       "error": "RBNZ B2 spreadsheet: HTTP Error 403: Forbidden; HTML: HTTP 403 at www.rbnz.govt.nz",
       "observationAgeDays": null
     },
@@ -8001,11 +8006,11 @@
       "source": "https://www.bankofcanada.ca/rates/interest-rates/canadian-bonds/",
       "kind": "sovereign_benchmark_yield",
       "frequency": "daily",
-      "latestObservation": "2026-12-22",
+      "latestObservation": "2026-12-23",
       "historyPoints": 400,
-      "checkedAt": "2026-12-24T12:49:19.790Z",
+      "checkedAt": "2026-12-24T22:12:46.098Z",
       "error": null,
-      "observationAgeDays": 2
+      "observationAgeDays": 1
     },
     "CHF": {
       "status": "stale_or_source_failed",
@@ -8014,7 +8019,7 @@
       "frequency": "monthly",
       "latestObservation": "2025-07-01",
       "historyPoints": 7,
-      "checkedAt": "2026-12-24T12:49:19.790Z",
+      "checkedAt": "2026-12-24T22:12:46.098Z",
       "error": null,
       "observationAgeDays": 541
     }
