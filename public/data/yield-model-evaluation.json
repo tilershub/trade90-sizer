@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T22:13:05.704Z",
+  "generatedAt": "2026-12-25T12:39:43.854Z",
   "purpose": "Independent research validation only; not used by policy divergence engine",
   "horizonDays": 90,
   "minimumIndependentOutcomes": 30,
@@ -36,7 +36,7 @@
       "outcomesWithAtLeast90DaysElapsed": 1
     },
     "GBP": {
-      "sourceStatus": "current",
+      "sourceStatus": "stale",
       "historyPoints": 55,
       "earliestObservation": "2026-10-01",
       "latestObservation": "2026-12-17",
@@ -45,9 +45,9 @@
     },
     "JPY": {
       "sourceStatus": "current",
-      "historyPoints": 57,
+      "historyPoints": 58,
       "earliestObservation": "2026-10-01",
-      "latestObservation": "2026-12-23",
+      "latestObservation": "2026-12-24",
       "recordedPolicyDecisions": 2,
       "outcomesWithAtLeast90DaysElapsed": 1
     },

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "asOf": "2026-12-24",
-  "generatedAt": "2026-12-24T22:12:46.098Z",
+  "generatedAt": "2026-12-25T12:39:34.219Z",
   "coverage": {
     "total": 8,
     "current": 6,
@@ -3559,13 +3559,13 @@
     },
     "JPY": {
       "verified": true,
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-24",
       "source": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/index.htm",
       "kind": "sovereign_constant_maturity",
       "frequency": "daily",
       "provider": "Japan Ministry of Finance constant-maturity JGB yield",
       "yields": {
-        "2Y": 1.883,
+        "2Y": 1.892,
         "10Y": 2.774
       },
       "history": [
@@ -3852,6 +3852,11 @@
         {
           "date": "2026-12-23",
           "2Y": 1.883,
+          "10Y": 2.774
+        },
+        {
+          "date": "2026-12-24",
+          "2Y": 1.892,
           "10Y": 2.774
         }
       ]
@@ -7942,9 +7947,9 @@
       "frequency": "daily",
       "latestObservation": "2026-12-24",
       "historyPoints": 246,
-      "checkedAt": "2026-12-24T22:12:46.098Z",
+      "checkedAt": "2026-12-25T12:39:34.219Z",
       "error": null,
-      "observationAgeDays": 0
+      "observationAgeDays": 1
     },
     "EUR": {
       "status": "current",
@@ -7953,9 +7958,9 @@
       "frequency": "daily",
       "latestObservation": "2026-12-23",
       "historyPoints": 400,
-      "checkedAt": "2026-12-24T22:12:46.098Z",
+      "checkedAt": "2026-12-25T12:39:34.219Z",
       "error": null,
-      "observationAgeDays": 1
+      "observationAgeDays": 2
     },
     "GBP": {
       "status": "current",
@@ -7964,18 +7969,18 @@
       "frequency": "daily",
       "latestObservation": "2026-12-17",
       "historyPoints": 55,
-      "checkedAt": "2026-12-24T22:12:46.098Z",
+      "checkedAt": "2026-12-25T12:39:34.219Z",
       "error": null,
-      "observationAgeDays": 7
+      "observationAgeDays": 8
     },
     "JPY": {
       "status": "current",
       "source": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/index.htm",
       "kind": "sovereign_constant_maturity",
       "frequency": "daily",
-      "latestObservation": "2026-12-23",
-      "historyPoints": 57,
-      "checkedAt": "2026-12-24T22:12:46.098Z",
+      "latestObservation": "2026-12-24",
+      "historyPoints": 58,
+      "checkedAt": "2026-12-25T12:39:34.219Z",
       "error": null,
       "observationAgeDays": 1
     },
@@ -7986,9 +7991,9 @@
       "frequency": "weekly_publication",
       "latestObservation": "2026-12-16",
       "historyPoints": 400,
-      "checkedAt": "2026-12-24T22:12:46.098Z",
+      "checkedAt": "2026-12-25T12:39:34.219Z",
       "error": null,
-      "observationAgeDays": 8
+      "observationAgeDays": 9
     },
     "NZD": {
       "status": "unavailable",
@@ -7997,7 +8002,7 @@
       "frequency": "daily",
       "latestObservation": null,
       "historyPoints": 0,
-      "checkedAt": "2026-12-24T22:12:46.098Z",
+      "checkedAt": "2026-12-25T12:39:34.219Z",
       "error": "RBNZ B2 spreadsheet: HTTP Error 403: Forbidden; HTML: HTTP 403 at www.rbnz.govt.nz",
       "observationAgeDays": null
     },
@@ -8008,9 +8013,9 @@
       "frequency": "daily",
       "latestObservation": "2026-12-23",
       "historyPoints": 400,
-      "checkedAt": "2026-12-24T22:12:46.098Z",
+      "checkedAt": "2026-12-25T12:39:34.219Z",
       "error": null,
-      "observationAgeDays": 1
+      "observationAgeDays": 2
     },
     "CHF": {
       "status": "stale_or_source_failed",
@@ -8019,9 +8024,9 @@
       "frequency": "monthly",
       "latestObservation": "2025-07-01",
       "historyPoints": 7,
-      "checkedAt": "2026-12-24T22:12:46.098Z",
+      "checkedAt": "2026-12-25T12:39:34.219Z",
       "error": null,
-      "observationAgeDays": 541
+      "observationAgeDays": 542
     }
   },
   "comparisonBenchmarks": {
