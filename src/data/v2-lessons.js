@@ -1127,7 +1127,7 @@ export const lessons = [
     "title": "What Is CPI in Forex? How Inflation Surprises Move Currencies",
     "description": "Learn how CPI inflation affects forex, calculate an inflation surprise, compare headline and core CPI with PCE, and research both currencies before drawing conclusions.",
     "answer": "CPI measures changes in consumer prices. In forex, an inflation release matters most when it changes expectations for the relative paths of two central banks. A higher-than-expected CPI reading can support a currency if it raises expected interest rates relative to the other currency, but the reaction is not guaranteed.",
-    "updated": "2026-12-20",
+    "updated": "2026-12-25",
     "sections": [
       {
         "heading": "What does CPI measure?",
@@ -1209,7 +1209,8 @@ export const lessons = [
       "how-interest-rates-affect-forex",
       "expected-rate-gaps",
       "nfp-nonfarm-payrolls-forex",
-      "gdp-economic-growth-forex"
+      "gdp-economic-growth-forex",
+      "inflation-base-effects-forex"
     ],
     "published": "2026-12-20"
   },
@@ -1392,6 +1393,85 @@ export const lessons = [
       "cpi-inflation-forex",
       "nfp-nonfarm-payrolls-forex",
       "forex-fundamental-analysis",
+      "expected-rate-gaps"
+    ]
+  },
+  {
+    "slug": "inflation-base-effects-forex",
+    "title": "Inflation Base Effects Explained: Why Inflation Can Fall While Prices Rise",
+    "description": "Understand inflation base effects, calculate annual and monthly CPI changes, and distinguish statistical comparisons from monetary policy surprises in forex.",
+    "answer": "Inflation base effects occur when a change in the earlier comparison period influences the annual inflation rate. Annual inflation can fall even as prices rise this month if the price increase a year earlier was larger. Forex research should separate this arithmetic from new price pressures and changes in relative central bank expectations.",
+    "published": "2026-12-25",
+    "updated": "2026-12-25",
+    "sections": [
+      {
+        "heading": "What is an inflation base effect?",
+        "paragraphs": [
+          "Annual inflation compares a price index with its level twelve months earlier. Each new month changes both the current observation and the comparison observation. An unusually large price increase a year ago can lower the new annual rate as that increase drops out of the twelve-month window, even when current prices continue rising.",
+          "The ECB discusses base effects relative to the normal seasonal pattern of price changes in the comparison month. The simple arithmetic below illustrates the rolling comparison; it is not an official estimate of the contribution of unusual base effects relative to a seasonal benchmark. Annual inflation remains a valid measure of twelve-month price changes."
+        ]
+      },
+      {
+        "heading": "How can inflation fall while prices rise?",
+        "paragraphs": [
+          "Use four hypothetical observations from the same price index: previous month one year ago = 100; current month one year ago = 102; previous month this year = 105; current month this year = 105.2. These are illustrative numbers, not observed CPI data.",
+          "Previous annual inflation = (105 ÷ 100 − 1) × 100 = 5.00%. Current annual inflation = (105.2 ÷ 102 − 1) × 100 = 3.14% rounded. Current monthly inflation = (105.2 ÷ 105 − 1) × 100 = 0.19% rounded. The annual rate falls by about 1.86 percentage points even though the price index rises.",
+          "This is disinflation, not deflation: the annual rate of price increase slows but remains positive. A household buying the same representative basket still faces a higher index level than last month and last year. Individual household expenses can differ from the index."
+        ]
+      },
+      {
+        "heading": "How do you separate the current month from the comparison month?",
+        "paragraphs": [
+          "Let A be annual inflation and M monthly inflation, both expressed as decimal rates calculated from the same index. The exact identity is (1 + A today) = (1 + A previous month) × (1 + M today) ÷ (1 + M twelve months ago). In the example, the earlier monthly increase was 2%, while the current increase is about 0.19%. The annual rate therefore falls.",
+          "For small rates, the change in annual inflation in percentage points is approximately the current monthly percentage change minus the monthly percentage change twelve months earlier. Use the exact identity when precision matters. Do not mix seasonally adjusted monthly rates with unadjusted annual rates in this calculation; use a consistent index series and check revisions.",
+          "A low comparison base can have the opposite effect. If the current monthly change is zero and the corresponding month last year recorded a price decline, annual inflation can rise without any new monthly increase. Neither outcome alone proves that underlying inflation pressure has changed."
+        ]
+      },
+      {
+        "heading": "Why do energy prices often create base effects?",
+        "paragraphs": [
+          "Energy prices can change sharply over short periods. A large increase in fuel or electricity prices can lift headline inflation, then cease contributing to the annual comparison twelve months later even if the price level remains elevated. The size of the aggregate effect depends on index weights and other components.",
+          "Compare headline inflation with underlying measures and recent monthly price changes. Core measures may help identify persistence but do not eliminate every temporary effect. A statistical base effect is not the same as a new supply shock, and neither is necessarily a reason for a central bank to change rates."
+        ]
+      },
+      {
+        "heading": "How should forex researchers interpret base effects?",
+        "paragraphs": [
+          "Suppose annual US CPI falls as expected because a prior energy increase drops out of the comparison, while recent underlying monthly inflation remains firm. That headline decline alone may provide little new information about the Fed policy outlook. If current inflation also slows more than expected, the policy interpretation could differ.",
+          "For EUR/USD, compare the US CPI evidence with euro-area HICP and the expected policy paths of both the Fed and ECB. For GBP/USD, use the corresponding UK evidence. A change in relative expected rates may influence currency demand, but risk sentiment, growth and positioning can offset it. Do not infer a price direction from base effects alone.",
+          "Trade90 pair pages display dated macro observations and policy benchmarks; they do not establish a live market consensus or isolate base effects automatically. Use the original statistical releases and a separately sourced timestamped consensus when evaluating surprises."
+        ]
+      },
+      {
+        "heading": "A repeatable inflation research checklist",
+        "paragraphs": [
+          "Record the index definition, observation month, seasonal adjustment and release vintage. Obtain the four index levels used above. Calculate both annual rates and the current and earlier monthly changes. Check component contributions and compare with normal seasonal patterns before attributing an unusual base effect.",
+          "Separate what was expected from what was reported. Review underlying inflation, wages and employment where available, then compare the other economy's policy outlook and dated yields. Record uncertainty and alternative explanations. The calculation is educational, not a trading signal; economic releases can cause volatility and execution slippage."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "ECB: Accounting for recent and prospective movements in HICP inflation — the role of base effects",
+        "url": "https://www.ecb.europa.eu/pub/pdf/other/mb200812_focus06.en.pdf"
+      },
+      {
+        "name": "US Bureau of Labor Statistics: CPI questions and answers",
+        "url": "https://www.bls.gov/cpi/questions-and-answers.htm"
+      },
+      {
+        "name": "US Bureau of Labor Statistics: CPI seasonal adjustment",
+        "url": "https://www.bls.gov/cpi/seasonal-adjustment/questions-and-answers.htm"
+      }
+    ],
+    "relatedPairs": [
+      "eur-usd",
+      "gbp-usd"
+    ],
+    "related": [
+      "cpi-inflation-forex",
+      "forex-fundamental-analysis",
+      "real-interest-rates-forex",
       "expected-rate-gaps"
     ]
   }
