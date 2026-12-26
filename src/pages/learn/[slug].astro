@@ -19,15 +19,18 @@ const breadcrumbs={"@context":"https://schema.org","@type":"BreadcrumbList","ite
  <article class="article">
   <header class="page-intro"><span class="eyebrow">Trade90 · Monetary policy explained</span><h1>{lesson.title}</h1><p>{lesson.description}</p></header>
   <p>By <a href="/about/#publisher" rel="author">Charitha Amarasinghe</a>, <a href="/about/#publisher">TRADE90</a>{lesson.published && <> · Published <time datetime={lesson.published}>{lesson.published}</time></>} · Updated <time datetime={lesson.updated}>{lesson.updated}</time> · <a href="/editorial-policy/">Editorial standards and corrections</a></p>
+  <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/learn/">Learn</a> / <span aria-current="page">{lesson.title}</span></nav>
   <p class="answer"><strong>Quick answer:</strong> {lesson.answer}</p>
   <p class="tool"><strong>Want to see current numbers?</strong> <a href="/">Open the 28-pair central bank rate comparison →</a></p>
-  {lesson.sections.map(section=><section><h2>{section.heading}</h2>{section.paragraphs.map(paragraph=><p>{paragraph}</p>)}</section>)}
+  <nav class="contents" aria-label="Article contents"><h2>In this guide</h2><ol>{lesson.sections.map((section,i)=><li><a href={"#section-"+(i+1)}>{section.heading}</a></li>)}</ol></nav>
+  {lesson.sections.map((section,i)=><section aria-labelledby={"section-"+(i+1)}><h2 id={"section-"+(i+1)}>{section.heading}</h2>{section.paragraphs.map(paragraph=><p>{paragraph}</p>)}</section>)}
   <aside class="sources"><h2>Further reading and primary sources</h2><ul>{lesson.sources.map(source=><li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.name} ↗</a></li>)}</ul><p>Links are provided for verification and education, not as endorsements of trading strategies.</p></aside>
   <nav aria-label="Apply this guide"><h2>Apply this research</h2><ul>{lesson.relatedPairs.map(slug=><li><a href={"/pairs/"+slug+"/"}>{slug.replace("-","/").toUpperCase()} policy rates and macro evidence</a></li>)}</ul><p><a href="/">Check current rate divergence across 28 pairs →</a> · <a href="/yield-curves/">Explore dated yield curves →</a></p></nav>
+  <aside class="tool"><h2>Put the research into practice</h2><p>Compare the two central banks, check the dates of their policy benchmarks and review the signed rate gap before interpreting currency strength.</p><p><a href="/rate-gaps/">Compare policy-rate gaps</a> · <a href="/central-banks/">Explore central banks</a> · <a href="/methodology/">Read the methodology</a></p></aside>
   <nav aria-label="Related guides"><h2>Continue reading</h2><ul>{related.map(item=><li><a href={"/learn/"+item.slug+"/"}>{item.title}</a></li>)}</ul></nav>
   <p>Published by TRADE90 as educational policy research, not personalised financial advice. Examples are hypothetical unless explicitly dated and sourced. See our <a href="/disclaimer/">risk disclaimer</a> and <a href="/editorial-policy/">source and correction standards</a>.</p>
   <p class="back"><a href="/learn/">← More Trade90 guides</a></p>
  </article>
 </main>
 </Trade90V2Layout>
-<style>.article{padding-bottom:35px}.article h2{font-size:1.32rem}.tool{padding:14px;background:#152739;border:1px solid #334155;border-radius:12px;margin:4px 0 24px;color:#e2e8f0}.sources{background:#111c30;border:1px solid #334155;border-radius:13px;padding:20px;margin-top:30px}.sources h2{margin-top:0}.sources p{font-size:.8rem}.back{padding-top:10px}</style>
+<style>.contents{border:1px solid #334155;border-radius:12px;padding:16px 20px;margin:24px 0}.contents h2{margin-top:0}.contents li{margin:6px 0}.article h2[id]{scroll-margin-top:100px}.article{padding-bottom:35px}.article h2{font-size:1.32rem}.tool{padding:14px;background:#152739;border:1px solid #334155;border-radius:12px;margin:4px 0 24px;color:#e2e8f0}.sources{background:#111c30;border:1px solid #334155;border-radius:13px;padding:20px;margin-top:30px}.sources h2{margin-top:0}.sources p{font-size:.8rem}.back{padding-top:10px}</style>
