@@ -17,7 +17,7 @@ const breadcrumbs={"@context":"https://schema.org","@type":"BreadcrumbList","ite
 <section class="explain">
 <h2>How does the position size calculator work?</h2>
 <p>First calculate the cash risk budget: <strong>USD account balance × risk percentage ÷ 100</strong>. TRADE90 then divides that budget by the modeled loss per standard lot at your chosen stop-loss distance, including any buffer and round-trip commission you entered. The suggested size is rounded <strong>down</strong> to the nearest 0.01 lot.</p>
-<h3>Forex example: EUR/USD</h3>
+<h3>Forex position size calculator formula</h3><p><strong>Standard lots = cash risk budget ÷ (stop distance in pips × USD pip value per standard lot + modeled additional costs per lot).</strong> Round down to the permitted lot increment. For EUR/USD with a conventional 100,000-unit lot, one pip of 0.0001 USD per EUR is worth $10 per lot. For non-USD quote currencies, convert the pip value into USD first.</p><h3>Forex example: EUR/USD</h3>
 <p>With a $10,000 USD account, 1% risk ($100), and a 50-pip stop, a conventional 100,000 EUR standard lot risks $500 before commissions or slippage. A position of <strong>0.20 standard lots</strong> therefore models $100 at the stop, assuming the instrument trades normally and there are no additional costs.</p>
 <h3>What about USD/JPY and cross pairs?</h3>
 <p>Pip value for pairs that do not quote in USD must be converted. For USD/JPY, enter an indicative USD/JPY price so the JPY-denominated pip value can be converted into USD. For pairs such as EUR/GBP or AUD/CHF, manually enter the USD value of one quote-currency unit. The calculator <strong>does not fetch exchange rates</strong>, and inaccurate manual quotes will make sizing inaccurate.</p>

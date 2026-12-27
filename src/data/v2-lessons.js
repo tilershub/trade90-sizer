@@ -707,7 +707,7 @@ export const lessons = [
     "slug": "hawkish-vs-dovish-central-banks",
     "title": "Hawkish vs Dovish: How to Read Central Bank Language",
     "description": "Hawkish means leaning towards higher rates; dovish means leaning towards lower rates. Learn to read statements, votes and projections without over-interpreting them.",
-    "answer": "Hawkish describes a central bank or policymaker leaning towards higher interest rates to control inflation. Dovish describes leaning towards lower rates to support growth and employment. Markets react to whether the tone is more hawkish or more dovish than expected, not to the label itself.",
+    "answer": "Hawkish means a central bank is more concerned about inflation and may favor higher interest rates or tighter policy. Dovish means it is more concerned about weak growth or employment and may favor lower rates or easier policy. Neither stance guarantees a currency move: the change relative to market expectations matters.",
     "sections": [
       {
         "heading": "What do hawkish and dovish mean?",
@@ -750,6 +750,13 @@ export const lessons = [
           "TRADE90 records each bank’s latest decision and published guidance with its date and official source, then combines that with inflation, unemployment and growth evidence to describe a conditional policy direction for each currency. When the evidence is incomplete, out of date or mixed, the outlook is shown as uncertain or unavailable instead of being forced into a hawkish or dovish label.",
           "The classification is experimental research based on published information. It is not a prediction of the next decision and it is not a trading signal."
         ]
+      },
+      {
+        "heading": "How can a dovish decision strengthen a currency?",
+        "paragraphs": [
+          "Suppose traders expect a hypothetical 50-basis-point rate cut, but the central bank cuts only 25 basis points and signals caution about further easing. Although the bank has lowered rates, the outcome is less dovish than expected. The currency may strengthen if investors revise their expected rate path upward relative to the other currency.",
+          "This is a hypothetical example, not a forecast. Growth, risk sentiment and positioning can outweigh the policy surprise. Compare both central banks and distinguish the current policy rate from expected future rates."
+        ]
       }
     ],
     "sources": [
@@ -781,7 +788,7 @@ export const lessons = [
       "fed-vs-ecb-policy-divergence",
       "how-interest-rates-affect-forex"
     ],
-    "updated": "2026-11-13"
+    "updated": "2026-12-27"
   },
   {
     "slug": "basis-points-vs-pips",
