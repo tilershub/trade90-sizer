@@ -35,7 +35,7 @@ assert.equal(d.widest.symbol, 'USDJPY'); assert.equal(d.modelChanged, false);
 assert.deepEqual(d.decisionsThisWeek.map(e => [e.currency, e.outcome?.id]), [['USD', 'fed-2026-11-11']]);
 assert.deepEqual(d.upcoming.map(e => e.currency), ['EUR'], 'Only the following 14 days');
 assert.deepEqual(d.nextScheduled.map(e => e.currency), ['EUR', 'JPY']);
-assert.match(d.summary, /^In the week of 9–15 November 2026, 1 tracked central bank changed its policy rate \(USD −25 bp\) and 1 pair outlook changed out of 2\. The widest policy-rate gap is USD\/JPY at \+237\.5 bp\.$/);
+assert.match(d.summary, /^In the week of 9–15 November 2026, 1 tracked policy benchmark changed between snapshots \(USD −25 bp\) and 1 pair outlook changed out of 2\. The widest policy-rate gap is USD\/JPY at \+237\.5 bp\.$/);
 const faq = digestFaq(d);
 assert.ok(faq.length >= 3 && faq.every(x => x.q.endsWith('?') && x.a.length > 30 && !/undefined|NaN|null/.test(x.q + x.a)));
 
@@ -45,7 +45,7 @@ assert.equal(live.complete, false); assert.equal(live.closingAt, '2026-11-11T10:
 const all = buildWeeklyDigests({ records, calendar, decisions, pairs, now: at('2026-11-18T00:00:00Z'), start: '2026-11-09' });
 assert.deepEqual(all.completed.map(x => x.slug), ['2026-w46']); assert.equal(all.current.slug, '2026-w47');
 assert.equal(all.current.rateChanges.length, 0); assert.equal(all.current.stateChanges.length, 0);
-assert.match(all.current.summary, /no tracked central bank changed its policy rate and no pair outlook changed/);
+assert.match(all.current.summary, /no tracked policy benchmark changed between snapshots and no pair outlook changed/);
 // No baseline before the week: no digest is invented.
 assert.equal(buildDigest({ records: records.slice(1), calendar, decisions, pairs, startMs: start, now: at('2026-11-16T03:00:00Z') }), null);
 // A model version change is disclosed.
@@ -72,3 +72,7 @@ assert.equal(next.archive.decisions[0].id, 'boc-2026-12-09'); assert.equal(decis
 const corrected = mergeDecisionArchive(first.archive, { banks: [bank({ source: 'https://www.bankofcanada.ca/corrected' })] }, [], '2026-11-20T00:00:00Z');
 assert.equal(corrected.archive.decisions.find(x => x.code === 'CAD').recordedAt, '2026-11-15T00:00:00Z'); assert.equal(corrected.archive.decisions.find(x => x.code === 'CAD').correctedAt, '2026-11-20T00:00:00Z');
 console.log('Weekly digest and decision archive passed: ISO weeks, diffs, summaries, FAQ, in-progress weeks and append-only decisions.');
+
+const late = buildDigest({records:[record('2026-12-20T10:00:00Z',{EUR:2.5,USD:4.125,JPY:1.25},{}),record('2026-12-24T10:00:00Z',{EUR:2.75,USD:4.125,JPY:1.25},{})],calendar:[],decisions:[{id:'ecb-2026-12-17',code:'EUR',decisionDate:'2026-12-17',effectiveDate:'2026-12-23',ratePct:2.75,previousRatePct:2.5}],pairs,startMs:at('2026-12-21T00:00:00Z'),now:at('2026-12-27T00:00:00Z')});
+assert.equal(late.rateChanges[0].decision.id,'ecb-2026-12-17'); assert.equal(late.decisionsThisWeek.length,0);
+const stale=buildDigest({records:[record('2026-12-20T10:00:00Z',{EUR:2.5},{}),record('2026-12-24T10:00:00Z',{EUR:2.75},{})],calendar:[],decisions:[{code:'EUR',decisionDate:'2026-12-17',effectiveDate:'2026-12-18',ratePct:2.75,previousRatePct:2.5}],pairs,startMs:at('2026-12-21T00:00:00Z'),now:at('2026-12-27T00:00:00Z')}); assert.equal(stale.rateChanges[0].decision,null);

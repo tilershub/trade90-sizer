@@ -10,9 +10,9 @@ const outcome = o => o.short + " " + decisionVerb(o) + " its benchmark" + (o.cha
 <p class="wk-meta">Compares the model snapshot of <time datetime={d.closingAt}>{longDate(d.closingAt.slice(0,10))}</time> with the last snapshot before the week began (<time datetime={d.baselineAt}>{longDate(d.baselineAt.slice(0,10))}</time>).{!d.complete && " This week is still in progress and the figures update daily."}</p>
 {d.modelChanged && <p class="wk-note"><strong>Model update this week:</strong> the policy model moved from version {d.modelFrom} to {d.modelTo}. Outlook changes below can reflect that methodology change as well as new evidence. <a href="/policy-model/">Version history →</a></p>}
 
-<section class="wk-part"><h2>Policy rate changes</h2>
-{d.rateChanges.length ? <ul>{d.rateChanges.map(c=><li><strong>{c.code}</strong>: {pct(c.from)} → {pct(c.to)} ({formatBpSigned(c.changeBp)}){c.decision && <> · <a href={"/decisions/"+c.decision.id+"/"}>{c.decision.short} decision, {longDate(c.decision.decisionDate)}</a></>}</li>)}</ul>
- : <p>No tracked central bank changed its policy benchmark {d.complete?"during the week":"so far this week"}. All 28 policy-rate gaps are unchanged from the previous week.</p>}
+<section class="wk-part"><h2>Policy benchmark changes between snapshots</h2><p>Announcement dates and effective dates may fall in different weeks. A snapshot change without a matching effective-date decision is not evidence of a new announcement.</p>
+{d.rateChanges.length ? <ul>{d.rateChanges.map(c=><li><strong>{c.code}</strong>: {pct(c.from)} → {pct(c.to)} ({formatBpSigned(c.changeBp)}){c.decision && <> · <a href={"/decisions/"+c.decision.id+"/"}>{c.decision.short} decision, {longDate(c.decision.decisionDate)}</a>{c.decision.effectiveDate && <> · effective {longDate(c.decision.effectiveDate)}</>}</>}{!c.decision && " · No matching effective-date decision verified for this week"}</li>)}</ul>
+ : <p>No change was observed in the tracked policy benchmarks {d.complete?"during the week":"so far this week"}. The comparison is limited to available snapshots.</p>}
 </section>
 
 <section class="wk-part"><h2>Decisions scheduled this week</h2>

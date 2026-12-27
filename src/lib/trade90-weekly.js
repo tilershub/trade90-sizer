@@ -52,7 +52,7 @@ export function buildDigest({ records, calendar = [], decisions = [], pairs, sta
   const rateChanges = Object.keys(closing.rates).sort().flatMap(code => {
     const from = baseline.rates[code], to = closing.rates[code];
     if (!Number.isFinite(from) || !Number.isFinite(to) || Math.abs(to - from) < 1e-9) return [];
-    const decision = decisions.filter(d => d.code === code && d.decisionDate <= end).sort((a, b) => b.decisionDate.localeCompare(a.decisionDate))[0] || null;
+    const decision = decisions.filter(d => d.code === code && inWeek(d.effectiveDate || d.decisionDate) && (d.effectiveDate || d.decisionDate) <= closing.generatedAt.slice(0,10) && Number.isFinite(d.ratePct) && Math.abs(d.ratePct - to) < 1e-9 && Number.isFinite(d.previousRatePct) && Math.abs(d.previousRatePct - from) < 1e-9).sort((a, b) => b.decisionDate.localeCompare(a.decisionDate))[0] || null;
     return [{ code, from, to, changeBp: Math.round((to - from) * 10000) / 100, decision }];
   });
 
@@ -85,8 +85,8 @@ export function buildDigest({ records, calendar = [], decisions = [], pairs, sta
 export function digestSummary(d) {
   const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
   const rates = d.rateChanges.length
-    ? plural(d.rateChanges.length, 'tracked central bank changed its policy rate', 'tracked central banks changed their policy rates') + ' (' + d.rateChanges.map(c => c.code + ' ' + formatBpSigned(c.changeBp)).join(', ') + ')'
-    : 'no tracked central bank changed its policy rate';
+    ? plural(d.rateChanges.length, 'tracked policy benchmark changed between snapshots', 'tracked policy benchmarks changed between snapshots') + ' (' + d.rateChanges.map(c => c.code + ' ' + formatBpSigned(c.changeBp)).join(', ') + ')'
+    : 'no tracked policy benchmark changed between snapshots';
   const outlook = d.stateChanges.length
     ? plural(d.stateChanges.length, 'pair outlook changed', 'pair outlooks changed') + ' out of ' + d.gapRows.length
     : 'no pair outlook changed';
@@ -110,13 +110,13 @@ export function buildWeeklyDigests({ records, calendar, decisions, pairs, now, s
 export function digestFaq(d) {
   const period = (d.complete ? 'in the week of ' : 'so far in the week of ') + d.rangeLabel;
   const rate = d.rateChanges.length
-    ? d.rateChanges.map(c => c.code + ' moved from ' + c.from.toFixed(2) + '% to ' + c.to.toFixed(2) + '% (' + formatBpSigned(c.changeBp) + ')').join('; ') + ' ' + period + ', based on the benchmarks TRADE90 tracks.'
-    : 'None of the eight central banks tracked by TRADE90 (Fed, ECB, BoE, BoJ, SNB, BoC, RBA, RBNZ) changed its policy benchmark ' + period + '.';
+    ? d.rateChanges.map(c => c.code + ' moved from ' + c.from.toFixed(2) + '% to ' + c.to.toFixed(2) + '% (' + formatBpSigned(c.changeBp) + ')').join('; ') + ' ' + period + ', based on the snapshots TRADE90 tracks; announcement and effective dates can differ.'
+    : 'No change was observed between the available TRADE90 benchmark snapshots ' + period + '.';
   const outlook = d.stateChanges.length
     ? d.stateChanges.length + ' of ' + d.gapRows.length + ' pair outlooks changed ' + period + ': ' + d.stateChanges.map(r => r.label + ' (' + stateLabel(r.prevState) + ' to ' + stateLabel(r.state) + ')').join(', ') + '.' + (d.modelChanged ? ' The model was updated during the week (version ' + d.modelFrom + ' to ' + d.modelTo + '), so some changes reflect methodology, not new economic evidence.' : '')
     : 'No pair outlook changed ' + period + '.';
   const faq = [
-    { q: 'Which central banks changed interest rates ' + period + '?', a: rate },
+    { q: 'Which policy benchmarks changed between snapshots ' + period + '?', a: rate },
     { q: 'Which forex pair rate-gap outlooks changed ' + period + '?', a: outlook }
   ];
   if (d.widest) faq.push({ q: 'Which major forex pair has the widest interest rate gap?', a: 'Among the 28 pairs TRADE90 tracks, ' + d.widest.label + ' has the widest policy-rate gap at ' + formatBpSigned(d.widest.gapBp) + ' (' + d.widest.base + ' benchmark minus ' + d.widest.quote + ' benchmark), as of the model snapshot dated ' + longDate(d.closingAt.slice(0, 10)) + '.' });
