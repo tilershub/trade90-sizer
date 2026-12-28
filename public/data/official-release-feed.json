@@ -1,9 +1,16 @@
 {
   "schemaVersion": 1,
   "kind": "official_discovered_publications",
-  "lastCompiledAt": "2026-12-28T08:53:27.092Z",
-  "lastSourceScanAt": "2026-12-28T08:53:27.092Z",
+  "lastCompiledAt": "2026-12-28T14:52:48.633Z",
+  "lastSourceScanAt": "2026-12-28T14:52:48.633Z",
   "items": [
+    {
+      "code": "USD",
+      "bank": "Fed",
+      "title": "Federal Reserve announces the leadership and objectives of its task forces to advance the conduct of monetary policy",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260709a.htm",
+      "firstSeenAt": "2026-12-28T14:52:48.633Z"
+    },
     {
       "code": "JPY",
       "bank": "BoJ",
@@ -1115,13 +1122,6 @@
       "bank": "Fed",
       "title": "Federal Reserve issues FOMC statement",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm",
-      "firstSeenAt": "2026-10-17T12:41:15.375Z"
-    },
-    {
-      "code": "USD",
-      "bank": "Fed",
-      "title": "Minutes of the Board's discount rate meetings on June 8 and June 17, 2026",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260714a.htm",
       "firstSeenAt": "2026-10-17T12:41:15.375Z"
     }
   ],

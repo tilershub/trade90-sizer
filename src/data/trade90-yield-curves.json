@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "asOf": "2026-12-24",
-  "generatedAt": "2026-12-27T21:36:13.722Z",
+  "asOf": "2026-12-25",
+  "generatedAt": "2026-12-28T14:52:51.270Z",
   "coverage": {
     "total": 8,
     "current": 5,
@@ -1256,21 +1256,16 @@
     },
     "EUR": {
       "verified": true,
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-24",
       "source": "https://data.ecb.europa.eu/data/datasets/YC",
       "kind": "fitted_sovereign_spot",
       "frequency": "daily",
       "provider": "ECB euro-area AAA government spot curve",
       "yields": {
-        "2Y": 3.026664969,
-        "10Y": 3.2953301081
+        "2Y": 3.0220145459,
+        "10Y": 3.2999501532
       },
       "history": [
-        {
-          "date": "2025-06-04",
-          "2Y": 1.7934058136,
-          "10Y": 2.623401446
-        },
         {
           "date": "2025-06-05",
           "2Y": 1.8250862266,
@@ -3265,6 +3260,11 @@
           "date": "2026-12-23",
           "2Y": 3.026664969,
           "10Y": 3.2953301081
+        },
+        {
+          "date": "2026-12-24",
+          "2Y": 3.0220145459,
+          "10Y": 3.2999501532
         }
       ]
     },
@@ -3559,14 +3559,14 @@
     },
     "JPY": {
       "verified": true,
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-25",
       "source": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/index.htm",
       "kind": "sovereign_constant_maturity",
       "frequency": "daily",
       "provider": "Japan Ministry of Finance constant-maturity JGB yield",
       "yields": {
         "2Y": 1.892,
-        "10Y": 2.774
+        "10Y": 2.765
       },
       "history": [
         {
@@ -3858,6 +3858,11 @@
           "date": "2026-12-24",
           "2Y": 1.892,
           "10Y": 2.774
+        },
+        {
+          "date": "2026-12-25",
+          "2Y": 1.892,
+          "10Y": 2.765
         }
       ]
     },
@@ -7947,18 +7952,18 @@
       "frequency": "daily",
       "latestObservation": "2026-12-24",
       "historyPoints": 246,
-      "checkedAt": "2026-12-27T21:36:13.722Z",
+      "checkedAt": "2026-12-28T14:52:51.270Z",
       "error": null,
-      "observationAgeDays": 3
+      "observationAgeDays": 4
     },
     "EUR": {
       "status": "current",
       "source": "https://data.ecb.europa.eu/data/datasets/YC",
       "kind": "fitted_sovereign_spot",
       "frequency": "daily",
-      "latestObservation": "2026-12-23",
+      "latestObservation": "2026-12-24",
       "historyPoints": 400,
-      "checkedAt": "2026-12-27T21:36:13.722Z",
+      "checkedAt": "2026-12-28T14:52:51.270Z",
       "error": null,
       "observationAgeDays": 4
     },
@@ -7969,18 +7974,18 @@
       "frequency": "daily",
       "latestObservation": "2026-12-17",
       "historyPoints": 55,
-      "checkedAt": "2026-12-27T21:36:13.722Z",
+      "checkedAt": "2026-12-28T14:52:51.270Z",
       "error": null,
-      "observationAgeDays": 10
+      "observationAgeDays": 11
     },
     "JPY": {
       "status": "current",
       "source": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/index.htm",
       "kind": "sovereign_constant_maturity",
       "frequency": "daily",
-      "latestObservation": "2026-12-24",
-      "historyPoints": 58,
-      "checkedAt": "2026-12-27T21:36:13.722Z",
+      "latestObservation": "2026-12-25",
+      "historyPoints": 59,
+      "checkedAt": "2026-12-28T14:52:51.270Z",
       "error": null,
       "observationAgeDays": 3
     },
@@ -7991,9 +7996,9 @@
       "frequency": "weekly_publication",
       "latestObservation": "2026-12-16",
       "historyPoints": 400,
-      "checkedAt": "2026-12-27T21:36:13.722Z",
+      "checkedAt": "2026-12-28T14:52:51.270Z",
       "error": null,
-      "observationAgeDays": 11
+      "observationAgeDays": 12
     },
     "NZD": {
       "status": "unavailable",
@@ -8002,7 +8007,7 @@
       "frequency": "daily",
       "latestObservation": null,
       "historyPoints": 0,
-      "checkedAt": "2026-12-27T21:36:13.722Z",
+      "checkedAt": "2026-12-28T14:52:51.270Z",
       "error": "RBNZ B2 spreadsheet: HTTP Error 403: Forbidden; HTML: HTTP 403 at www.rbnz.govt.nz",
       "observationAgeDays": null
     },
@@ -8013,9 +8018,9 @@
       "frequency": "daily",
       "latestObservation": "2026-12-24",
       "historyPoints": 400,
-      "checkedAt": "2026-12-27T21:36:13.722Z",
+      "checkedAt": "2026-12-28T14:52:51.270Z",
       "error": null,
-      "observationAgeDays": 3
+      "observationAgeDays": 4
     },
     "CHF": {
       "status": "stale_or_source_failed",
@@ -8024,9 +8029,9 @@
       "frequency": "monthly",
       "latestObservation": "2025-07-01",
       "historyPoints": 7,
-      "checkedAt": "2026-12-27T21:36:13.722Z",
+      "checkedAt": "2026-12-28T14:52:51.270Z",
       "error": null,
-      "observationAgeDays": 544
+      "observationAgeDays": 545
     }
   },
   "comparisonBenchmarks": {
@@ -8036,7 +8041,7 @@
       "kind": "sovereign_benchmark_yield",
       "frequency": "daily",
       "verified": true,
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-28",
       "history": [
         {
           "date": "2025-06-05",
@@ -10022,6 +10027,11 @@
           "date": "2026-12-23",
           "2Y": 3.06,
           "10Y": 3.24
+        },
+        {
+          "date": "2026-12-28",
+          "2Y": 3.06,
+          "10Y": 3.27
         }
       ],
       "error": null

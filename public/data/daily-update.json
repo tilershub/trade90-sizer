@@ -1,69 +1,69 @@
 {
   "schemaVersion": 1,
-  "startedAt": "2026-12-27T21:35:59.952Z",
-  "completedAt": "2026-12-27T21:36:19.509Z",
+  "startedAt": "2026-12-28T14:52:34.632Z",
+  "completedAt": "2026-12-28T14:53:24.722Z",
   "status": "completed",
   "steps": [
     {
       "name": "macro",
-      "startedAt": "2026-12-27T21:35:59.952Z",
-      "finishedAt": "2026-12-27T21:36:05.626Z",
+      "startedAt": "2026-12-28T14:52:34.632Z",
+      "finishedAt": "2026-12-28T14:52:40.384Z",
       "success": true,
       "error": null
     },
     {
       "name": "policyInputs",
-      "startedAt": "2026-12-27T21:36:05.626Z",
-      "finishedAt": "2026-12-27T21:36:07.182Z",
+      "startedAt": "2026-12-28T14:52:40.384Z",
+      "finishedAt": "2026-12-28T14:52:41.931Z",
       "success": true,
       "error": null
     },
     {
       "name": "officialSources",
-      "startedAt": "2026-12-27T21:36:07.182Z",
-      "finishedAt": "2026-12-27T21:36:11.427Z",
+      "startedAt": "2026-12-28T14:52:41.931Z",
+      "finishedAt": "2026-12-28T14:52:48.656Z",
       "success": true,
       "error": null
     },
     {
       "name": "officialRates",
-      "startedAt": "2026-12-27T21:36:11.427Z",
-      "finishedAt": "2026-12-27T21:36:13.691Z",
+      "startedAt": "2026-12-28T14:52:48.656Z",
+      "finishedAt": "2026-12-28T14:52:51.237Z",
       "success": true,
       "error": null
     },
     {
       "name": "yields",
-      "startedAt": "2026-12-27T21:36:13.691Z",
-      "finishedAt": "2026-12-27T21:36:18.931Z",
+      "startedAt": "2026-12-28T14:52:51.237Z",
+      "finishedAt": "2026-12-28T14:53:24.332Z",
       "success": true,
       "error": null
     },
     {
       "name": "yieldEvaluation",
-      "startedAt": "2026-12-27T21:36:18.931Z",
-      "finishedAt": "2026-12-27T21:36:19.015Z",
+      "startedAt": "2026-12-28T14:53:24.332Z",
+      "finishedAt": "2026-12-28T14:53:24.379Z",
       "success": true,
       "error": null
     },
     {
       "name": "decisionArchive",
-      "startedAt": "2026-12-27T21:36:19.015Z",
-      "finishedAt": "2026-12-27T21:36:19.056Z",
+      "startedAt": "2026-12-28T14:53:24.379Z",
+      "finishedAt": "2026-12-28T14:53:24.420Z",
       "success": true,
       "error": null
     },
     {
       "name": "model",
-      "startedAt": "2026-12-27T21:36:19.056Z",
-      "finishedAt": "2026-12-27T21:36:19.422Z",
+      "startedAt": "2026-12-28T14:53:24.420Z",
+      "finishedAt": "2026-12-28T14:53:24.672Z",
       "success": true,
       "error": null
     },
     {
       "name": "freshness",
-      "startedAt": "2026-12-27T21:36:19.422Z",
-      "finishedAt": "2026-12-27T21:36:19.509Z",
+      "startedAt": "2026-12-28T14:53:24.672Z",
+      "finishedAt": "2026-12-28T14:53:24.722Z",
       "success": true,
       "error": null
     }
