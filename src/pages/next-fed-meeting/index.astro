@@ -8,12 +8,12 @@ const next = ctx.upcoming[0] || null;
 const later = ctx.upcoming.slice(1, 9);
 const last = ctx.lastDecision;
 const url = "https://tradeninety.com/next-fed-meeting/";
-const title = next ? "Next Fed Meeting: " + usShortDate(next.date) + " at 2:00 PM " + next.zone : "Next Fed Meeting: FOMC Schedule and Times";
+const title = next ? "Next Fed Meeting: " + usShortDate(next.date) + " | FOMC Schedule & Rate Decision Time" : "Next Fed Meeting: FOMC Schedule and Times";
 const lastText = last ? (last.changeBp === 0 ? "held rates at " + ctx.fedRange : last.changeBp > 0 ? "raised rates by " + last.changeBp + " bp to " + ctx.fedRange : last.changeBp < 0 ? "cut rates by " + Math.abs(last.changeBp) + " bp to " + ctx.fedRange : "set the range at " + ctx.fedRange) + " on " + usDate(last.decisionDate) : null;
 const answer = next
   ? "The next Federal Reserve (FOMC) meeting is " + (next.startDate ? usDate(next.startDate).replace(/^(\w+ \d+), (\d{4})$/, "$1–" + new Date(next.date + "T12:00:00Z").getUTCDate() + ", $2") : usDate(next.date)) + ". The rate decision is announced on " + usDate(next.date) + " at 2:00 p.m. " + next.zone + " (" + next.statementUtcText + "), followed by the Chair's press conference at 2:30 p.m. " + next.zone + "." + (next.projections ? " This meeting includes new economic projections (the dot plot)." : "")
   : "No upcoming FOMC meeting is listed in the TRADE90 calendar. Check the Federal Reserve's official calendar.";
-const description = (next ? "Next Fed meeting: " + usShortDate(next.date) + ", decision at 2:00 PM " + next.zone + " (" + next.statementUtcText + "). " : "") + "Fed funds rate now " + ctx.fedRange + ". Full 2027 FOMC schedule with times.";
+const description = (next ? "Next Fed meeting: " + usShortDate(next.date) + ", decision at 2:00 PM " + next.zone + " (" + next.statementUtcText + "). " : "") + "Current Fed target range: " + ctx.fedRange + ". See upcoming FOMC dates, statement and press conference times.";
 const faq = [
   { q: "When is the next Fed meeting?", a: answer },
   { q: "What time does the Fed announce its rate decision?", a: "The FOMC releases its policy statement at 2:00 p.m. Eastern Time on the second day of each meeting, and the Chair's press conference begins at 2:30 p.m. Eastern Time. That is 18:00 UTC when US daylight saving time is in effect and 19:00 UTC in winter." },
@@ -34,7 +34,7 @@ const schemas = [
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/central-banks/fed/">Fed</a> › <span>Next Fed meeting</span></nav>
   <header class="page-intro">
     <div class="eyebrow">Federal Reserve · FOMC schedule</div>
-    <h1>When is the next Fed meeting?</h1>
+    <h1>When is the next Fed meeting? FOMC schedule and decision times</h1>
     <p class="direct-answer">{answer}</p>
     <p class="byline">Fed funds rate now: <strong>{ctx.fedRange}</strong>{last && <> · Last decision: <a href={"/decisions/" + last.id + "/"}>{usShortDate(last.decisionDate)}</a></>} · By <a href="/about/#publisher" rel="author">Charitha Amarasinghe</a>, TRADE90</p>
   </header>
@@ -49,13 +49,18 @@ const schemas = [
   {later.length > 0 && <section class="section article-section"><h2>Upcoming FOMC rate decisions</h2>
     <div class="fm-wrap"><table><thead><tr><th scope="col">Decision date</th><th scope="col">Meeting</th><th scope="col">Statement (ET)</th><th scope="col">UTC</th></tr></thead>
     <tbody>{ctx.upcoming.slice(0, 9).map(m => <tr><td><strong>{usShortDate(m.date)}</strong></td><td>{m.startDate ? usShortDate(m.startDate).replace(/, \d{4}$/, "") + "–" + new Date(m.date + "T12:00:00Z").getUTCDate() : "—"}</td><td>2:00 p.m. {m.zone}</td><td>{m.statementUtcText}</td></tr>)}</tbody></table></div>
-    <p class="fm-note">2027 dates follow the Fed's revised schedule of November 12, 2026. The October 26–27, 2027 meeting is strategy-only and has no rate decision, so it is not listed. Dates are tentative until confirmed at the preceding meeting.</p>
+    <p class="fm-note">2027 dates follow the <a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm" target="_blank" rel="noopener noreferrer">Fed’s revised schedule of November 12, 2026</a>. The October 26–27, 2027 meeting is strategy-only and has no rate decision, so it is not listed. Dates are tentative until confirmed at the preceding meeting.</p>
   </section>}
   <UsRateContext ctx={ctx} heading="Where US rates stand going into the meeting" />
   <section class="section article-section"><h2>What moves markets on Fed day</h2>
     <p>Markets react to the difference between what the Fed does and what was expected. A fully expected decision can leave the dollar, gold and stock indices little changed, while a change in the statement's guidance or in the projections can move them sharply. Read the statement against the previous one, then the projections if published, then the press conference.</p>
     <p>Spreads widen and prices can jump in the minutes around 2:00 p.m. ET. See <a href="/learn/how-to-prepare-for-central-bank-rate-decisions/">how to prepare for a rate decision</a> and <a href="/learn/hawkish-vs-dovish-central-banks/">how to read hawkish and dovish language</a>.</p>
     <p>How the Fed affects specific markets: <a href="/markets/xauusd/">gold (XAUUSD)</a> · <a href="/markets/us100/">Nasdaq 100 (US100)</a> · <a href="/markets/us30/">Dow Jones (US30)</a> · <a href="/pairs/eur-usd/">EUR/USD</a> · <a href="/pairs/usd-jpy/">USD/JPY</a> · <a href="/pairs/gbp-usd/">GBP/USD</a></p>
+  </section>
+  <section class="section article-section" aria-labelledby="fed-data"><h2 id="fed-data">Which economic reports matter before the next FOMC meeting?</h2>
+    <p>The Fed weighs evidence about employment and price stability, not just the previous interest-rate decision. Review the latest available reports and their reference periods, then compare them with earlier releases. See the <a href="https://www.federalreserve.gov/aboutthefed/fedexplained/monetary-policy.htm" target="_blank" rel="noopener noreferrer">Federal Reserve’s monetary policy explanation</a>.</p>
+    <ul><li><a href="/learn/cpi-inflation-forex/">CPI inflation and forex</a>: distinguish headline and core inflation, monthly price changes and surprises. The Fed’s longer-run inflation goal is expressed using PCE inflation, not CPI.</li><li><a href="/learn/nfp-nonfarm-payrolls-forex/">Nonfarm payrolls (NFP) and forex</a>: compare job growth, unemployment, wages and revisions instead of relying on one headline.</li><li><a href="/learn/gdp-economic-growth-forex/">GDP and economic growth</a>: distinguish real growth from nominal growth and examine revisions.</li></ul>
+    <p>Check <a href="/learn/expected-rate-gaps/">expected policy-rate gaps</a> and <a href="/yield-curves/">dated government bond yields</a> alongside these releases. Data can change expectations without establishing the next Fed decision or the direction of a currency pair.</p>
   </section>
   <section class="section article-section" id="faq"><h2>Fed meeting questions</h2>{faq.map(({ q, a }) => <div class="fm-qa"><h3>{q}</h3><p>{a}</p></div>)}</section>
 </main>
