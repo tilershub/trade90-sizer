@@ -19,7 +19,14 @@ const rate=archiveRateText(d), before=archiveRateText(d,d.previousRatePct), verb
 const when=longDate(d.decisionDate), effective=longDate(d.effectiveDate);
 const headlineTail={held:"Rate Held at "+rate,raised:"Rate Raised to "+rate,cut:"Rate Cut to "+rate,adjusted:"Rate Set at "+rate}[verb];
 const shortWhen=(()=>{const x=new Date(d.decisionDate+"T12:00:00Z");return x.getUTCDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][x.getUTCMonth()]+" "+x.getUTCFullYear();})();
-const title=d.short+" Rate Decision "+shortWhen+": "+headlineTail.replace(/^Rate /,"");
+const title=d.bank+" Rate Decision "+shortWhen+": "+headlineTail.replace(/^Rate /,"");
+const continuingRate=verb==="held"&&d.effectiveDate<d.decisionDate;
+const contextByDecision={
+  "boe-2026-12-17":{summary:"The MPC meeting ended on 16 December; the decision was published on 17 December. Five members supported keeping Bank Rate unchanged, while four preferred a 25 bp increase. The minutes describe persistent domestic price pressures and uncertainty about how energy costs might spread into wages and prices.",interpretation:"The unchanged rate left the immediate GBP benchmark differential intact, but the close vote may matter for expectations of future UK policy. Compare the published guidance with the prior meeting and relative UK yields; the vote alone does not establish a sterling price reaction.",next:"GBP/USD and EUR/GBP are useful comparisons because GBP occupies opposite sides of the two pair quotes."},
+  "boc-2026-12-09":{summary:"The Governing Council raised the overnight target as it reassessed the amount of spare capacity in the Canadian economy and the risk of persistent cost pressures. The announcement separately lists a 3% Bank Rate and a 2.70% deposit rate; TRADE90 uses the overnight target for this comparison.",interpretation:"The higher Canadian benchmark reduces the USD-minus-CAD rate gap by 25 bp if the US benchmark is unchanged. The actual USD/CAD reaction also depends on expectations, oil prices and developments in US policy.",next:"The next Monetary Policy Report is scheduled for 27 January 2027, according to the December announcement."},
+  "boj-2026-12-18":{summary:"The Policy Board voted 7–2 to change its operating guideline and related facility rates. The overnight call-rate guideline and the complementary deposit facility rate were set at 1.5%, while the basic loan rate was set at 1.75%. The changes became effective on 21 December.",interpretation:"A higher Japanese benchmark narrows a USD-minus-JPY policy gap by 25 bp if the US benchmark is unchanged. The yen response also depends on expected future rates, risk conditions and the unwinding or expansion of carry positions.",next:"Compare USD/JPY and AUD/JPY with dated bond yields; do not treat a policy-rate change as a measured spot-market move."}
+};
+const decisionContext=contextByDecision[d.id]||null;
 // The yes/no question people search on decision day ("did the Fed raise rates?").
 const raised=verb==="raised", cut=verb==="cut";
 const didQ="Did the "+d.short+" "+(cut?"cut":"raise")+" interest rates on "+when+"?";
@@ -28,7 +35,7 @@ const answer="On "+when+" the "+d.bank+" ("+d.short+") "+(
   verb==="held"?"held its "+benchmark+" at "+rate+".":
   verb==="adjusted"?"set its "+benchmark+" at "+rate+". TRADE90 has not verified the size of the change from the previous level.":
   verb+" its "+benchmark+" by "+size+" basis points, from "+before+" to "+rate+".")
-  +(d.effectiveDate!==d.decisionDate?" The rate took effect on "+effective+".":"");
+  +(continuingRate?" The unchanged rate was already in effect from "+effective+".":d.effectiveDate!==d.decisionDate?" The rate took effect on "+effective+".":"");
 const pairs=allTrade90Pairs.filter(p=>p.base===d.code||p.quote===d.code);
 const effect=p=>d.changeBp===null?null:(p.base===d.code?d.changeBp:-d.changeBp);
 const next=officialPolicyDecisionCalendar.filter(e=>e.currency===d.code&&e.date>=today).sort((a,b)=>a.date.localeCompare(b.date))[0]||null;
@@ -47,13 +54,13 @@ const article={"@context":"https://schema.org","@type":"Article","@id":url+"#art
  author:{"@type":"Person","@id":PID,name:"Charitha Amarasinghe",url:PID},publisher:{"@id":"https://tradeninety.com/#publisher"},citation:[d.source],about:{"@type":"Organization",name:d.bank}};
 const crumbs={"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:"https://tradeninety.com/"},{"@type":"ListItem",position:2,name:"Decisions",item:"https://tradeninety.com/decisions/"},{"@type":"ListItem",position:3,name:d.short+" "+when,item:url}]};
 const faqSchema={"@context":"https://schema.org","@type":"FAQPage","@id":url+"#faq",mainEntity:faq.map(({q,a})=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))};
-const description=answer.length>158?answer.slice(0,155).replace(/\s+\S*$/,"")+"…":answer;
+const description=d.bank+" ("+d.short+") "+shortWhen+": "+headlineTail.toLowerCase()+". Rate before and after, official source and "+d.code+" forex rate-gap analysis.";
 ---
 <Layout title={title} description={description} canonical={path}>
 <script type="application/ld+json" set:html={JSON.stringify(article)}/><script type="application/ld+json" set:html={JSON.stringify(crumbs)}/><script type="application/ld+json" set:html={JSON.stringify(faqSchema)}/>
 <main class="wrap dec">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/decisions/">Decisions</a> / {d.short} {when}</nav>
-<header class="page-intro"><div class="eyebrow">{d.code} · {d.bank}</div><h1>{d.short} interest rate decision, {when}</h1><p class="direct-answer">{answer}</p><p class="byline">By <a href="/about/#publisher" rel="author">Charitha Amarasinghe</a>, TRADE90 · Verified against the <a href={d.source} target="_blank" rel="noopener noreferrer">official {d.short} publication ↗</a></p></header>
+<header class="page-intro"><div class="eyebrow">{d.code} · {d.bank}</div><h1>{d.bank} ({d.short}) interest rate decision, {when}</h1><p class="direct-answer">{answer}</p><p class="byline">By <a href="/about/#publisher" rel="author">Charitha Amarasinghe</a>, TRADE90 · Verified against the <a href={d.source} target="_blank" rel="noopener noreferrer">official {d.short} publication ↗</a></p></header>
 {newer && <p class="dec-note"><strong>A newer {d.short} decision is available:</strong> <a href={"/decisions/"+newer.id+"/"}>{longDate(newer.decisionDate)} →</a></p>}
 <section class="dec-part"><h2>Decision at a glance</h2>
 <div class="dec-tablewrap"><table><tbody>
@@ -64,15 +71,16 @@ const description=answer.length>158?answer.slice(0,155).replace(/\s+\S*$/,"")+"�
 <tr><th scope="row">Rate after</th><td><strong>{rate}</strong></td></tr>
 <tr><th scope="row">Change</th><td>{d.changeBp===null?"Not verified":d.changeBp===0?"0 bp (hold)":formatBpSigned(d.changeBp)}</td></tr>
 <tr><th scope="row">Decision date</th><td><time datetime={d.decisionDate}>{when}</time></td></tr>
-<tr><th scope="row">Effective date</th><td><time datetime={d.effectiveDate}>{effective}</time></td></tr>
+<tr><th scope="row">{continuingRate?"Unchanged rate in effect since":"Effective date"}</th><td><time datetime={d.effectiveDate}>{effective}</time></td></tr>
 <tr><th scope="row">Next scheduled decision</th><td>{next?<time datetime={next.date}>{longDate(next.date)}</time>:"See the official calendar"}</td></tr>
 </tbody></table></div>
 {d.code==="USD" && <p class="dec-small">The Fed publishes a target range. TRADE90 uses its midpoint for rate-gap arithmetic.</p>}
 </section>
+{decisionContext && <section class="dec-part"><h2>Why did the {d.short} make this decision?</h2><p>{decisionContext.summary} <a href={d.source} target="_blank" rel="noopener noreferrer">Read the original decision ↗</a>.</p><h3>What does the decision mean for forex research?</h3><p>{decisionContext.interpretation}</p><p>{decisionContext.next}</p><p><a href="/learn/expected-rate-gaps/">Expected rate gaps</a> · <a href="/learn/cpi-inflation-forex/">Inflation and forex</a> · <a href="/yield-curves/">Government bond yields</a></p></section>}
 <section class="dec-part"><h2>What it meant for {d.code} rate gaps</h2><p>{gapAnswer}</p>
 <div class="dec-tablewrap"><table><thead><tr><th scope="col">Pair</th><th scope="col">Effect of this decision</th><th scope="col">Current policy-rate gap</th></tr></thead>
 <tbody>{pairs.map(p=><tr><th scope="row"><a href={pairUrl(p.symbol)}>{p.label}</a></th><td>{effect(p)===null?"Not quantified":effect(p)===0?"No change":formatBpSigned(effect(p))}</td><td>{formatBpSigned(p.signedBp)}</td></tr>)}</tbody></table></div>
-<p class="dec-small">“Current” gaps use today's published benchmarks for both currencies and may include later decisions by either central bank. A policy-rate gap is not a broker swap rate or an exchange-rate forecast.</p>
+<p class="dec-small">“Current” gaps use the latest available published benchmarks for both currencies and may include later decisions by either central bank. A policy-rate gap is not a broker swap rate or an exchange-rate forecast.</p>
 </section>
 <section class="dec-part" id="faq"><h2>{d.short} decision questions</h2>{faq.map(({q,a})=><div class="dec-qa"><h3>{q}</h3><p>{a}</p></div>)}</section>
 <section class="dec-part"><h2>Keep researching</h2><p><a href={"/central-banks/"+d.short.toLowerCase()+"/"}>{d.short} rate and publications →</a> · <a href="/decisions/">Decision calendar →</a> · <a href="/weekly/">Weekly digest →</a>{guide && <> · <a href={"/learn/"+guide.slug+"/"}>{guide.title} →</a></>}</p></section>
