@@ -1,9 +1,16 @@
 {
   "schemaVersion": 1,
   "kind": "official_discovered_publications",
-  "lastCompiledAt": "2026-12-27T21:36:11.401Z",
-  "lastSourceScanAt": "2026-12-27T21:36:11.401Z",
+  "lastCompiledAt": "2026-12-28T01:19:21.586Z",
+  "lastSourceScanAt": "2026-12-28T01:19:21.586Z",
   "items": [
+    {
+      "code": "JPY",
+      "bank": "BoJ",
+      "title": "Summary of Opinions at the Monetary Policy Meeting on December 17 and 18, 2026[PDF&nbsp;210KB]",
+      "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi261218.pdf",
+      "firstSeenAt": "2026-12-28T01:19:21.586Z"
+    },
     {
       "code": "CAD",
       "bank": "BoC",
@@ -1115,13 +1122,6 @@
       "bank": "Fed",
       "title": "Federal Reserve announces the leadership and objectives of its task forces to advance the conduct of monetary policy",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260709a.htm",
-      "firstSeenAt": "2026-10-17T12:41:15.375Z"
-    },
-    {
-      "code": "USD",
-      "bank": "Fed",
-      "title": "Minutes of the Federal Open Market Committee, June 16-17, 2026",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260708a.htm",
       "firstSeenAt": "2026-10-17T12:41:15.375Z"
     }
   ],
