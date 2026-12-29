@@ -1,9 +1,16 @@
 {
   "schemaVersion": 1,
   "kind": "official_discovered_publications",
-  "lastCompiledAt": "2026-12-29T13:59:42.329Z",
-  "lastSourceScanAt": "2026-12-29T13:59:42.329Z",
+  "lastCompiledAt": "2026-12-29T18:57:10.875Z",
+  "lastSourceScanAt": "2026-12-29T18:57:10.875Z",
   "items": [
+    {
+      "code": "USD",
+      "bank": "Fed",
+      "title": "Federal Reserve issues FOMC statement",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+      "firstSeenAt": "2026-12-29T18:57:10.875Z"
+    },
     {
       "code": "USD",
       "bank": "Fed",
@@ -1115,13 +1122,6 @@
       "bank": "Fed",
       "title": "Minutes of the Board's discount rate meetings on August 17, September 9, and September 16, 2026",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261013a.htm",
-      "firstSeenAt": "2026-10-17T12:41:15.375Z"
-    },
-    {
-      "code": "USD",
-      "bank": "Fed",
-      "title": "Minutes of the Federal Open Market Committee, September 15-16, 2026",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261007a.htm",
       "firstSeenAt": "2026-10-17T12:41:15.375Z"
     }
   ],
