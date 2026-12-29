@@ -1,18 +1,18 @@
 {
   "schemaVersion": 2,
-  "asOf": "2026-12-25",
-  "generatedAt": "2026-12-28T14:52:51.270Z",
+  "asOf": "2026-12-28",
+  "generatedAt": "2026-12-29T01:16:39.883Z",
   "coverage": {
     "total": 8,
-    "current": 5,
-    "stale": 2,
+    "current": 4,
+    "stale": 3,
     "unavailable": 1
   },
   "notes": "2Y and 10Y sovereign yields. Instrument definitions and publication frequencies differ; pair spreads are context only. Never use this file as policy-rate forecasts.",
   "currencies": {
     "USD": {
       "verified": true,
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-28",
       "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "kind": "sovereign_par_yield",
       "frequency": "daily",
@@ -1249,6 +1249,11 @@
         },
         {
           "date": "2026-12-24",
+          "2Y": 4.85,
+          "10Y": 5.04
+        },
+        {
+          "date": "2026-12-28",
           "2Y": 4.85,
           "10Y": 5.04
         }
@@ -3867,7 +3872,7 @@
       ]
     },
     "AUD": {
-      "verified": true,
+      "verified": false,
       "asOf": "2026-12-16",
       "source": "https://www.rba.gov.au/statistics/tables/",
       "kind": "sovereign_assessed_yield",
@@ -7950,11 +7955,11 @@
       "source": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve",
       "kind": "sovereign_par_yield",
       "frequency": "daily",
-      "latestObservation": "2026-12-24",
-      "historyPoints": 246,
-      "checkedAt": "2026-12-28T14:52:51.270Z",
+      "latestObservation": "2026-12-28",
+      "historyPoints": 247,
+      "checkedAt": "2026-12-29T01:16:39.883Z",
       "error": null,
-      "observationAgeDays": 4
+      "observationAgeDays": 1
     },
     "EUR": {
       "status": "current",
@@ -7963,9 +7968,9 @@
       "frequency": "daily",
       "latestObservation": "2026-12-24",
       "historyPoints": 400,
-      "checkedAt": "2026-12-28T14:52:51.270Z",
+      "checkedAt": "2026-12-29T01:16:39.883Z",
       "error": null,
-      "observationAgeDays": 4
+      "observationAgeDays": 5
     },
     "GBP": {
       "status": "stale_or_source_failed",
@@ -7974,9 +7979,9 @@
       "frequency": "daily",
       "latestObservation": "2026-12-17",
       "historyPoints": 55,
-      "checkedAt": "2026-12-28T14:52:51.270Z",
+      "checkedAt": "2026-12-29T01:16:39.883Z",
       "error": null,
-      "observationAgeDays": 11
+      "observationAgeDays": 12
     },
     "JPY": {
       "status": "current",
@@ -7985,20 +7990,20 @@
       "frequency": "daily",
       "latestObservation": "2026-12-25",
       "historyPoints": 59,
-      "checkedAt": "2026-12-28T14:52:51.270Z",
+      "checkedAt": "2026-12-29T01:16:39.883Z",
       "error": null,
-      "observationAgeDays": 3
+      "observationAgeDays": 4
     },
     "AUD": {
-      "status": "current",
+      "status": "stale_or_source_failed",
       "source": "https://www.rba.gov.au/statistics/tables/",
       "kind": "sovereign_assessed_yield",
       "frequency": "weekly_publication",
       "latestObservation": "2026-12-16",
       "historyPoints": 400,
-      "checkedAt": "2026-12-28T14:52:51.270Z",
+      "checkedAt": "2026-12-29T01:16:39.883Z",
       "error": null,
-      "observationAgeDays": 12
+      "observationAgeDays": 13
     },
     "NZD": {
       "status": "unavailable",
@@ -8007,7 +8012,7 @@
       "frequency": "daily",
       "latestObservation": null,
       "historyPoints": 0,
-      "checkedAt": "2026-12-28T14:52:51.270Z",
+      "checkedAt": "2026-12-29T01:16:39.883Z",
       "error": "RBNZ B2 spreadsheet: HTTP Error 403: Forbidden; HTML: HTTP 403 at www.rbnz.govt.nz",
       "observationAgeDays": null
     },
@@ -8018,9 +8023,9 @@
       "frequency": "daily",
       "latestObservation": "2026-12-24",
       "historyPoints": 400,
-      "checkedAt": "2026-12-28T14:52:51.270Z",
+      "checkedAt": "2026-12-29T01:16:39.883Z",
       "error": null,
-      "observationAgeDays": 4
+      "observationAgeDays": 5
     },
     "CHF": {
       "status": "stale_or_source_failed",
@@ -8029,9 +8034,9 @@
       "frequency": "monthly",
       "latestObservation": "2025-07-01",
       "historyPoints": 7,
-      "checkedAt": "2026-12-28T14:52:51.270Z",
+      "checkedAt": "2026-12-29T01:16:39.883Z",
       "error": null,
-      "observationAgeDays": 545
+      "observationAgeDays": 546
     }
   },
   "comparisonBenchmarks": {
