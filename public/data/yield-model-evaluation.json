@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T13:59:50.398Z",
+  "generatedAt": "2026-12-29T22:51:58.123Z",
   "purpose": "Independent research validation only; not used by policy divergence engine",
   "horizonDays": 90,
   "minimumIndependentOutcomes": 30,
@@ -21,9 +21,9 @@
   "coverage": {
     "USD": {
       "sourceStatus": "current",
-      "historyPoints": 247,
+      "historyPoints": 248,
       "earliestObservation": "2026-01-02",
-      "latestObservation": "2026-12-28",
+      "latestObservation": "2026-12-29",
       "recordedPolicyDecisions": 2,
       "outcomesWithAtLeast90DaysElapsed": 0
     },
