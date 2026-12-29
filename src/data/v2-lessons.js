@@ -82,7 +82,8 @@ export const lessons = [
       "what-is-interest-rate-divergence",
       "central-bank-policy-divergence-checklist",
       "cpi-inflation-forex",
-      "nfp-nonfarm-payrolls-forex"
+      "nfp-nonfarm-payrolls-forex",
+      "terms-of-trade-australian-dollar"
     ]
   },
   {
@@ -1400,7 +1401,8 @@ export const lessons = [
       "cpi-inflation-forex",
       "nfp-nonfarm-payrolls-forex",
       "forex-fundamental-analysis",
-      "expected-rate-gaps"
+      "expected-rate-gaps",
+      "terms-of-trade-australian-dollar"
     ]
   },
   {
@@ -1479,6 +1481,95 @@ export const lessons = [
       "cpi-inflation-forex",
       "forex-fundamental-analysis",
       "real-interest-rates-forex",
+      "expected-rate-gaps"
+    ]
+  },
+  {
+    "slug": "terms-of-trade-australian-dollar",
+    "title": "Terms of Trade Explained: How Commodity Prices Affect the Australian Dollar",
+    "description": "Learn how to calculate terms of trade, why iron ore and other export prices matter for AUD, and why AUD/USD can fall even as export prices rise.",
+    "answer": "The terms of trade measures export prices relative to import prices. An improvement means exports buy more imports, which can support Australian income and demand for the Australian dollar. AUD/USD also reflects US monetary policy, global risk sentiment and expectations, so a rise in the terms of trade does not guarantee a stronger AUD.",
+    "published": "2026-12-29",
+    "updated": "2026-12-29",
+    "sections": [
+      {
+        "heading": "What are the terms of trade?",
+        "paragraphs": [
+          "The terms of trade is a relative price measure. Divide a country's export price index by its import price index and multiply by 100. Use compatible indexes with the same reference basis and period. The result is an index, not an exchange rate, and it does not directly measure the quantity of goods exported.",
+          "Australia's national accounts and balance-of-payments statistics offer broader measures of export and import prices than merchandise-only trade price indexes. Check the coverage of the series before comparing readings. A rise in export earnings could reflect higher prices, greater quantities or both, while the terms of trade concerns relative prices."
+        ]
+      },
+      {
+        "heading": "How do you calculate the terms of trade?",
+        "paragraphs": [
+          "Consider a hypothetical economy with both export and import price indexes initially at 100. Its terms of trade index is 100. If export prices rise to 120 and import prices rise to 110, the new index is 120 ÷ 110 × 100 = 109.09, an improvement of 9.09% from the starting level.",
+          "If exports instead stay at 100 and imports fall to 90, the index rises to 111.11. An improvement can therefore result from cheaper imports rather than stronger export demand. Conversely, export prices can rise while the terms of trade deteriorates if import prices rise faster.",
+          "These are illustrative calculations, not Australian economic observations. Index values are not prices in Australian dollars, and a 9.09% improvement in the index does not imply a 9.09% change in AUD/USD."
+        ]
+      },
+      {
+        "heading": "Why do commodity prices matter for AUD?",
+        "paragraphs": [
+          "Iron ore, coal, natural gas and agricultural products are important Australian exports. When the prices of exports rise relative to imports, exporters can earn greater income for a given volume. That may support spending, investment and demand for Australian dollars, particularly if the improvement is expected to persist.",
+          "The Reserve Bank of Australia's March 2021 bulletin identifies relative interest rates and the terms of trade as important longer-run exchange-rate drivers, while changes in global risk appetite can be particularly influential over shorter periods. The RBA's educational explainer describes how commodity export prices and international capital flows can affect the currency.",
+          "Commodity prices are not interchangeable. A rise in an exported commodity price and a rise in a major import price may have opposite effects on the relative price index. Also, a single iron ore quote is not the entire terms-of-trade series. Check export and import weights, contracts, and the observation dates."
+        ]
+      },
+      {
+        "heading": "Can the Australian dollar fall when commodity prices rise?",
+        "paragraphs": [
+          "Yes. Consider a hypothetical increase in iron ore prices caused by a supply disruption abroad. Export prices may rise, but a simultaneous deterioration in global growth expectations could reduce demand for Australian-dollar exposure. The US dollar might strengthen as investors seek liquidity, even as the Australian export price outlook improves.",
+          "Another possibility is that markets expect US rates to remain higher for longer while Australian policy expectations are unchanged. The relative interest-rate outlook may then work against AUD/USD. Commodity prices, rate differentials and currency flows can deliver conflicting signals.",
+          "An exchange rate already reflects expectations. Strong commodity prices that investors anticipated need not produce a further appreciation at the time of a statistical release. Treat the terms of trade as a macroeconomic input, not a stand-alone trading signal."
+        ]
+      },
+      {
+        "heading": "How is the terms of trade different from the trade balance and GDP?",
+        "paragraphs": [
+          "The trade balance is the value of exports minus the value of imports over a period. It depends on both prices and quantities. A better terms of trade can coexist with a deteriorating trade balance if export volumes fall or import volumes rise sufficiently.",
+          "Real GDP measures production volumes after adjusting for price changes. An improvement in export prices relative to import prices may increase real purchasing power without the same percentage increase in real output. A researcher should look at output, income and trade data separately instead of treating them as equivalent."
+        ]
+      },
+      {
+        "heading": "A repeatable AUD research checklist",
+        "paragraphs": [
+          "First record the official terms-of-trade series, release date, reference quarter and previous observation. Check whether the movement reflects exports, imports or both. Separate a change in the price index from changes in export volumes. Compare commodity price data over consistent periods and note any revisions.",
+          "Next compare Australian inflation and employment with the other economy's releases. For AUD/USD, review the RBA and Fed effective benchmarks and dated yield observations. For AUD/JPY, consider Japanese monetary policy and changes in global risk sentiment as well as Australia's export conditions. Do not compare policy benchmarks with executable broker financing costs.",
+          "Finally record competing explanations for the exchange-rate move and what new evidence would challenge each one. Trade90's pair pages provide dated policy and macro comparisons; the official statistical series should be consulted separately for the terms of trade. Currency prices can move sharply and execution costs can rise. This research framework does not predict returns."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Reserve Bank of Australia: Drivers of the Australian Dollar Exchange Rate",
+        "url": "https://www.rba.gov.au/education/resources/explainers/drivers-of-the-aud-exchange-rate.html"
+      },
+      {
+        "name": "RBA Bulletin, March 2021: Determinants of the Australian Dollar Over Recent Years",
+        "url": "https://www.rba.gov.au/publications/bulletin/2021/mar/determinants-of-the-australian-dollar-over-recent-years.html"
+      },
+      {
+        "name": "RBA: Australia and the Global Economy – The Terms of Trade Boom",
+        "url": "https://www.rba.gov.au/education/resources/explainers/australia-and-the-global-economy.html"
+      },
+      {
+        "name": "Australian Bureau of Statistics: International Trade Price Indexes methodology, September 2026",
+        "url": "https://www.abs.gov.au/methodologies/international-trade-price-indexes-australia-methodology/sep-2026"
+      },
+      {
+        "name": "ABS: Balance of Payments and International Investment Position methodology",
+        "url": "https://www.abs.gov.au/methodologies/balance-payments-and-international-investment-position-australia-methodology/sep-2022"
+      }
+    ],
+    "relatedPairs": [
+      "aud-usd",
+      "aud-jpy",
+      "aud-cad"
+    ],
+    "related": [
+      "forex-fundamental-analysis",
+      "gdp-economic-growth-forex",
+      "what-is-interest-rate-divergence",
       "expected-rate-gaps"
     ]
   }
