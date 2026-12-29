@@ -1,9 +1,16 @@
 {
   "schemaVersion": 1,
   "kind": "official_discovered_publications",
-  "lastCompiledAt": "2026-12-29T01:16:37.720Z",
-  "lastSourceScanAt": "2026-12-29T01:16:37.720Z",
+  "lastCompiledAt": "2026-12-29T03:02:37.495Z",
+  "lastSourceScanAt": "2026-12-29T03:02:37.495Z",
   "items": [
+    {
+      "code": "USD",
+      "bank": "Fed",
+      "title": "Minutes of the Federal Open Market Committee, July 28–29, 2026",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260819a.htm",
+      "firstSeenAt": "2026-12-29T03:02:37.495Z"
+    },
     {
       "code": "USD",
       "bank": "Fed",
@@ -1115,13 +1122,6 @@
       "bank": "Fed",
       "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the September 15-16 FOMC meeting",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916b.htm",
-      "firstSeenAt": "2026-10-17T12:41:15.375Z"
-    },
-    {
-      "code": "USD",
-      "bank": "Fed",
-      "title": "Minutes of the Board's discount rate meetings on July 20 and July 29, 2026",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260825a.htm",
       "firstSeenAt": "2026-10-17T12:41:15.375Z"
     }
   ],
