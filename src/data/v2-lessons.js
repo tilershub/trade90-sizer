@@ -83,7 +83,8 @@ export const lessons = [
       "central-bank-policy-divergence-checklist",
       "cpi-inflation-forex",
       "nfp-nonfarm-payrolls-forex",
-      "terms-of-trade-australian-dollar"
+      "terms-of-trade-australian-dollar",
+      "pmi-purchasing-managers-index-forex"
     ]
   },
   {
@@ -144,7 +145,8 @@ export const lessons = [
       "aud-usd"
     ],
     "related": [
-      "central-bank-policy-divergence-checklist"
+      "central-bank-policy-divergence-checklist",
+      "oil-prices-canadian-dollar-usd-cad"
     ]
   },
   {
@@ -1402,7 +1404,8 @@ export const lessons = [
       "nfp-nonfarm-payrolls-forex",
       "forex-fundamental-analysis",
       "expected-rate-gaps",
-      "terms-of-trade-australian-dollar"
+      "terms-of-trade-australian-dollar",
+      "pmi-purchasing-managers-index-forex"
     ]
   },
   {
@@ -1570,7 +1573,165 @@ export const lessons = [
       "forex-fundamental-analysis",
       "gdp-economic-growth-forex",
       "what-is-interest-rate-divergence",
+      "expected-rate-gaps",
+      "oil-prices-canadian-dollar-usd-cad"
+    ]
+  },
+  {
+    "slug": "pmi-purchasing-managers-index-forex",
+    "title": "What Is PMI in Forex? How Purchasing Managers' Index Data Affect Currencies",
+    "description": "Learn what PMI readings above and below 50 mean, how to calculate a diffusion index, compare manufacturing and services, and interpret forex reactions.",
+    "answer": "The Purchasing Managers' Index (PMI) is a survey-based indicator of changes in business conditions. A reading above 50 indicates an overall improvement relative to the preceding month, while below 50 indicates deterioration. For forex research, the surprise relative to expectations and its implications for relative monetary policy matter more than the headline alone.",
+    "published": "2026-12-29",
+    "updated": "2026-12-29",
+    "sections": [
+      {
+        "heading": "What does a PMI reading measure?",
+        "paragraphs": [
+          "PMI surveys ask businesses about changes in activity and other operating conditions compared with the previous month. Unlike gross domestic product, which measures economic output across a defined accounting period, PMI provides a relatively early indication of the direction of surveyed business conditions. It is not a direct measure of output in dollars or a percentage growth rate.",
+          "S&P Global and the Institute for Supply Management publish separate survey series. Differences in respondents, sectors, methodology and release schedules mean their readings need not coincide. Identify the provider and exact index before comparing data. A manufacturing headline and a services activity index do not measure identical things."
+        ]
+      },
+      {
+        "heading": "How do you calculate a diffusion index?",
+        "paragraphs": [
+          "A simple diffusion index assigns a full weight to positive responses and half weight to unchanged responses. In a hypothetical unweighted survey of 100 firms, 35 report rising output, 40 unchanged output and 25 falling output. The index is 35 + 0.5 × 40 = 55. A reading of 55 does not mean output increased by 5% or 55%.",
+          "Now suppose 20 report rising output, 50 no change and 30 falling output. The index is 20 + 0.5 × 50 = 45. The same index can result from many different distributions of answers, and it does not tell us the magnitude of each firm's change.",
+          "Published headline manufacturing indexes combine several components according to the provider's methodology. The simplified calculation above illustrates a single survey variable, not the complete manufacturing headline formula."
+        ]
+      },
+      {
+        "heading": "Can PMI fall while business activity still expands?",
+        "paragraphs": [
+          "Yes. A hypothetical manufacturing reading declining from 54 to 51 remains above the neutral threshold. Surveyed conditions continue improving on balance, but the signal is weaker. A move from 46 to 49 remains below 50 even though conditions are deteriorating less broadly. These distinctions matter when assessing economic momentum.",
+          "Compare the headline with output, orders, employment and pricing measures where available. For example, a manufacturing headline could improve partly because delivery delays become more widespread, while output and new orders weaken. Supply disruptions can complicate interpretation of a headline that incorporates delivery times."
+        ]
+      },
+      {
+        "heading": "How do PMI surprises affect EUR/USD and GBP/USD?",
+        "paragraphs": [
+          "Suppose euro-area PMI was 47 last month, the hypothetical consensus is 48 and the published value is 49. The survey is still below 50, but the actual reading exceeds consensus by one index point. If other evidence is consistent with a better growth outlook, markets might revise expected ECB policy upward relative to the Fed, potentially supporting EUR/USD.",
+          "Alternatively, suppose US services PMI exceeds expectations but pricing components rise sharply and output weakens. The policy implications are less clear: persistent price pressures could favor tighter policy, while weaker demand could favor easing. A stronger headline does not guarantee a stronger dollar.",
+          "For GBP/USD, compare the corresponding UK and US evidence, taking account of different publication times. The currency pair quotes dollars per pound; a stronger pound relative to the dollar raises the pair, all else equal. The observed exchange-rate reaction can differ from a simplified macroeconomic explanation."
+        ]
+      },
+      {
+        "heading": "A repeatable PMI release research routine",
+        "paragraphs": [
+          "Before the release, record the survey provider, country, sector, reference month, previous reading, and timestamped consensus from a separate source. Distinguish early flash estimates from final readings when both are offered. After publication, calculate actual minus consensus in index points and check the underlying components.",
+          "Compare the survey with official GDP, inflation and employment data, recognizing that the reference periods and coverage differ. Use Trade90's pair pages to compare current policy benchmarks and available dated yields. PMI figures and consensus should be obtained from their own verified sources; policy-rate tables alone do not establish expectations.",
+          "Record an alternative explanation and the evidence that would invalidate your interpretation. Currency markets may reprice before a release, and liquidity, spreads or other news can dominate the immediate move. PMI is a research input, not a stand-alone signal or a guarantee of returns."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "S&P Global: PMI methodology and frequently asked questions",
+        "url": "https://www.spglobal.com/market-intelligence/en/solutions/products/resources/pmi-faq"
+      },
+      {
+        "name": "S&P Global: Understanding headline PMI versus subindices",
+        "url": "https://www.spglobal.com/market-intelligence/en/news-insights/research/understanding-headline-pmi-vs-subindices-how-signals-can-be-lost-by-focusing-exclusively-on-the-headline-pmi"
+      },
+      {
+        "name": "S&P Global: Global PMI and GDP as macroeconomic indicators",
+        "url": "https://www.spglobal.com/market-intelligence/en/news-insights/research/2024/11/using-the-global-pmi-instead-of-gdp-as-a-macro-indicator-for-investing-nov24"
+      },
+      {
+        "name": "S&P Global: PMI new export orders methodology",
+        "url": "https://www.spglobal.com/market-intelligence/en/news-insights/research/understanding-pmi-new-export-orders-index-tracking-worldwide-trade-flows-may22"
+      }
+    ],
+    "relatedPairs": [
+      "eur-usd",
+      "gbp-usd",
+      "aud-usd"
+    ],
+    "related": [
+      "forex-fundamental-analysis",
+      "gdp-economic-growth-forex",
+      "cpi-inflation-forex",
+      "nfp-nonfarm-payrolls-forex",
       "expected-rate-gaps"
+    ]
+  },
+  {
+    "slug": "oil-prices-canadian-dollar-usd-cad",
+    "title": "How Oil Prices Affect the Canadian Dollar: A USD/CAD Research Guide",
+    "description": "Understand why rising oil prices can support CAD, how USD/CAD is quoted, and how interest-rate expectations and global risk can reverse the relationship.",
+    "answer": "Higher oil prices can support the Canadian dollar by increasing the value of Canada's energy exports and improving national income. When CAD strengthens relative to USD, USD/CAD falls. The relationship is conditional: the source of the oil-price shock, interest-rate expectations, and broad US dollar movements can outweigh the commodity effect.",
+    "published": "2026-12-29",
+    "updated": "2026-12-29",
+    "sections": [
+      {
+        "heading": "Why is the Canadian dollar linked to oil?",
+        "paragraphs": [
+          "Canada is a significant energy exporter. An increase in the prices received by Canadian producers may raise export earnings, business income and investment incentives. The exchange rate can adjust as investors reassess those economic prospects and the demand for assets denominated in Canadian dollars.",
+          "The Bank of Canada describes the floating exchange rate as a mechanism that helps the economy adjust to external shocks. That does not mean the central bank targets the oil price or a particular USD/CAD exchange rate. Its monetary policy decisions consider inflation and economic conditions rather than enforcing a fixed relationship between crude oil and CAD.",
+          "Oil is one part of Canada's wider commodity exposure. The price actually received by an exporter can differ from an internationally quoted benchmark because of grade, transport, contracts and currency conversion. WTI and Brent are useful reference prices, but neither automatically equals the realized price of every Canadian barrel."
+        ]
+      },
+      {
+        "heading": "Does USD/CAD rise or fall when CAD strengthens?",
+        "paragraphs": [
+          "USD/CAD is quoted in Canadian dollars per US dollar. In a hypothetical move from 1.4000 to 1.3650, one US dollar buys fewer Canadian dollars. USD/CAD has declined by (1.3650 ÷ 1.4000 − 1) × 100 = −2.5%. Measured in US dollars per Canadian dollar, CAD has strengthened by (1.4000 ÷ 1.3650 − 1) × 100, approximately 2.56%.",
+          "The returns are not identical in magnitude because they use reciprocal exchange rates. If oil rises from an illustrative USD 70 to USD 77 per barrel, its gain is 10%. That does not imply a 10% fall in USD/CAD. No fixed conversion between oil returns and currency returns is established by this example."
+        ]
+      },
+      {
+        "heading": "Why does the source of an oil-price increase matter?",
+        "paragraphs": [
+          "In a hypothetical global demand expansion, oil prices could rise alongside stronger growth, improved Canadian export prospects and greater appetite for risk. These conditions may reinforce one another in support of CAD.",
+          "A hypothetical supply disruption can also raise oil prices, but it may increase inflation, reduce real household purchasing power and weaken global growth expectations. If investors prefer US dollar liquidity during the disruption, USD/CAD could rise despite more expensive oil. Domestic Canadian production disruptions can also reduce export volumes while global prices increase.",
+          "The same observed oil-price change can therefore be associated with different exchange-rate outcomes. Identify plausible supply and demand explanations before attributing a currency move to commodities."
+        ]
+      },
+      {
+        "heading": "How do Bank of Canada and Fed rates change the picture?",
+        "paragraphs": [
+          "Suppose oil prices rise while the hypothetical Canadian policy benchmark remains at 3% and the US benchmark rises from 4% to 4.25%. The base-minus-quote USD/CAD policy-rate gap increases from +1 to +1.25 percentage points. This is a simple policy benchmark comparison; it is not a forecast of broker rollover or future spot returns.",
+          "If market expectations for the Fed path rise relative to the Bank of Canada, the rate channel may counteract an improvement in Canadian commodity income. Conversely, changes in expected Canadian policy can reinforce the commodity channel. Compare expected paths as well as effective rates, and do not infer expectations from today's rate gap alone.",
+          "Bank of Canada research has examined energy and non-energy commodity prices, rate differentials and broad dollar factors together. Its 2024 staff research also discusses time-varying systematic currency risks. A fixed oil-only explanation is therefore inadequate for a complete USD/CAD research note."
+        ]
+      },
+      {
+        "heading": "A practical oil and CAD research checklist",
+        "paragraphs": [
+          "Record the commodity benchmark, currency of denomination, observation timestamp and percentage change over a consistent interval. Check whether the move reflects demand, supply or a change in the benchmark spread. Compare Canadian export volumes and price measures rather than assuming higher spot prices translate immediately into export revenue.",
+          "On the Trade90 USD/CAD page, compare the two policy benchmarks, release dates and available government yield observations. Read the latest central-bank statements and evaluate US as well as Canadian data. Compare the currency reaction over the same interval as oil and record other events that could explain it.",
+          "A short research note should distinguish the observed price changes, the proposed economic mechanism and contrary evidence. Historical correlation is not a trading rule; correlations may vary over time, and leverage, spreads, gaps and financing costs can amplify risk. No live price or correlation is asserted in this hypothetical guide."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Bank of Canada: Understanding exchange rates",
+        "url": "https://www.bankofcanada.ca/2020/08/understanding-exchange-rates/"
+      },
+      {
+        "name": "Bank of Canada: Predictive Ability of Commodity Prices for the Canadian Dollar (2016)",
+        "url": "https://www.bankofcanada.ca/2016/03/staff-analytical-note-2016-2/"
+      },
+      {
+        "name": "Bank of Canada: Foreign exchange risk premiums and global currency factors (2024)",
+        "url": "https://www.bankofcanada.ca/2024/07/staff-analytical-note-2024-20/"
+      },
+      {
+        "name": "Bank of Canada: Flexible Exchange Rates, Commodity Prices and Price Stability (2019)",
+        "url": "https://www.bankofcanada.ca/2019/06/flexible-exchange-rates-commodity-prices-and-price-stability/"
+      }
+    ],
+    "relatedPairs": [
+      "usd-cad",
+      "aud-cad",
+      "cad-jpy"
+    ],
+    "related": [
+      "terms-of-trade-australian-dollar",
+      "what-is-interest-rate-divergence",
+      "how-interest-rates-affect-forex",
+      "expected-rate-gaps",
+      "forex-fundamental-analysis"
     ]
   }
 ];
