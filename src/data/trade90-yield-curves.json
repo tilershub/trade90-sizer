@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
   "asOf": "2026-12-28",
-  "generatedAt": "2026-12-29T01:16:39.883Z",
+  "generatedAt": "2026-12-29T13:59:45.115Z",
   "coverage": {
     "total": 8,
-    "current": 4,
-    "stale": 3,
+    "current": 5,
+    "stale": 2,
     "unavailable": 1
   },
   "notes": "2Y and 10Y sovereign yields. Instrument definitions and publication frequencies differ; pair spreads are context only. Never use this file as policy-rate forecasts.",
@@ -1261,21 +1261,16 @@
     },
     "EUR": {
       "verified": true,
-      "asOf": "2026-12-24",
+      "asOf": "2026-12-28",
       "source": "https://data.ecb.europa.eu/data/datasets/YC",
       "kind": "fitted_sovereign_spot",
       "frequency": "daily",
       "provider": "ECB euro-area AAA government spot curve",
       "yields": {
-        "2Y": 3.0220145459,
-        "10Y": 3.2999501532
+        "2Y": 3.0049943381,
+        "10Y": 3.3094149421
       },
       "history": [
-        {
-          "date": "2025-06-05",
-          "2Y": 1.8250862266,
-          "10Y": 2.6470041589
-        },
         {
           "date": "2025-06-06",
           "2Y": 1.8622240107,
@@ -3270,6 +3265,11 @@
           "date": "2026-12-24",
           "2Y": 3.0220145459,
           "10Y": 3.2999501532
+        },
+        {
+          "date": "2026-12-28",
+          "2Y": 3.0049943381,
+          "10Y": 3.3094149421
         }
       ]
     },
@@ -3872,42 +3872,17 @@
       ]
     },
     "AUD": {
-      "verified": false,
-      "asOf": "2026-12-16",
+      "verified": true,
+      "asOf": "2026-12-23",
       "source": "https://www.rba.gov.au/statistics/tables/",
       "kind": "sovereign_assessed_yield",
       "frequency": "weekly_publication",
       "provider": "RBA Australian government bond assessed closing yield",
       "yields": {
-        "2Y": 4.465,
-        "10Y": 4.668
+        "2Y": 4.583,
+        "10Y": 4.823
       },
       "history": [
-        {
-          "date": "2025-05-22",
-          "2Y": 3.414,
-          "10Y": 4.445
-        },
-        {
-          "date": "2025-05-23",
-          "2Y": 3.395,
-          "10Y": 4.41
-        },
-        {
-          "date": "2025-05-26",
-          "2Y": 3.366,
-          "10Y": 4.371
-        },
-        {
-          "date": "2025-05-27",
-          "2Y": 3.33,
-          "10Y": 4.302
-        },
-        {
-          "date": "2025-05-28",
-          "2Y": 3.362,
-          "10Y": 4.321
-        },
         {
           "date": "2025-05-29",
           "2Y": 3.379,
@@ -5882,6 +5857,31 @@
           "date": "2026-12-16",
           "2Y": 4.465,
           "10Y": 4.668
+        },
+        {
+          "date": "2026-12-17",
+          "2Y": 4.503,
+          "10Y": 4.731
+        },
+        {
+          "date": "2026-12-18",
+          "2Y": 4.523,
+          "10Y": 4.768
+        },
+        {
+          "date": "2026-12-21",
+          "2Y": 4.53,
+          "10Y": 4.769
+        },
+        {
+          "date": "2026-12-22",
+          "2Y": 4.549,
+          "10Y": 4.793
+        },
+        {
+          "date": "2026-12-23",
+          "2Y": 4.583,
+          "10Y": 4.823
         }
       ]
     },
@@ -7957,7 +7957,7 @@
       "frequency": "daily",
       "latestObservation": "2026-12-28",
       "historyPoints": 247,
-      "checkedAt": "2026-12-29T01:16:39.883Z",
+      "checkedAt": "2026-12-29T13:59:45.115Z",
       "error": null,
       "observationAgeDays": 1
     },
@@ -7966,11 +7966,11 @@
       "source": "https://data.ecb.europa.eu/data/datasets/YC",
       "kind": "fitted_sovereign_spot",
       "frequency": "daily",
-      "latestObservation": "2026-12-24",
+      "latestObservation": "2026-12-28",
       "historyPoints": 400,
-      "checkedAt": "2026-12-29T01:16:39.883Z",
+      "checkedAt": "2026-12-29T13:59:45.115Z",
       "error": null,
-      "observationAgeDays": 5
+      "observationAgeDays": 1
     },
     "GBP": {
       "status": "stale_or_source_failed",
@@ -7979,7 +7979,7 @@
       "frequency": "daily",
       "latestObservation": "2026-12-17",
       "historyPoints": 55,
-      "checkedAt": "2026-12-29T01:16:39.883Z",
+      "checkedAt": "2026-12-29T13:59:45.115Z",
       "error": null,
       "observationAgeDays": 12
     },
@@ -7990,20 +7990,20 @@
       "frequency": "daily",
       "latestObservation": "2026-12-25",
       "historyPoints": 59,
-      "checkedAt": "2026-12-29T01:16:39.883Z",
+      "checkedAt": "2026-12-29T13:59:45.115Z",
       "error": null,
       "observationAgeDays": 4
     },
     "AUD": {
-      "status": "stale_or_source_failed",
+      "status": "current",
       "source": "https://www.rba.gov.au/statistics/tables/",
       "kind": "sovereign_assessed_yield",
       "frequency": "weekly_publication",
-      "latestObservation": "2026-12-16",
+      "latestObservation": "2026-12-23",
       "historyPoints": 400,
-      "checkedAt": "2026-12-29T01:16:39.883Z",
+      "checkedAt": "2026-12-29T13:59:45.115Z",
       "error": null,
-      "observationAgeDays": 13
+      "observationAgeDays": 6
     },
     "NZD": {
       "status": "unavailable",
@@ -8012,7 +8012,7 @@
       "frequency": "daily",
       "latestObservation": null,
       "historyPoints": 0,
-      "checkedAt": "2026-12-29T01:16:39.883Z",
+      "checkedAt": "2026-12-29T13:59:45.115Z",
       "error": "RBNZ B2 spreadsheet: HTTP Error 403: Forbidden; HTML: HTTP 403 at www.rbnz.govt.nz",
       "observationAgeDays": null
     },
@@ -8023,7 +8023,7 @@
       "frequency": "daily",
       "latestObservation": "2026-12-24",
       "historyPoints": 400,
-      "checkedAt": "2026-12-29T01:16:39.883Z",
+      "checkedAt": "2026-12-29T13:59:45.115Z",
       "error": null,
       "observationAgeDays": 5
     },
@@ -8034,7 +8034,7 @@
       "frequency": "monthly",
       "latestObservation": "2025-07-01",
       "historyPoints": 7,
-      "checkedAt": "2026-12-29T01:16:39.883Z",
+      "checkedAt": "2026-12-29T13:59:45.115Z",
       "error": null,
       "observationAgeDays": 546
     }
@@ -8046,7 +8046,7 @@
       "kind": "sovereign_benchmark_yield",
       "frequency": "daily",
       "verified": true,
-      "asOf": "2026-12-28",
+      "asOf": "2026-12-29",
       "history": [
         {
           "date": "2025-06-05",
@@ -10037,6 +10037,11 @@
           "date": "2026-12-28",
           "2Y": 3.06,
           "10Y": 3.27
+        },
+        {
+          "date": "2026-12-29",
+          "2Y": 3.09,
+          "10Y": 3.32
         }
       ],
       "error": null
