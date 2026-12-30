@@ -24,7 +24,7 @@ const faqSchema={"@context":"https://schema.org","@type":"FAQPage","@id":url+"#f
 <script type="application/ld+json" set:html={JSON.stringify(article)}/><script type="application/ld+json" set:html={JSON.stringify(crumbs)}/><script type="application/ld+json" set:html={JSON.stringify(faqSchema)}/>
 <main class="wrap wk">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/weekly/">Weekly digest</a> / {d.rangeLabel}</nav>
-<header class="page-intro"><div class="eyebrow">Weekly central bank digest · {d.slug.toUpperCase().replace("-"," ")}</div><h1>Central bank rates and rate gaps: week of {d.rangeLabel}</h1><p class="direct-answer">{d.summary}</p><p class="byline">By <a href="/about/#publisher" rel="author">Charitha Amarasinghe</a>, TRADE90 · Published <time datetime={published}>{published}</time> · Generated from dated model snapshots</p></header>
+<header class="page-intro"><div class="eyebrow">Weekly central bank digest · {d.slug.toUpperCase().replace("-"," ")}</div><h1>Central bank rates and rate gaps: week of {d.rangeLabel}</h1><p class="direct-answer">{d.summary}</p><p class="byline">By <a href="/about/#publisher" rel="author">Charitha Amarasinghe</a>, RATE90 · Published <time datetime={published}>{published}</time> · Generated from dated model snapshots</p></header>
 <Digest digest={d} />
 <nav class="wk-pager" aria-label="Other weeks">{older?<a href={"/weekly/"+older.slug+"/"}>← {older.rangeLabel}</a>:<span></span>}<a href="/weekly/">All weekly digests</a>{newer?<a href={"/weekly/"+newer.slug+"/"}>{newer.rangeLabel} →</a>:<span></span>}</nav>
 </main>

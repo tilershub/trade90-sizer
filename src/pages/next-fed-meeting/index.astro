@@ -12,14 +12,14 @@ const title = next ? "Next Fed Meeting: " + usShortDate(next.date) + " | FOMC Sc
 const lastText = last ? (last.changeBp === 0 ? "held rates at " + ctx.fedRange : last.changeBp > 0 ? "raised rates by " + last.changeBp + " bp to " + ctx.fedRange : last.changeBp < 0 ? "cut rates by " + Math.abs(last.changeBp) + " bp to " + ctx.fedRange : "set the range at " + ctx.fedRange) + " on " + usDate(last.decisionDate) : null;
 const answer = next
   ? "The next Federal Reserve (FOMC) meeting is " + (next.startDate ? usDate(next.startDate).replace(/^(\w+ \d+), (\d{4})$/, "$1–" + new Date(next.date + "T12:00:00Z").getUTCDate() + ", $2") : usDate(next.date)) + ". The rate decision is announced on " + usDate(next.date) + " at 2:00 p.m. " + next.zone + " (" + next.statementUtcText + "), followed by the Chair's press conference at 2:30 p.m. " + next.zone + "." + (next.projections ? " This meeting includes new economic projections (the dot plot)." : "")
-  : "No upcoming FOMC meeting is listed in the TRADE90 calendar. Check the Federal Reserve's official calendar.";
+  : "No upcoming FOMC meeting is listed in the RATE90 calendar. Check the Federal Reserve's official calendar.";
 const description = (next ? "Next Fed meeting: " + usShortDate(next.date) + ", decision at 2:00 PM " + next.zone + " (" + next.statementUtcText + "). " : "") + "Current Fed target range: " + ctx.fedRange + ". See upcoming FOMC dates, statement and press conference times.";
 const faq = [
   { q: "When is the next Fed meeting?", a: answer },
   { q: "What time does the Fed announce its rate decision?", a: "The FOMC releases its policy statement at 2:00 p.m. Eastern Time on the second day of each meeting, and the Chair's press conference begins at 2:30 p.m. Eastern Time. That is 18:00 UTC when US daylight saving time is in effect and 19:00 UTC in winter." },
   { q: "What is the Fed interest rate right now?", a: "The federal funds target range is " + ctx.fedRange + (lastText ? ". At its last meeting the Fed " + lastText + "." : ".") },
   { q: "How many times does the Fed meet in 2027?", a: "The Fed's revised schedule, published on November 12, 2026, lists eight FOMC meetings in 2027. Seven end with a policy decision; the October 26–27 meeting is reserved for discussion of longer-term strategy, with no rate decision. The last decision of 2027 is scheduled for November 17." },
-  { q: "Will the Fed raise or cut rates at the next meeting?", a: "TRADE90 does not forecast Fed decisions. Market pricing, such as futures-implied probabilities, shows what investors expect; the 2-year Treasury yield is one public indicator" + (ctx.twoYearMinusFedBp !== null ? ", and it is currently " + Math.abs(ctx.twoYearMinusFedBp) + " bp " + (ctx.twoYearMinusFedBp >= 0 ? "above" : "below") + " the midpoint of the Fed's range" : "") + "." }
+  { q: "Will the Fed raise or cut rates at the next meeting?", a: "RATE90 does not forecast Fed decisions. Market pricing, such as futures-implied probabilities, shows what investors expect; the 2-year Treasury yield is one public indicator" + (ctx.twoYearMinusFedBp !== null ? ", and it is currently " + Math.abs(ctx.twoYearMinusFedBp) + " bp " + (ctx.twoYearMinusFedBp >= 0 ? "above" : "below") + " the midpoint of the Fed's range" : "") + "." }
 ];
 const PID = "https://tradeninety.com/about/#charitha-amarasinghe";
 const schemas = [
@@ -36,7 +36,7 @@ const schemas = [
     <div class="eyebrow">Federal Reserve · FOMC schedule</div>
     <h1>When is the next Fed meeting? FOMC schedule and decision times</h1>
     <p class="direct-answer">{answer}</p>
-    <p class="byline">Fed funds rate now: <strong>{ctx.fedRange}</strong>{last && <> · Last decision: <a href={"/decisions/" + last.id + "/"}>{usShortDate(last.decisionDate)}</a></>} · By <a href="/about/#publisher" rel="author">Charitha Amarasinghe</a>, TRADE90</p>
+    <p class="byline">Fed funds rate now: <strong>{ctx.fedRange}</strong>{last && <> · Last decision: <a href={"/decisions/" + last.id + "/"}>{usShortDate(last.decisionDate)}</a></>} · By <a href="/about/#publisher" rel="author">Charitha Amarasinghe</a>, RATE90</p>
   </header>
   {next && <section class="section article-section fm-next"><h2>Next decision: {usDate(next.date)}</h2>
     <div class="fm-times">
