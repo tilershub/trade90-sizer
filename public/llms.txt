@@ -1,12 +1,12 @@
-# TRADE90
+# RATE90 (formerly TRADE90)
 
-> Source-linked central-bank policy research covering eight currencies and 28 forex pairs. Educational information, not trading signals or investment advice.
+> Global Financial Intelligence — Rates. Markets. Insights. Source-linked central-bank policy research covering eight currencies and 28 forex pairs. Educational information, not trading signals or investment advice.
 
 Policy rates and economic observations have different reporting dates. Read the dates, sources and methodology on each page. Do not treat unavailable forward-rate estimates as forecasts.
 
-Published by Charitha Amarasinghe, a retail forex trader with 10 years of trading experience. TRADE90 is not a broker or trading platform and is not affiliated with similarly named trading products.
+Published by Charitha Amarasinghe, a retail forex trader with 10 years of trading experience. RATE90 is not a broker or trading platform and is not affiliated with similarly named trading products.
 
-Key definitions: a policy-rate differential is the base currency benchmark minus the quote currency benchmark, in basis points (1 percentage point = 100 basis points). The Federal Reserve publishes a target range; TRADE90 uses its midpoint for gap calculations. When citing a figure, include the date shown on the page.
+Key definitions: a policy-rate differential is the base currency benchmark minus the quote currency benchmark, in basis points (1 percentage point = 100 basis points). The Federal Reserve publishes a target range; RATE90 uses its midpoint for gap calculations. When citing a figure, include the date shown on the page.
 
 ## Research
 - [Next Fed meeting](https://tradeninety.com/next-fed-meeting/): Next FOMC decision date and time in ET and UTC, the full schedule and current US rates.

@@ -23,7 +23,7 @@ export function feedItems() {
 export function GET() {
   const items = feedItems();
   const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
-    + "<title>TRADE90: forex fundamental analysis and macro research</title><link>" + ORIGIN + "/</link>"
+    + "<title>RATE90: forex fundamental analysis and macro research</title><link>" + ORIGIN + "/</link>"
     + "<description>Weekly digests, verified central bank decisions and guides on interest-rate differentials across 28 forex pairs.</description>"
     + "<language>en</language>" + '<atom:link href="' + ORIGIN + '/rss.xml" rel="self" type="application/rss+xml"/>'
     + (items[0] ? "<lastBuildDate>" + items[0].date.toUTCString() + "</lastBuildDate>" : "")

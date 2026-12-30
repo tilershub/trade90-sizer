@@ -1,28 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <!-- Background -->
-  <rect width="1200" height="630" fill="#0f172a"/>
-  <!-- Subtle grid lines -->
-  <line x1="0" y1="210" x2="1200" y2="210" stroke="#1e293b" stroke-width="1"/>
-  <line x1="0" y1="420" x2="1200" y2="420" stroke="#1e293b" stroke-width="1"/>
-  <line x1="400" y1="0" x2="400" y2="630" stroke="#1e293b" stroke-width="1"/>
-  <line x1="800" y1="0" x2="800" y2="630" stroke="#1e293b" stroke-width="1"/>
-  <!-- Left emerald accent bar -->
-  <rect x="0" y="0" width="10" height="630" fill="#10b981"/>
-  <!-- Top accent line -->
-  <rect x="10" y="0" width="1190" height="4" fill="#10b981" opacity="0.3"/>
-  <!-- TRADE90 wordmark -->
-  <text x="100" y="290" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-weight="900" font-size="108" fill="#ffffff" letter-spacing="-5">TRADE90</text>
-  <!-- Emerald divider -->
-  <rect x="100" y="320" width="80" height="5" fill="#10b981" rx="2"/>
-  <!-- Tagline -->
-  <text x="100" y="385" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-weight="400" font-size="34" fill="#94a3b8" letter-spacing="0">Position Size Calculator for Funded Traders</text>
-  <!-- Sub-line -->
-  <text x="100" y="435" font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-weight="700" font-size="20" fill="#10b981" letter-spacing="4">TRADENINETY.COM</text>
-  <!-- Decorative emerald circle top-right -->
-  <circle cx="1100" cy="120" r="180" fill="#10b981" opacity="0.04"/>
-  <circle cx="1100" cy="120" r="120" fill="#10b981" opacity="0.06"/>
-  <circle cx="1100" cy="120" r="60" fill="#10b981" opacity="0.10"/>
-  <!-- Bottom right badge -->
-  <rect x="920" y="490" width="220" height="60" rx="12" fill="#10b981" opacity="0.12"/>
-  <text x="1030" y="527" font-family="system-ui,-apple-system,sans-serif" font-weight="800" font-size="16" fill="#10b981" text-anchor="middle" letter-spacing="2">FREE CALCULATOR</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="RATE90 — Global Financial Intelligence. Rates. Markets. Insights.">
+<rect width="1200" height="630" fill="#080F1D"/><rect width="1200" height="8" fill="#38BDF8"/><g stroke="#334155" opacity=".28" stroke-width="1"><path d="M0 150H1200M0 300H1200M0 450H1200M300 0V630M600 0V630M900 0V630"/></g>
+<path d="M800 423L875 350 927 372 990 267 1055 292 1155 183" stroke="#38BDF8" stroke-width="3" opacity=".38" fill="none"/><g fill="#38BDF8" opacity=".18"><rect x="870" y="410" width="32" height="65"/><rect x="922" y="387" width="32" height="88"/><rect x="974" y="337" width="32" height="138"/><rect x="1026" y="350" width="32" height="125"/><rect x="1078" y="294" width="32" height="181"/></g>
+<g font-family="Inter,DejaVu Sans,Arial,sans-serif"><text x="82" y="241" font-size="112" font-weight="900" letter-spacing="-5" fill="#F8FAFC">RATE<tspan fill="#38BDF8">90</tspan></text>
+<text x="87" y="319" font-size="40" font-weight="600" fill="#F8FAFC">Global Financial Intelligence</text><text x="87" y="377" font-size="32" fill="#94A3B8">Rates. Markets. Insights.</text>
+<rect y="480" width="1200" height="150" fill="#142033"/><rect x="87" y="522" width="5" height="50" rx="2" fill="#38BDF8"/><text x="109" y="554" font-size="28" fill="#F8FAFC">Intelligence beyond price.</text></g></svg>
