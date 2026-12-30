@@ -1,9 +1,16 @@
 {
   "schemaVersion": 1,
   "kind": "official_discovered_publications",
-  "lastCompiledAt": "2026-12-29T22:51:51.760Z",
-  "lastSourceScanAt": "2026-12-29T22:51:51.760Z",
+  "lastCompiledAt": "2026-12-30T00:49:04.383Z",
+  "lastSourceScanAt": "2026-12-30T00:49:04.383Z",
   "items": [
+    {
+      "code": "USD",
+      "bank": "Fed",
+      "title": "Minutes of the Board's discount rate meetings on August 17, September 9, and September 16, 2026",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261013a.htm",
+      "firstSeenAt": "2026-12-30T00:49:04.383Z"
+    },
     {
       "code": "USD",
       "bank": "Fed",
@@ -1115,13 +1122,6 @@
       "bank": "RBNZ",
       "title": "Enhanced Monetary Policy Committee transparency changes announced",
       "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/04/enhanced-monetary-policy-committee-transparency-changes-announced",
-      "firstSeenAt": "2026-10-17T12:41:15.375Z"
-    },
-    {
-      "code": "NZD",
-      "bank": "RBNZ",
-      "title": "Expanded April Monetary Policy Review and change to focus of Business NZ speech",
-      "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/03/expanded-april-monetary-policy-review-and-change-to-focus-of-business-nz-speech",
       "firstSeenAt": "2026-10-17T12:41:15.375Z"
     }
   ],
