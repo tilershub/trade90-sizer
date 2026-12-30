@@ -36,7 +36,7 @@ export const lessons = [
         "heading": "4. Compare real GDP growth on the same basis",
         "paragraphs": [
           "Real GDP adjusts economic output for price changes. For a cross-country growth comparison, distinguish quarter-on-quarter growth, year-on-year growth and annualised quarterly growth. A 0.5% quarterly increase is approximately 2.02% at an annualised pace: (1.005 to the fourth power minus 1) multiplied by 100. These describe the same hypothetical quarter using different conventions.",
-          "Trade90’s comparison charts label quarterly growth without annualising it. Read the source notes for revisions and changes in geographical composition. Comparing a large economy’s GDP in dollars with a small economy’s GDP in dollars answers a different question from comparing their growth rates."
+          "RATE90’s comparison charts label quarterly growth without annualising it. Read the source notes for revisions and changes in geographical composition. Comparing a large economy’s GDP in dollars with a small economy’s GDP in dollars answers a different question from comparing their growth rates."
         ]
       },
       {
@@ -103,7 +103,7 @@ export const lessons = [
         "heading": "How do you calculate a rate gap?",
         "paragraphs": [
           "Subtract the quote currency's policy rate from the base currency's policy rate. Multiply the result in percentage points by 100 to express it in basis points.",
-          "For example, if the base benchmark is 4.00% and the quote benchmark is 2.50%, the signed difference is +150 basis points. If the quote has the higher rate instead, the signed result is negative. Trade90 ranks pairs by the absolute size of the gap while preserving the base-minus-quote sign."
+          "For example, if the base benchmark is 4.00% and the quote benchmark is 2.50%, the signed difference is +150 basis points. If the quote has the higher rate instead, the signed result is negative. RATE90 ranks pairs by the absolute size of the gap while preserving the base-minus-quote sign."
         ]
       },
       {
@@ -152,7 +152,7 @@ export const lessons = [
   {
     "slug": "expected-rate-gaps",
     "title": "Policy Scenarios vs Market-Implied Interest Rate Expectations",
-    "description": "Distinguish published policy rates, conditional macro scenarios and market-implied pricing. Understand what Trade90’s 90-day outlook measures.",
+    "description": "Distinguish published policy rates, conditional macro scenarios and market-implied pricing. Understand what RATE90’s 90-day outlook measures.",
     "sections": [
       {
         "heading": "Current policy is not the whole story",
@@ -177,9 +177,9 @@ export const lessons = [
         ]
       },
       {
-        "heading": "What does Trade90’s 90-day outlook measure?",
+        "heading": "What does RATE90’s 90-day outlook measure?",
         "paragraphs": [
-          "Trade90 uses macroeconomic observations and central-bank evidence to form conditional 90-day widening, narrowing or uncertain assessments. It does not publish a market-implied forward-rate assessment or require a licensed forward-pricing feed for this model.",
+          "RATE90 uses macroeconomic observations and central-bank evidence to form conditional 90-day widening, narrowing or uncertain assessments. It does not publish a market-implied forward-rate assessment or require a licensed forward-pricing feed for this model.",
           "A macro score is neither an implied policy rate nor a probability of a rate decision. Check the evidence tier, dated inputs and counterevidence on each pair page. Missing or contradictory evidence can justify an uncertain result; it is not a reason to invent a directional forecast."
         ]
       }
@@ -235,7 +235,7 @@ export const lessons = [
         "heading": "Use policy gaps as context",
         "paragraphs": [
           "Start with the current rates, examine expected changes from verifiable market prices, check the latest bank communications and identify relevant data releases. Then assess whether the resulting uncertainty fits your risk limits.",
-          "Trade90 is intended to make those comparisons transparent. It does not certify trade profitability or provide investment advice."
+          "RATE90 is intended to make those comparisons transparent. It does not certify trade profitability or provide investment advice."
         ]
       }
     ],
@@ -367,7 +367,7 @@ export const lessons = [
         "heading": "How should you use the comparison?",
         "paragraphs": [
           "Check each maturity’s change, the observation date and the matching policy commentary before forming a currency hypothesis. Bond yields reflect more than an expected policy path, including compensation for holding longer maturities.",
-          "Write the explanation as a hypothesis to investigate, not proof of causality. In Trade90, consult Yield Curve Intelligence for available dated curves, then return to the pair’s policy and macro evidence. Never read an unavailable series as a neutral signal."
+          "Write the explanation as a hypothesis to investigate, not proof of causality. In RATE90, consult Yield Curve Intelligence for available dated curves, then return to the pair’s policy and macro evidence. Never read an unavailable series as a neutral signal."
         ]
       }
     ],
@@ -403,7 +403,7 @@ export const lessons = [
       {
         "heading": "Which policy rates belong in the calculation?",
         "paragraphs": [
-          "The Fed publishes a target range for the federal funds rate; Trade90 uses its midpoint for the comparison. The ECB publishes several key rates; the selected euro-area benchmark on Trade90 is the deposit facility rate.",
+          "The Fed publishes a target range for the federal funds rate; RATE90 uses its midpoint for the comparison. The ECB publishes several key rates; the selected euro-area benchmark on RATE90 is the deposit facility rate.",
           "These are different instruments, so the result is a transparent comparison convention rather than an investable yield. A comparison should show the original range and benchmark labels as well as the calculated spread."
         ]
       },
@@ -506,7 +506,7 @@ export const lessons = [
         "heading": "A research checklist before considering carry",
         "paragraphs": [
           "Identify the policy benchmark and its effective date for both currencies. Calculate the signed gap in basis points. Check whether each central bank’s recent guidance points towards a wider or narrower gap. Compare inflation in both economies, because a high nominal rate with higher inflation may offer no real advantage. Finally, read your broker’s actual long and short swap, your margin requirement and the pair’s recent daily range.",
-          "TRADE90 publishes the policy-rate gap and a conditional 90-day policy outlook for 28 pairs. These are research inputs. They are not swap quotes, forecasts of exchange rates or recommendations to hold a position."
+          "RATE90 publishes the policy-rate gap and a conditional 90-day policy outlook for 28 pairs. These are research inputs. They are not swap quotes, forecasts of exchange rates or recommendations to hold a position."
         ]
       }
     ],
@@ -586,7 +586,7 @@ export const lessons = [
         "heading": "Is the interest-rate differential enough to predict a currency?",
         "paragraphs": [
           "No. The differential is one input. Trade flows, government finances, political events, commodity prices and global risk appetite also move exchange rates, and they can dominate for long periods. Safe-haven currencies can strengthen during market stress even when their interest rates are low.",
-          "Use the differential to frame research questions: is the gap widening or narrowing, why, and is that change already expected? TRADE90’s pair pages show the current policy-rate gap and the evidence for each central bank so the two sides can be compared on the same basis."
+          "Use the differential to frame research questions: is the gap widening or narrowing, why, and is that change already expected? RATE90’s pair pages show the current policy-rate gap and the evidence for each central bank so the two sides can be compared on the same basis."
         ]
       }
     ],
@@ -664,7 +664,7 @@ export const lessons = [
         "heading": "Policy rate, market rate and swap compared",
         "paragraphs": [
           "The policy rate is set or targeted by the central bank and changes only at policy decisions. Short-term market rates are set by trading and move daily with expectations. The broker swap is a retail price built on market rates with a markup. Each step moves further from the published central bank figure.",
-          "TRADE90 publishes policy-rate gaps because they are official, dated and comparable across 28 pairs. They show the direction and approximate size of the interest advantage between two currencies. They do not tell you what your broker will credit or charge."
+          "RATE90 publishes policy-rate gaps because they are official, dated and comparable across 28 pairs. They show the direction and approximate size of the interest advantage between two currencies. They do not tell you what your broker will credit or charge."
         ]
       },
       {
@@ -748,9 +748,9 @@ export const lessons = [
         ]
       },
       {
-        "heading": "How does TRADE90 classify central bank stance?",
+        "heading": "How does RATE90 classify central bank stance?",
         "paragraphs": [
-          "TRADE90 records each bank’s latest decision and published guidance with its date and official source, then combines that with inflation, unemployment and growth evidence to describe a conditional policy direction for each currency. When the evidence is incomplete, out of date or mixed, the outlook is shown as uncertain or unavailable instead of being forced into a hawkish or dovish label.",
+          "RATE90 records each bank’s latest decision and published guidance with its date and official source, then combines that with inflation, unemployment and growth evidence to describe a conditional policy direction for each currency. When the evidence is incomplete, out of date or mixed, the outlook is shown as uncertain or unavailable instead of being forced into a hawkish or dovish label.",
           "The classification is experimental research based on published information. It is not a prediction of the next decision and it is not a trading signal."
         ]
       },
@@ -817,7 +817,7 @@ export const lessons = [
         "heading": "How rate gaps are expressed in basis points",
         "paragraphs": [
           "An interest-rate differential is the base currency’s rate minus the quote currency’s rate. In a hypothetical example, a base rate of 2.50% and a quote rate of 3.75% give a gap of −1.25 percentage points, or −125 basis points. The negative sign means the quote currency has the higher rate.",
-          "When a central bank publishes a target range, a single number is needed for the calculation. TRADE90 uses the midpoint of the Federal Reserve’s target range, so a range of 3.75% to 4.00% is treated as 3.875%."
+          "When a central bank publishes a target range, a single number is needed for the calculation. RATE90 uses the midpoint of the Federal Reserve’s target range, so a range of 3.75% to 4.00% is treated as 3.875%."
         ]
       },
       {
@@ -838,7 +838,7 @@ export const lessons = [
         "heading": "How many basis points is a typical central bank move?",
         "paragraphs": [
           "Most major central banks change rates in steps of 25 basis points. Moves of 50 basis points or more are used when a bank wants to act more quickly, and some banks have used smaller steps when rates were very low. The size of a move is itself a signal: a larger-than-usual step is read as urgency.",
-          "The decision calendar and central bank pages on TRADE90 list each bank’s latest decision and current benchmark so the size and date of recent changes can be checked against the official source."
+          "The decision calendar and central bank pages on RATE90 list each bank’s latest decision and current benchmark so the size and date of recent changes can be checked against the official source."
         ]
       }
     ],
@@ -917,7 +917,7 @@ export const lessons = [
         "heading": "Should you trade the decision or wait?",
         "paragraphs": [
           "That depends on your method and risk tolerance; there is no universally correct answer. Trading the release offers the largest moves and the worst execution. Waiting gives up the first move in exchange for normal spreads and a clearer picture of the bank’s message. Holding an existing position through the release means accepting gap risk on its full size.",
-          "Whatever you choose, decide before the announcement and record the reason. TRADE90’s decision calendar lists upcoming meetings for the eight major central banks with links to each official schedule, and each pair page shows the current rate gap going into the decision."
+          "Whatever you choose, decide before the announcement and record the reason. RATE90’s decision calendar lists upcoming meetings for the eight major central banks with links to each official schedule, and each pair page shows the current rate gap going into the decision."
         ]
       }
     ],
@@ -997,7 +997,7 @@ export const lessons = [
         "heading": "Is a higher real interest rate always better for a currency?",
         "paragraphs": [
           "No. A higher real rate is supportive in principle, but it can also reflect weak growth, financial stress or a central bank that is expected to cut soon. Exchange rates respond to how the real rate gap is expected to change, and to factors outside interest rates altogether.",
-          "TRADE90 shows each economy’s policy benchmark alongside its inflation, unemployment and growth observations with their dates and sources, so nominal and real comparisons can be made from the same page. The figures are research inputs, not forecasts."
+          "RATE90 shows each economy’s policy benchmark alongside its inflation, unemployment and growth observations with their dates and sources, so nominal and real comparisons can be made from the same page. The figures are research inputs, not forecasts."
         ]
       }
     ],
@@ -1078,7 +1078,7 @@ export const lessons = [
         "heading": "How should you compare two central banks?",
         "paragraphs": [
           "First compare like with like: note whether each benchmark is a single rate or a range, and record its effective date. Second, calculate the signed gap as the base currency’s rate minus the quote currency’s rate. Third, compare each bank’s position relative to its own inflation goal, because a bank with inflation above target is under different pressure from one with inflation below target. Fourth, check the meeting calendars: the bank that meets next can change the gap first.",
-          "Mandates, targets and meeting schedules are reviewed from time to time, so confirm details on each bank’s own website. TRADE90’s central bank pages list the current benchmark, latest decision and next scheduled decision for all eight, each linked to the official source."
+          "Mandates, targets and meeting schedules are reviewed from time to time, so confirm details on each bank’s own website. RATE90’s central bank pages list the current benchmark, latest decision and next scheduled decision for all eight, each linked to the official source."
         ]
       }
     ],
@@ -1176,7 +1176,7 @@ export const lessons = [
         "paragraphs": [
           "Before publication, write down the exact headline and core series, expected value, previous value, release date and local time, and both central banks’ latest effective policy benchmarks. Keep the observation month separate from the release date.",
           "After publication, calculate the surprise on a like-for-like basis, check the report’s major components and note any revisions or seasonal adjustments. Compare the newest evidence with the other currency’s inflation and labour-market data. If you observe a change in yields or rate expectations, record the instrument and timestamp; do not label a historical policy rate as a market-implied forecast.",
-          "Trade90’s EUR/USD and GBP/USD pair pages provide dated macro evidence, selected effective policy benchmarks and available sovereign yield observations. The daily dashboard shows conditional policy research. Trade90 does not provide a verified live CPI consensus feed on these pages; obtain a separate timestamped consensus before assessing surprises. Do not substitute different reference months or a missing observation with an assumption.",
+          "RATE90’s EUR/USD and GBP/USD pair pages provide dated macro evidence, selected effective policy benchmarks and available sovereign yield observations. The daily dashboard shows conditional policy research. RATE90 does not provide a verified live CPI consensus feed on these pages; obtain a separate timestamped consensus before assessing surprises. Do not substitute different reference months or a missing observation with an assumption.",
           "A research note should end with three statements: what the release actually showed, what policy interpretation is plausible, and what evidence would invalidate that interpretation. News releases can produce wider spreads, gaps and slippage; a stop order does not guarantee its execution price."
         ]
       },
@@ -1273,7 +1273,7 @@ export const lessons = [
         "heading": "A repeatable NFP research checklist",
         "paragraphs": [
           "Before the release: record the expected payroll change, source and timestamp, prior estimates, the release date and both central banks' policy benchmarks. After publication: calculate the surprise, check revisions separately, review earnings, unemployment and participation, then compare the evidence with inflation and the other economy's outlook.",
-          "Trade90’s EUR/USD, GBP/USD and USD/JPY research pages provide dated economic observations and policy context; its yield-curve tool lets you compare available sovereign yields. These are research tools, not a verified live payroll consensus feed. Obtain separately sourced expectations and record market observations with timestamps.",
+          "RATE90’s EUR/USD, GBP/USD and USD/JPY research pages provide dated economic observations and policy context; its yield-curve tool lets you compare available sovereign yields. These are research tools, not a verified live payroll consensus feed. Obtain separately sourced expectations and record market observations with timestamps.",
           "End the research note with the actual reported evidence, a conditional policy interpretation, and what would invalidate it. News releases can cause volatility, wider spreads and slippage; stop orders do not guarantee execution prices. Keep risk decisions separate from macroeconomic interpretation."
         ]
       },
@@ -1367,7 +1367,7 @@ export const lessons = [
         "heading": "A repeatable GDP research checklist",
         "paragraphs": [
           "Identify the reference quarter, release vintage, real or nominal measure, growth convention and seasonal adjustment. Record the consensus and its timestamp independently. Calculate a comparable surprise, then examine expenditure contributions and revisions.",
-          "Compare inflation, employment and policy conditions for both currencies. Observe dated yield changes when available and separate the observed facts from the conditional policy interpretation. Use Trade90’s pair research pages and yield curve tool to organize evidence; they are not a verified live GDP consensus feed.",
+          "Compare inflation, employment and policy conditions for both currencies. Observe dated yield changes when available and separate the observed facts from the conditional policy interpretation. Use RATE90’s pair research pages and yield curve tool to organize evidence; they are not a verified live GDP consensus feed.",
           "End with what changed, what remains uncertain and which next release might alter the interpretation. GDP is backward-looking, subject to measurement revisions and not a standalone trading signal. Economic announcements can cause volatility, wider spreads and execution slippage."
         ]
       }
@@ -1451,7 +1451,7 @@ export const lessons = [
         "paragraphs": [
           "Suppose annual US CPI falls as expected because a prior energy increase drops out of the comparison, while recent underlying monthly inflation remains firm. That headline decline alone may provide little new information about the Fed policy outlook. If current inflation also slows more than expected, the policy interpretation could differ.",
           "For EUR/USD, compare the US CPI evidence with euro-area HICP and the expected policy paths of both the Fed and ECB. For GBP/USD, use the corresponding UK evidence. A change in relative expected rates may influence currency demand, but risk sentiment, growth and positioning can offset it. Do not infer a price direction from base effects alone.",
-          "Trade90 pair pages display dated macro observations and policy benchmarks; they do not establish a live market consensus or isolate base effects automatically. Use the original statistical releases and a separately sourced timestamped consensus when evaluating surprises."
+          "RATE90 pair pages display dated macro observations and policy benchmarks; they do not establish a live market consensus or isolate base effects automatically. Use the original statistical releases and a separately sourced timestamped consensus when evaluating surprises."
         ]
       },
       {
@@ -1538,7 +1538,7 @@ export const lessons = [
         "paragraphs": [
           "First record the official terms-of-trade series, release date, reference quarter and previous observation. Check whether the movement reflects exports, imports or both. Separate a change in the price index from changes in export volumes. Compare commodity price data over consistent periods and note any revisions.",
           "Next compare Australian inflation and employment with the other economy's releases. For AUD/USD, review the RBA and Fed effective benchmarks and dated yield observations. For AUD/JPY, consider Japanese monetary policy and changes in global risk sentiment as well as Australia's export conditions. Do not compare policy benchmarks with executable broker financing costs.",
-          "Finally record competing explanations for the exchange-rate move and what new evidence would challenge each one. Trade90's pair pages provide dated policy and macro comparisons; the official statistical series should be consulted separately for the terms of trade. Currency prices can move sharply and execution costs can rise. This research framework does not predict returns."
+          "Finally record competing explanations for the exchange-rate move and what new evidence would challenge each one. RATE90's pair pages provide dated policy and macro comparisons; the official statistical series should be consulted separately for the terms of trade. Currency prices can move sharply and execution costs can rise. This research framework does not predict returns."
         ]
       }
     ],
@@ -1619,7 +1619,7 @@ export const lessons = [
         "heading": "A repeatable PMI release research routine",
         "paragraphs": [
           "Before the release, record the survey provider, country, sector, reference month, previous reading, and timestamped consensus from a separate source. Distinguish early flash estimates from final readings when both are offered. After publication, calculate actual minus consensus in index points and check the underlying components.",
-          "Compare the survey with official GDP, inflation and employment data, recognizing that the reference periods and coverage differ. Use Trade90's pair pages to compare current policy benchmarks and available dated yields. PMI figures and consensus should be obtained from their own verified sources; policy-rate tables alone do not establish expectations.",
+          "Compare the survey with official GDP, inflation and employment data, recognizing that the reference periods and coverage differ. Use RATE90's pair pages to compare current policy benchmarks and available dated yields. PMI figures and consensus should be obtained from their own verified sources; policy-rate tables alone do not establish expectations.",
           "Record an alternative explanation and the evidence that would invalidate your interpretation. Currency markets may reprice before a release, and liquidity, spreads or other news can dominate the immediate move. PMI is a research input, not a stand-alone signal or a guarantee of returns."
         ]
       }
@@ -1698,7 +1698,7 @@ export const lessons = [
         "heading": "A practical oil and CAD research checklist",
         "paragraphs": [
           "Record the commodity benchmark, currency of denomination, observation timestamp and percentage change over a consistent interval. Check whether the move reflects demand, supply or a change in the benchmark spread. Compare Canadian export volumes and price measures rather than assuming higher spot prices translate immediately into export revenue.",
-          "On the Trade90 USD/CAD page, compare the two policy benchmarks, release dates and available government yield observations. Read the latest central-bank statements and evaluate US as well as Canadian data. Compare the currency reaction over the same interval as oil and record other events that could explain it.",
+          "On the RATE90 USD/CAD page, compare the two policy benchmarks, release dates and available government yield observations. Read the latest central-bank statements and evaluate US as well as Canadian data. Compare the currency reaction over the same interval as oil and record other events that could explain it.",
           "A short research note should distinguish the observed price changes, the proposed economic mechanism and contrary evidence. Historical correlation is not a trading rule; correlations may vary over time, and leverage, spreads, gaps and financing costs can amplify risk. No live price or correlation is asserted in this hypothetical guide."
         ]
       }

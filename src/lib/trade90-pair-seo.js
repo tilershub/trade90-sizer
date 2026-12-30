@@ -14,7 +14,7 @@ const rateText = bank => bank.code === 'USD' ? pct(bank.rate - 0.125) + '–' + 
 
 export const pairNames = pair => cap(CURRENCY_NAMES[pair.base]) + ' vs ' + CURRENCY_NAMES[pair.quote];
 
-// The layout appends " | TRADE90" (10 characters). Keep the whole title within ~62 characters so
+// The layout appends " | RATE90" (10 characters). Keep the whole title within ~62 characters so
 // Google shows it in full; lead with the query people type and the live gap.
 export const TITLE_SUFFIX_LENGTH = 10;
 export function pairTitle(pair) {
@@ -43,7 +43,7 @@ export function gapMovingDecisions(pair, archive, limit = 8) {
 export function latestDecisionAnswer(pair, moves) {
   const d = moves[0];
   if (!d) return null;
-  const effect = d.gapEffectBp === null ? 'TRADE90 has not verified the size of that change, so its effect on the ' + pair.label + ' gap is not quantified'
+  const effect = d.gapEffectBp === null ? 'RATE90 has not verified the size of that change, so its effect on the ' + pair.label + ' gap is not quantified'
     : d.gapEffectBp === 0 ? 'it left the ' + pair.label + ' policy-rate gap unchanged'
     : 'it moved the ' + pair.label + ' policy-rate gap by ' + signedBp(d.gapEffectBp) + ' bp';
   const what = d.changeBp === 0 ? 'held its benchmark at ' + pct(d.ratePct) : d.changeBp > 0 ? 'raised its benchmark by ' + d.changeBp + ' bp' : d.changeBp < 0 ? 'cut its benchmark by ' + Math.abs(d.changeBp) + ' bp' : 'changed its benchmark';

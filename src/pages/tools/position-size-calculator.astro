@@ -9,14 +9,14 @@ const breadcrumbs={"@context":"https://schema.org","@type":"BreadcrumbList","ite
  {"@type":"ListItem","position":3,"name":"Position size calculator","item":"https://tradeninety.com/tools/position-size-calculator/"}
 ]};
 ---
-<Layout title="Forex & Gold Position Size Calculator" description="Free TRADE90 forex and gold position size calculator. Enter USD balance, risk percentage, stop-loss pips or gold price distance, and transaction cost buffer to estimate lots and potential cash loss." canonical="/tools/position-size-calculator/">
+<Layout title="Forex & Gold Position Size Calculator" description="Free RATE90 forex and gold position size calculator. Enter USD balance, risk percentage, stop-loss pips or gold price distance, and transaction cost buffer to estimate lots and potential cash loss." canonical="/tools/position-size-calculator/">
 <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs)}/><main class="wrap tools-page">
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/tools/">Trading tools</a><span>›</span><span aria-current="page">Position size calculator</span></nav>
 <header class="page-intro"><span class="eyebrow">FREE TRADING TOOL · NO LOGIN</span><h1>Forex &amp; Gold Position Size Calculator</h1><p>Calculate your forex or gold position size using a defined risk budget. The calculator operates locally in your browser and never executes trades or requests brokerage account information.</p></header>
 <RiskCalculator client:load/>
 <section class="explain">
 <h2>How does the position size calculator work?</h2>
-<p>First calculate the cash risk budget: <strong>USD account balance × risk percentage ÷ 100</strong>. TRADE90 then divides that budget by the modeled loss per standard lot at your chosen stop-loss distance, including any buffer and round-trip commission you entered. The suggested size is rounded <strong>down</strong> to the nearest 0.01 lot.</p>
+<p>First calculate the cash risk budget: <strong>USD account balance × risk percentage ÷ 100</strong>. RATE90 then divides that budget by the modeled loss per standard lot at your chosen stop-loss distance, including any buffer and round-trip commission you entered. The suggested size is rounded <strong>down</strong> to the nearest 0.01 lot.</p>
 <h3>Forex position size calculator formula</h3><p><strong>Standard lots = cash risk budget ÷ (stop distance in pips × USD pip value per standard lot + modeled additional costs per lot).</strong> Round down to the permitted lot increment. For EUR/USD with a conventional 100,000-unit lot, one pip of 0.0001 USD per EUR is worth $10 per lot. For non-USD quote currencies, convert the pip value into USD first.</p><h3>Forex example: EUR/USD</h3>
 <p>With a $10,000 USD account, 1% risk ($100), and a 50-pip stop, a conventional 100,000 EUR standard lot risks $500 before commissions or slippage. A position of <strong>0.20 standard lots</strong> therefore models $100 at the stop, assuming the instrument trades normally and there are no additional costs.</p>
 <h3>What about USD/JPY and cross pairs?</h3>
@@ -25,7 +25,7 @@ const breadcrumbs={"@context":"https://schema.org","@type":"BreadcrumbList","ite
 <p>For gold, enter the stop distance as a change in <strong>USD per troy ounce</strong>, not as “pips”. The model assumes a common 100-troy-ounce contract per standard lot: a $5/oz stop models $500 per standard lot before extra costs. Some brokers use different contract definitions; check yours before relying on any result.</p>
 <h3>What this tool cannot guarantee</h3>
 <p>The displayed loss is an <strong>estimate under your inputs</strong>, not a guaranteed maximum. Gaps, unexpected slippage, bid/ask spread, commissions, swap/funding, broker limits and liquidation may increase actual losses. A stop-loss order does not guarantee an execution price. If your broker uses a different contract size, quote conversion or minimum lot increment, do not treat this result as executable sizing.</p>
-<p>Use this tool for planning, alongside the <a href="/disclaimer/">trading risk disclaimer</a> and TRADE90's <a href="/methodology/">data methodology</a>. It contains no investment advice or recommendations to trade.</p>
+<p>Use this tool for planning, alongside the <a href="/disclaimer/">trading risk disclaimer</a> and RATE90's <a href="/methodology/">data methodology</a>. It contains no investment advice or recommendations to trade.</p>
 </section>
 <FtmoAffiliate/>
 </main></Layout>
