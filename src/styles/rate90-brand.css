@@ -1,0 +1,12 @@
+/* Shared RATE90 identity */
+:root{--rate90-navy:#080F1D;--rate90-blue:#38BDF8;--rate90-slate:#142033;--rate90-white:#F8FAFC;--rate90-grey:#94A3B8;--rate90-light-blue:#0284C7;--rate90-border:#334155;--rate90-secondary:#0F172A;--rate90-positive:#22C55E;--rate90-negative:#EF4444;--rate90-caution:#F59E0B;--rate90-font:Inter,system-ui,sans-serif;--rate90-data-font:'IBM Plex Mono',ui-monospace,monospace}
+html body{font-family:var(--rate90-font);font-variant-numeric:tabular-nums}
+html .font-mono,html .mono,html .gap-value,html .rate-value,html .numeric,html td.num,html td.numeric,html .bank-card .value,html .home .metric strong,html .finder .gap{font-family:var(--rate90-data-font);font-variant-numeric:tabular-nums}
+html:not([data-theme="light"]) body{background-color:var(--rate90-navy);color:var(--rate90-white)}
+html:not([data-theme="light"]) .brand{color:var(--rate90-white)}
+html:not([data-theme="light"]) .brand span{color:var(--rate90-blue)}
+html[data-theme="light"] .brand{color:var(--rate90-navy)}
+html[data-theme="light"] .brand span{color:var(--rate90-light-blue)}
+html:not([data-theme="light"]) .topbar{background:rgba(8,15,29,.96);border-bottom-color:var(--rate90-border)}
+html:not([data-theme="light"]) .footer{background:var(--rate90-navy);border-top-color:var(--rate90-border)}
+html:not([data-theme="light"]) .card,html:not([data-theme="light"]) .linkcard{background:var(--rate90-slate);border-color:var(--rate90-border)}
