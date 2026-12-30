@@ -1,5 +1,5 @@
 /*
- * TRADE90 Reading System, October 2026.
+ * RATE90 Reading System, October 2026.
  * Theme application is global because Svelte/Astro scoped component styles
  * used dark-only literal colors. Maintain legible dark and light research surfaces.
  * All informational copy and actions in LIGHT mode must be readable on white.
@@ -90,7 +90,7 @@ html[data-theme="light"] {
 html[data-theme="light"] body { color:var(--read-ink);background:#f8fafc; }
 html[data-theme="light"] a { color:#1d4ed8; }
 html[data-theme="light"] a:hover { color:#1e40af; }
-html[data-theme="light"] .brand span { color:#1d4ed8; }
+html[data-theme="light"] .brand span { color:#0284C7; }
 html[data-theme="light"] .page-intro .eyebrow,
 html[data-theme="light"] .hero .eyebrow,
 html[data-theme="light"] .block .eyebrow,
@@ -449,7 +449,7 @@ html .policy-section .update-card {line-height:1.58}
 }
 
 
-/* Trade90 financial-blue reading system: neutrals own the page; blue is for actions.
+/* RATE90 financial-blue reading system: neutrals own the page; blue is for actions.
  * Intentionally no gradients, decorative glow, animated backgrounds or giant
  * boxed callouts. TRADE + blue 90 remains a text-based wordmark. */
 :root{--t90-green:#1d4ed8;--t90-green-hover:#1e40af;--t90-primary:#1d4ed8;--t90-primary-hover:#1e40af}
@@ -665,9 +665,9 @@ html[data-theme="light"] .footer .footlinks a {color:#334155}
 html[data-theme="light"] body .topbar {background:#fff;color:#102033}
 html[data-theme="light"] body .topbar .nav nav a {color:#334155}
 html[data-theme="light"] body .topbar .nav nav a:hover {color:#1d4ed8}
-html[data-theme="dark"] body .topbar {background:#020617;color:#f8fafc}
+html[data-theme="dark"] body .topbar {background:#080F1D;color:#f8fafc}
 html[data-theme="dark"] body .topbar .nav nav a {color:#e2e8f0}
-html .topbar a:focus-visible {outline:3px solid #3b82f6;outline-offset:4px}
+html .topbar a:focus-visible {outline:3px solid #38BDF8;outline-offset:4px}
 
 /* Keep learning-page callouts readable under the light/system theme. */
 html[data-theme="light"] .article .tool,

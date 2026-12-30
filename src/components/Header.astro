@@ -2,26 +2,26 @@
 // Header v3 — knowledge-architecture navigation
 const hubs = [
   { href: '/psychology/', name: 'Psychology', desc: 'Discipline & mindset', accent: 'text-sky-400' },
-  { href: '/risk-management/', name: 'Risk Management', desc: 'Sizing, limits, drawdown', accent: 'text-emerald-400' },
+  { href: '/risk-management/', name: 'Risk Management', desc: 'Sizing, limits, drawdown', accent: 'text-sky-400' },
   { href: '/trading-plans/', name: 'Trading Plans', desc: 'Plans & routines', accent: 'text-amber-400' },
   { href: '/prop-firms/', name: 'Prop Firms', desc: 'Evaluations & funded accounts', accent: 'text-purple-400' },
   { href: '/performance/', name: 'Performance', desc: 'Journals & metrics', accent: 'text-rose-400' },
 ];
 ---
 
-<header id="site-header" class="border-b border-slate-900 bg-black/60 backdrop-blur-md sticky top-0 z-50">
+<header id="site-header" class="border-b border-slate-900 bg-[#080F1D]/60 backdrop-blur-md sticky top-0 z-50">
   <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
 
     <a href="/" class="text-lg font-black tracking-tighter text-white shrink-0">
-      TRADE<span class="text-emerald-500">90</span>
+      RATE<span class="text-[#38BDF8]">90</span>
     </a>
 
     <div class="flex items-center gap-4">
 
       <!-- Desktop Nav -->
       <nav class="hidden md:flex items-center gap-5 text-[11px] font-black uppercase tracking-[0.15em]">
-        <a href="/#terminal" class="inline-flex items-center gap-2 text-emerald-400 hover:text-emerald-300 transition-colors">
-          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+        <a href="/#terminal" class="inline-flex items-center gap-2 text-sky-400 hover:text-sky-300 transition-colors">
+          <span class="h-1.5 w-1.5 rounded-full bg-sky-400" aria-hidden="true"></span>
           Terminal
         </a>
         <a href="/market-intelligence/" class="text-sky-300 hover:text-sky-100 transition-colors">Intelligence</a>
@@ -48,8 +48,8 @@ const hubs = [
                   <span class="block text-[10px] text-slate-500 tracking-normal font-medium normal-case mt-0.5">{h.desc}</span>
                 </a>
               ))}
-              <a href="/risk-management/position-sizing/" class="block px-4 py-3 rounded-xl bg-emerald-500/5 border border-emerald-500/20 hover:bg-emerald-500/10 transition-colors">
-                <span class="block text-[11px] font-black uppercase tracking-wide text-emerald-400">Start Here →</span>
+              <a href="/risk-management/position-sizing/" class="block px-4 py-3 rounded-xl bg-sky-500/5 border border-sky-500/20 hover:bg-sky-500/10 transition-colors">
+                <span class="block text-[11px] font-black uppercase tracking-wide text-sky-400">Start Here →</span>
                 <span class="block text-[10px] text-slate-500 tracking-normal font-medium normal-case mt-0.5">Position sizing guide</span>
               </a>
             </div>
@@ -61,7 +61,7 @@ const hubs = [
         <a href="/journal/" class="text-slate-300 hover:text-white transition-colors">Journal</a>
         <a href="/tools/" class="text-slate-300 hover:text-white transition-colors">Tools</a>
         <a href="/blog" class="text-slate-300 hover:text-white transition-colors">Blog</a>
-        <a id="member-link-desktop" href="/login/" class="text-slate-300 hover:text-emerald-400 transition-colors">Member</a>
+        <a id="member-link-desktop" href="/login/" class="text-slate-300 hover:text-sky-400 transition-colors">Member</a>
         <a href="/search/" aria-label="Search" class="text-slate-300 hover:text-white transition-colors flex items-center">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         </a>
@@ -70,7 +70,7 @@ const hubs = [
       <!-- Desktop CTA -->
       <a
         href="/#terminal"
-        class="hidden md:inline-flex px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest bg-emerald-500 text-black hover:bg-emerald-400 transition"
+        class="hidden md:inline-flex px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest bg-sky-500 text-black hover:bg-sky-400 transition"
       >
         Open Terminal
       </a>
@@ -92,32 +92,32 @@ const hubs = [
 
         <div id="mobile-menu" class="hidden absolute top-14 right-0 w-72 bg-slate-950 border border-slate-800 shadow-2xl rounded-2xl py-3 z-50 overflow-hidden max-h-[80vh] overflow-y-auto">
           <div class="px-4 py-2 border-b border-slate-900/50">
-            <a href="/#terminal" class="block w-full text-center px-4 py-3 rounded-xl bg-emerald-500 text-black text-[10px] font-black uppercase tracking-widest hover:bg-emerald-400 transition">
+            <a href="/#terminal" class="block w-full text-center px-4 py-3 rounded-xl bg-sky-500 text-black text-[10px] font-black uppercase tracking-widest hover:bg-sky-400 transition">
               Open Terminal
             </a>
           </div>
           <p class="px-6 pt-4 pb-2 text-[9px] font-black uppercase tracking-[0.3em] text-slate-600">Learn</p>
           <a href="/psychology/" class="block px-6 py-3 text-[10px] font-black uppercase text-slate-300 hover:bg-slate-900 hover:text-sky-400 transition">Psychology</a>
-          <a href="/risk-management/" class="block px-6 py-3 text-[10px] font-black uppercase text-slate-300 hover:bg-slate-900 hover:text-emerald-400 transition">Risk Management</a>
+          <a href="/risk-management/" class="block px-6 py-3 text-[10px] font-black uppercase text-slate-300 hover:bg-slate-900 hover:text-sky-400 transition">Risk Management</a>
           <a href="/trading-plans/" class="block px-6 py-3 text-[10px] font-black uppercase text-slate-300 hover:bg-slate-900 hover:text-amber-400 transition">Trading Plans</a>
           <a href="/prop-firms/" class="block px-6 py-3 text-[10px] font-black uppercase text-slate-300 hover:bg-slate-900 hover:text-purple-400 transition">Prop Firms</a>
           <a href="/performance/" class="block px-6 py-3 text-[10px] font-black uppercase text-slate-300 hover:bg-slate-900 hover:text-rose-400 transition">Performance</a>
           <p class="px-6 pt-4 pb-2 text-[9px] font-black uppercase tracking-[0.3em] text-slate-600 border-t border-slate-900/50 mt-2">Trade</p>
           <a href="/market-intelligence/" class="block px-6 py-3 text-[10px] font-black uppercase text-sky-300 hover:bg-slate-900 transition">Market Intelligence</a>
-          <a href="/today/" class="block px-6 py-3 text-[10px] font-black uppercase text-emerald-500 hover:bg-slate-900 hover:text-emerald-400 transition">Today's Dashboard</a>
-          <a href="/economic-calendar/" class="block px-6 py-3 text-[10px] font-black uppercase text-slate-300 hover:bg-slate-900 hover:text-emerald-500 transition">Economic Calendar</a>
-          <a href="/journal/" class="block px-6 py-3 text-[10px] font-black uppercase text-slate-300 hover:bg-slate-900 hover:text-emerald-500 transition">Trading Journal</a>
-          <a href="/tools/trading-plan-builder/" class="block px-6 py-3 text-[10px] font-black uppercase text-slate-300 hover:bg-slate-900 hover:text-emerald-500 transition">Plan Builder</a>
+          <a href="/today/" class="block px-6 py-3 text-[10px] font-black uppercase text-sky-500 hover:bg-slate-900 hover:text-sky-400 transition">Today's Dashboard</a>
+          <a href="/economic-calendar/" class="block px-6 py-3 text-[10px] font-black uppercase text-slate-300 hover:bg-slate-900 hover:text-sky-500 transition">Economic Calendar</a>
+          <a href="/journal/" class="block px-6 py-3 text-[10px] font-black uppercase text-slate-300 hover:bg-slate-900 hover:text-sky-500 transition">Trading Journal</a>
+          <a href="/tools/trading-plan-builder/" class="block px-6 py-3 text-[10px] font-black uppercase text-slate-300 hover:bg-slate-900 hover:text-sky-500 transition">Plan Builder</a>
           <p class="px-6 pt-4 pb-2 text-[9px] font-black uppercase tracking-[0.3em] text-slate-600 border-t border-slate-900/50 mt-2">Tools</p>
-          <a href="/#terminal" class="block px-6 py-3 text-[10px] font-black uppercase text-emerald-400 hover:bg-slate-900 hover:text-emerald-300 transition">TRADE90 Terminal</a>
-          <a href="/tools/" class="block px-6 py-3 text-[10px] font-black uppercase text-slate-300 hover:bg-slate-900 hover:text-emerald-500 transition">All Tools</a>
-          <a href="/tools/position-size-calculator/" class="block px-6 py-3 text-[10px] font-black uppercase text-slate-300 hover:bg-slate-900 hover:text-emerald-500 transition">Position Size Calculator</a>
-          <a href="/calculator/" class="block px-6 py-3 text-[10px] font-black uppercase text-slate-300 hover:bg-slate-900 hover:text-emerald-500 transition">Instrument Calculators</a>
+          <a href="/#terminal" class="block px-6 py-3 text-[10px] font-black uppercase text-sky-400 hover:bg-slate-900 hover:text-sky-300 transition">RATE90 Terminal</a>
+          <a href="/tools/" class="block px-6 py-3 text-[10px] font-black uppercase text-slate-300 hover:bg-slate-900 hover:text-sky-500 transition">All Tools</a>
+          <a href="/tools/position-size-calculator/" class="block px-6 py-3 text-[10px] font-black uppercase text-slate-300 hover:bg-slate-900 hover:text-sky-500 transition">Position Size Calculator</a>
+          <a href="/calculator/" class="block px-6 py-3 text-[10px] font-black uppercase text-slate-300 hover:bg-slate-900 hover:text-sky-500 transition">Instrument Calculators</a>
           <p class="px-6 pt-4 pb-2 text-[9px] font-black uppercase tracking-[0.3em] text-slate-600 border-t border-slate-900/50 mt-2">Account</p>
-          <a id="member-link-mobile" href="/login/" class="block px-6 py-3 text-[10px] font-black uppercase text-emerald-400 hover:bg-slate-900 hover:text-emerald-300 transition">Member Sign In</a>
+          <a id="member-link-mobile" href="/login/" class="block px-6 py-3 text-[10px] font-black uppercase text-sky-400 hover:bg-slate-900 hover:text-sky-300 transition">Member Sign In</a>
           <p class="px-6 pt-4 pb-2 text-[9px] font-black uppercase tracking-[0.3em] text-slate-600 border-t border-slate-900/50 mt-2">More</p>
-          <a href="/search/" class="block px-6 py-3 text-[10px] font-black uppercase text-slate-300 hover:bg-slate-900 hover:text-emerald-500 transition">Search</a>
-          <a href="/blog" class="block px-6 py-3 text-[10px] font-black uppercase text-slate-300 hover:bg-slate-900 hover:text-emerald-500 transition">Blog</a>
+          <a href="/search/" class="block px-6 py-3 text-[10px] font-black uppercase text-slate-300 hover:bg-slate-900 hover:text-sky-500 transition">Search</a>
+          <a href="/blog" class="block px-6 py-3 text-[10px] font-black uppercase text-slate-300 hover:bg-slate-900 hover:text-sky-500 transition">Blog</a>
           <a href="/about" class="block px-6 py-3 text-[10px] font-black uppercase text-slate-400 hover:bg-slate-900 transition">About</a>
           <a href="/contact" class="block px-6 py-3 text-[10px] font-black uppercase text-slate-400 hover:bg-slate-900 transition">Contact</a>
         </div>
@@ -149,7 +149,7 @@ const hubs = [
     }
     if (mobile) {
       mobile.href = signedIn ? "/account/" : "/login/";
-      mobile.textContent = signedIn ? "My TRADE90" : "Member Sign In";
+      mobile.textContent = signedIn ? "My RATE90" : "Member Sign In";
     }
   }
   window.addEventListener("trade90-workspace-state", (event) => updateMemberLinks(event.detail));
