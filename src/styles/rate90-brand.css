@@ -1,3 +1,5 @@
+@font-face{font-family:Inter;src:url('/fonts/InterVariable.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('/fonts/IBMPlexMono-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
 /* Shared RATE90 identity */
 :root{--rate90-navy:#080F1D;--rate90-blue:#38BDF8;--rate90-slate:#142033;--rate90-white:#F8FAFC;--rate90-grey:#94A3B8;--rate90-light-blue:#0284C7;--rate90-border:#334155;--rate90-secondary:#0F172A;--rate90-positive:#22C55E;--rate90-negative:#EF4444;--rate90-caution:#F59E0B;--rate90-font:Inter,system-ui,sans-serif;--rate90-data-font:'IBM Plex Mono',ui-monospace,monospace}
 html body{font-family:var(--rate90-font);font-variant-numeric:tabular-nums}
