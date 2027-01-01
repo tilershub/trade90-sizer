@@ -247,6 +247,34 @@ const breadcrumbSchema = {
         window.addEventListener("cookie-accepted", loadGTM);
       })();
     </script>
+  <!-- Metricool website analytics: opt-in, public pages only. -->
+  <script is:inline>
+    (function () {
+      if (!/^(www\.)?tradeninety\.com$/i.test(location.hostname)) return;
+      if (/^\/(sign-in|account|auth|callback)(\/|$)/i.test(location.pathname)) return;
+      if (/(?:^|[?&#])(?:code|token|access_token|refresh_token|id_token|email|password)=/i.test(location.search + location.hash)) return;
+      function hasConsent() {
+        try { return localStorage.getItem("cookieConsent") === "accepted"; } catch (_) { return false; }
+      }
+      function loadMetricool() {
+        if (!hasConsent() || window.__rate90MetricoolLoading) return;
+        window.__rate90MetricoolLoading = true;
+        var script = document.createElement("script");
+        script.async = true;
+        script.src = "https://tracker.metricool.com/resources/be.js";
+        script.onload = function () {
+          if (hasConsent() && window.beTracker && typeof window.beTracker.t === "function") {
+            window.beTracker.t({hash:"8a786b59ae97aff372a9d5d0ac8cde4e"});
+          }
+        };
+        script.onerror = function () { window.__rate90MetricoolLoading = false; };
+        document.head.appendChild(script);
+      }
+      loadMetricool();
+      window.addEventListener("cookie-accepted", loadMetricool);
+      window.addEventListener("rate90-analytics-accepted", loadMetricool);
+    })();
+  </script>
   </head>
 
   <body class="min-h-screen bg-slate-900 flex flex-col selection:bg-emerald-500/30 antialiased">
@@ -297,7 +325,7 @@ const breadcrumbSchema = {
         <div class="text-sm text-slate-100">
           <span id="cookie-banner-title" class="sr-only">Cookie Consent</span>
           <p id="cookie-banner-description">
-            We use cookies to enhance your experience. By continuing you agree to our use of cookies.
+            Allow optional analytics to help us understand how RATE90 is used? You can decline.
             <a
               href="/privacy"
               class="text-emerald-300 hover:text-emerald-200 underline ml-1"

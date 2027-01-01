@@ -80,9 +80,38 @@ const structuredPage={"@context":"https://schema.org","@graph":[
           if (value !== 'accepted' && value !== 'declined') return;
           try { localStorage.setItem('cookieConsent', value); } catch (_) {}
           apply(value);
+          if (value === 'accepted') window.dispatchEvent(new Event('rate90-analytics-accepted'));
         }
       };
       if (choice === 'accepted') apply(choice);
+    })();
+  </script>
+  <!-- Metricool website analytics: opt-in, public pages only. -->
+  <script is:inline>
+    (function () {
+      if (!/^(www\.)?tradeninety\.com$/i.test(location.hostname)) return;
+      if (/^\/(sign-in|account|auth|callback)(\/|$)/i.test(location.pathname)) return;
+      if (/(?:^|[?&#])(?:code|token|access_token|refresh_token|id_token|email|password)=/i.test(location.search + location.hash)) return;
+      function hasConsent() {
+        try { return localStorage.getItem("cookieConsent") === "accepted"; } catch (_) { return false; }
+      }
+      function loadMetricool() {
+        if (!hasConsent() || window.__rate90MetricoolLoading) return;
+        window.__rate90MetricoolLoading = true;
+        var script = document.createElement("script");
+        script.async = true;
+        script.src = "https://tracker.metricool.com/resources/be.js";
+        script.onload = function () {
+          if (hasConsent() && window.beTracker && typeof window.beTracker.t === "function") {
+            window.beTracker.t({hash:"8a786b59ae97aff372a9d5d0ac8cde4e"});
+          }
+        };
+        script.onerror = function () { window.__rate90MetricoolLoading = false; };
+        document.head.appendChild(script);
+      }
+      loadMetricool();
+      window.addEventListener("cookie-accepted", loadMetricool);
+      window.addEventListener("rate90-analytics-accepted", loadMetricool);
     })();
   </script>
 </head>
@@ -119,7 +148,7 @@ const structuredPage={"@context":"https://schema.org","@graph":[
   <script is:inline>(function(){/* RATE90 no longer uses an offline service worker; retire any old cache-first worker so it cannot pin the V2 homepage. */if(!("serviceWorker" in navigator))return;navigator.serviceWorker.getRegistrations().then(function(regs){regs.forEach(function(reg){if(reg.scope.indexOf(location.origin)===0)reg.unregister().catch(function(){});});}).catch(function(){});})();</script>
   <script is:inline>(function(){var s=document.getElementById("trade90-theme");if(!s)return;var p=document.documentElement.dataset.appearance||"system";s.value=p;function apply(v){var isLight=window.matchMedia("(prefers-color-scheme: light)").matches;document.documentElement.dataset.theme=v==="system"?(isLight?"light":"dark"):v;document.documentElement.dataset.appearance=v;}s.addEventListener("change",function(){try{localStorage.setItem("trade90-appearance",s.value)}catch(e){}apply(s.value);});try{window.matchMedia("(prefers-color-scheme: light)").addEventListener("change",function(){if(s.value==="system")apply("system")});}catch(e){} })();</script>
   <aside id="trade90-cookie-banner" aria-label="Analytics preferences" hidden>
-    <p>Allow analytics cookies to help us understand how RATE90 is used? <a href="/privacy/">Privacy policy</a></p>
+    <p>Allow optional analytics to help us understand how RATE90 is used? <a href="/privacy/">Privacy policy</a></p>
     <div><button type="button" data-analytics-choice="accepted">Accept analytics</button><button type="button" data-analytics-choice="declined">Decline</button></div>
   </aside>
   <script is:inline>
